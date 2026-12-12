@@ -1,0 +1,39 @@
+name: AI PR Review & Triage
+
+on:
+  workflow_run:
+    workflows: ['Validate OAKS Registry']
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  ai-review:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      # Check out ONLY trusted main branch scripts — NEVER untrusted PR code
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: review-context
+          path: review-context
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Run read-only AI diff review & post PR triage comment
+        env:
+          REVIEW_CONTEXT_DIR: review-context
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Flip repository variable OAKS_ENABLE_AUTO_MERGE to 'true' once ready for Tier 1 auto-merge
+          ENABLE_AUTO_MERGE: ${{ vars.OAKS_ENABLE_AUTO_MERGE || 'false' }}
+        run: node scripts/ai-review-pr.mjs

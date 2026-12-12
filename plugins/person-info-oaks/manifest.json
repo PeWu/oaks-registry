@@ -1,0 +1,42 @@
+{
+  "id": "person-info-oaks",
+  "title": "Person Info Page",
+  "description": "Full-pane biographical profile page modeled on Topola Viewer's details panel: portraits, immediate family navigation, chronological events, notes, sources, and validated external links.",
+  "author": "Przemek Wiech",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-10",
+  "license": "Apache-2.0",
+  "homepageUrl": "https://github.com/PeWu/person-info-oaks",
+  "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-10",
+      "changes": [
+        "Initial standalone OAKS v1 release with Hub data support, portrait display, and immediate family navigation",
+        "Chronological life events, attributes, notes, deduplicated source citations, validated external links, EN/PL localization, and printable HTML export"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.0/plugin.js",
+  "sha256": "a7f5c9f6ddd5b1b72b32d133a5fb23e7603ddea61f82221c4123eb31098cf033",
+  "networkAccess": [],
+  "supportedFormats": ["hub"],
+  "capabilities": {
+    "queries": ["getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Biographical Profile & Family Links"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Kowalski–Nowak Profile"
+    }
+  ],
+  "curated": true
+}

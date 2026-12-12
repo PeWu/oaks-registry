@@ -1,0 +1,85 @@
+name: Validate OAKS Registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Classify PR scope & risk tier
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p review-context
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync("review-context/pr-meta.json", JSON.stringify({
+              prNumber: Number(process.env.PR_NUMBER),
+              repository: process.env.GITHUB_REPOSITORY,
+              headSha: process.env.HEAD_SHA,
+              baseRef: process.env.BASE_REF,
+            }, null, 2) + "\n");
+          '
+          node scripts/check-pr-scope.mjs \
+            --base-ref "origin/${GITHUB_BASE_REF}" \
+            --out review-context/scope.json
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.base_ref }}
+      - name: Validate manifests, SHA-256, assets, provenance & repo ownership
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALLOW_REPO_TRANSFER: ${{ contains(github.event.pull_request.labels.*.name, 'allow-repo-transfer') }}
+        run: |
+          mkdir -p review-context
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            node scripts/validate-registry.mjs \
+              --verify-attestations \
+              --base-ref "origin/${GITHUB_BASE_REF}" \
+              --out review-context/validation.json
+          else
+            node scripts/validate-registry.mjs \
+              --verify-attestations \
+              --out review-context/validation.json
+          fi
+      - name: Run headless Playwright sandbox smoke test
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && [ -f review-context/scope.json ]; then
+            TOUCHED=$(node -e 'const s=JSON.parse(require("fs").readFileSync("review-context/scope.json","utf8")); console.log((s.touchedPlugins||[]).join(","));')
+            if [ -n "$TOUCHED" ]; then
+              node scripts/smoke-test-plugins.mjs --only "$TOUCHED" --out review-context/smoke.json
+            else
+              echo '{"ok":true,"testedCount":0,"failures":0,"plugins":[]}' > review-context/smoke.json
+            fi
+          else
+            node scripts/smoke-test-plugins.mjs --out review-context/smoke.json
+          fi
+      - run: pnpm build
+      - name: Upload review context for trusted AI review workflow
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-context
+          path: review-context/
+          retention-days: 7

@@ -1,0 +1,43 @@
+{
+  "id": "fancy-tree-oaks",
+  "title": "Fancy Tree",
+  "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
+  "author": "Przemek Wiech",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-10",
+  "license": "Apache-2.0",
+  "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
+  "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-10",
+      "changes": [
+        "Initial standalone OAKS v1 release powered by topola@4.0.0",
+        "Organic branching descendant layout with color-by-generation, color-by-sex, and monochrome schemes",
+        "Includes visible-neighborhood portrait loading, EN/PL localization, and SVG/PNG/PDF/print exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.0/plugin.js",
+  "sha256": "6f6d4a7dbcc6d7ff10441bbad2691c6f61e149d62af9fcb9db0e0abebffebf72",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getDescendants", "getAll"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Botanical Descendant Tree"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Color by Sex"
+    }
+  ],
+  "curated": true
+}
