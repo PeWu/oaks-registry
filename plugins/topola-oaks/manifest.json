@@ -3,12 +3,19 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-13",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-14",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-14",
+      "changes": [
+        "Show the remote-source partial-dataset notice only in All Relatives mode, clarify the EN/PL wording, and add a dismiss button to hide it"
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-13",
@@ -35,8 +42,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.2/plugin.js",
-  "sha256": "756856b0fb217b71975289ac167f8eb40829db996bef145491d66d05f477492f",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.3/plugin.js",
+  "sha256": "71ae5630bd6e9d3bf00eb92882e28896f811dfcd6d7be1b7e3f76723a502572b",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
