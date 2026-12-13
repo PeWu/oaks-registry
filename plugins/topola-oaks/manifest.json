@@ -3,12 +3,20 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-09",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-13",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-13",
+      "changes": [
+        "Fix missing ancestors on lazy remote sources (such as WikiTree) in Hourglass view by merging ancestor and descendant subgraphs without dropping parent links",
+        "Prefer parent families with loaded parents when adapting merged subgraphs into Topola"
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-09",
@@ -20,8 +28,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.0/plugin.js",
-  "sha256": "839d7029ba9a7f5f273d7e1bca5fd0d8d80a09bb3d5cd4078414391e1eecc22f",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.1/plugin.js",
+  "sha256": "8612adea07c41dfa33f244bc77d765498014a6e89c4a216b5fabb5b374b85adb",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
