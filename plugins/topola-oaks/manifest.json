@@ -3,12 +3,17 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "releaseDate": "2026-12-14",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-14",
+      "changes": ["Update jspdf dependency to ^4.2.0"]
+    },
     {
       "version": "0.1.3",
       "date": "2026-12-14",
@@ -42,8 +47,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.3/plugin.js",
-  "sha256": "71ae5630bd6e9d3bf00eb92882e28896f811dfcd6d7be1b7e3f76723a502572b",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.4/plugin.js",
+  "sha256": "a0f76688743b148d26cb0dc6397e5d903f698bd9f3c2c1999f6a7e17b554d426",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
