@@ -21,7 +21,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { extractGitHubRepo } from './lib.mjs';
+import { extractGitHubRepo } from './github-utils.mjs';
 
 const STICKY_MARKER = '<!-- oaks-registry-ai-review -->';
 const MAX_DIFF_CHARS = 40_000;

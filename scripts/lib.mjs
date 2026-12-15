@@ -134,11 +134,4 @@ export function resolveAndValidateLocalAsset(pluginDir, relUrl, { isPreview = fa
   };
 }
 
-export function extractGitHubRepo(repositoryUrl) {
-  if (typeof repositoryUrl !== 'string') return null;
-  const match = /^https:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git|\/)?$/i.exec(
-    repositoryUrl.trim(),
-  );
-  if (!match) return null;
-  return `${match[1]}/${match[2]}`;
-}
+export { extractGitHubRepo } from './github-utils.mjs';
