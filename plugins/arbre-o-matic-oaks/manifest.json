@@ -1,0 +1,42 @@
+{
+  "id": "arbre-o-matic-oaks",
+  "title": "Arbre-o-matic Fan Chart",
+  "description": "Genealogical fan chart ported from Florian Cassayre's Arbre-o-matic: concentric marriage rings, chronological time-weighted spacing, 11 data-driven color schemes, auto-fitted curved and radial SVG text, pan/zoom, and SVG/PNG/print exports.",
+  "author": "Przemek Wiech (ported from Florian Cassayre / Arbre-o-matic)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-15",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
+  "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-15",
+      "changes": [
+        "Initial standalone OAKS v1 release ported from Florian Cassayre's Arbre-o-matic fan chart",
+        "Supports concentric marriage rings, chronological time-weighted spacing, 11 color schemes, 180°–360° fan angles, 2–10 generations, smooth D3 pan/zoom, EN/PL/FR localization, light/dark themes, and SVG/PNG/printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.0/plugin.js",
+  "sha256": "0d22f3e055a80a762a04bc0bd5eedb32ba3d54067cfd02eaa34eb78a3d524084",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAncestors", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "210° Fan Chart with Marriage Rings (Sex Coloring)"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "360° Wheel with Surname Coloring & Empty Slots"
+    }
+  ],
+  "curated": true
+}
