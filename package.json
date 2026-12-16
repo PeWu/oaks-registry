@@ -18,7 +18,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.1"
+    "@oaksjs/plugin": "^0.1.2"
   },
   "devDependencies": {
     "@oaksjs/datasource": "^0.1.1",
