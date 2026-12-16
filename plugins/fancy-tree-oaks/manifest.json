@@ -3,16 +3,21 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.4",
-  "releaseDate": "2026-12-14",
+  "version": "0.1.5",
+  "releaseDate": "2026-12-16",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
     {
+      "version": "0.1.5",
+      "date": "2026-12-16",
+      "changes": ["Add Polish (`pl`) title and description to `manifest.locales`"]
+    },
+    {
       "version": "0.1.4",
       "date": "2026-12-14",
-      "changes": ["Update jspdf dependency to ^4.2.0"]
+      "changes": ["Update `jspdf` dependency to `^4.2.0`"]
     },
     {
       "version": "0.1.3",
@@ -46,7 +51,7 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.4/plugin.js",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.5/plugin.js",
   "sha256": "a660c70d1676197b735d3c0c10f40aaab6b3d5b5229f3acf792729614bf0a89c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
@@ -65,5 +70,11 @@
       "caption": "Color by Sex"
     }
   ],
-  "curated": true
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Ozdobne drzewo",
+      "description": "Dekoracyjne drzewo potomków w stylu botanicznym oparte na Topoli z płynną nawigacją oraz eksportem do SVG, PNG, PDF i druku."
+    }
+  }
 }
