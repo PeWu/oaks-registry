@@ -1,0 +1,48 @@
+{
+  "id": "donatso-family-chart-oaks",
+  "title": "Donatso Family Chart",
+  "description": "Interactive D3.js family tree visualization powered by donatso/family-chart: smooth animated re-centering, SVG and HTML card styles, portrait avatars, marriage labels, sibling views, and SVG/PNG/print exports.",
+  "author": "Przemek Wiech (wrapping donatso/family-chart)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-16",
+  "license": "Apache-2.0",
+  "homepageUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
+  "repositoryUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-16",
+      "changes": [
+        "Initial standalone OAKS v1 release wrapping donatso/family-chart",
+        "Supports SVG and HTML card styles, vertical and horizontal orientations, portrait avatars, marriage year labels, sibling views, duplicate-branch toggles, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.0/plugin.js",
+  "sha256": "abf661226da62343afa114e52b88afc0434a90e01696e4f86d3c78c1a5927a42",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants", "getPeople", "getAll"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Vertical Vector Cards (SVG)"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Horizontal Card + Circle Avatar"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Drzewo rodzinne Donatso",
+      "description": "Interaktywna wizualizacja drzewa rodzinnego w D3.js oparta na donatso/family-chart: płynne animowane centrowanie, style kart SVG i HTML, portrety, etykiety ślubów, podgląd rodzeństwa oraz eksport do SVG, PNG i druku."
+    }
+  }
+}
