@@ -34,7 +34,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-4-neon' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
           # Flip repository variable OAKS_ENABLE_AUTO_MERGE to 'true' once ready for Tier 1 auto-merge
           ENABLE_AUTO_MERGE: ${{ vars.OAKS_ENABLE_AUTO_MERGE || 'false' }}
         run: node scripts/ai-review-pr.mjs
