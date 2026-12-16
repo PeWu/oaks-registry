@@ -3,12 +3,20 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile page modeled on Topola Viewer's details panel: portraits, immediate family navigation, chronological events, notes, sources, and validated external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-13",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-16",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-16",
+      "changes": [
+        "Add Polish (`pl`) title and description to `manifest.locales`",
+        "Update Polish `setRoot` label to \"Pokaż drzewo dla tej osoby\""
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-13",
@@ -26,8 +34,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.1/plugin.js",
-  "sha256": "563eaa9ab2c17d5369cc4d1ab7524deffbd4b096880e86bb38fa224636f84c29",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.2/plugin.js",
+  "sha256": "7bbeac29fb941b43da04a3c3fd1f00c9a5975260a5496e580f346ce3dcc0f61f",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -45,5 +53,11 @@
       "caption": "Kowalski–Nowak Profile"
     }
   ],
-  "curated": true
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Dane osoby",
+      "description": "Pełnoekranowy profil biograficzny: portrety, nawigacja po najbliższej rodzinie, chronologiczne wydarzenia, notatki, źródła i zweryfikowane linki zewnętrzne."
+    }
+  }
 }

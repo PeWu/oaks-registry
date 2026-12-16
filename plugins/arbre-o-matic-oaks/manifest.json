@@ -3,12 +3,20 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart ported from Florian Cassayre's Arbre-o-matic: concentric marriage rings, chronological time-weighted spacing, 11 data-driven color schemes, auto-fitted curved and radial SVG text, pan/zoom, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from Florian Cassayre / Arbre-o-matic)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-15",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-16",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-16",
+      "changes": [
+        "Add Polish (`pl`) title and description to `manifest.locales`",
+        "Update Polish `setAsRoot` label to \"Pokaż drzewo dla tej osoby\""
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-15",
@@ -19,8 +27,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.0/plugin.js",
-  "sha256": "0d22f3e055a80a762a04bc0bd5eedb32ba3d54067cfd02eaa34eb78a3d524084",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.1/plugin.js",
+  "sha256": "7a3b3c466f5933362116c59310df053fc7034344b77c86e136f8ce244040c42c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -38,5 +46,11 @@
       "caption": "360° Wheel with Surname Coloring & Empty Slots"
     }
   ],
-  "curated": true
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Wykres wachlarzowy Arbre-o-matic",
+      "description": "Genealogiczny wykres wachlarzowy przeniesiony z Arbre-o-matic Floriana Cassayre'a: koncentryczne pierścienie małżeństw, chronologiczne proporcje czasu, 11 schematów kolorów opartych na danych, automatycznie dopasowywany zakrzywiony i promieniowy tekst SVG, przesuwanie/powiększanie oraz eksport do SVG, PNG i druku."
+    }
+  }
 }
