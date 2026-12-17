@@ -12,17 +12,17 @@
     {
       "version": "0.1.6",
       "date": "2026-12-16",
-      "changes": ["Update Polish `resetRoot` button label to \"Pokaż drzewo dla tej osoby\""]
+      "changes": ["Update Polish re-root button label to \"Pokaż drzewo dla tej osoby\""]
     },
     {
       "version": "0.1.5",
       "date": "2026-12-16",
-      "changes": ["Add Polish (`pl`) title and description to `manifest.locales`"]
+      "changes": ["Add Polish title and description to the plugin manifest"]
     },
     {
       "version": "0.1.4",
       "date": "2026-12-14",
-      "changes": ["Update `jspdf` dependency to `^4.2.0`"]
+      "changes": ["Update PDF export library (jsPDF) to 4.2.0"]
     },
     {
       "version": "0.1.3",
@@ -49,7 +49,7 @@
       "version": "0.1.0",
       "date": "2026-12-10",
       "changes": [
-        "Initial standalone OAKS v1 release powered by topola@4.0.0",
+        "Initial standalone OAKS v1 release powered by Topola 4.0",
         "Organic branching descendant layout with color-by-generation, color-by-sex, and monochrome schemes",
         "Includes visible-neighborhood portrait loading, EN/PL localization, and SVG/PNG/PDF/print exports"
       ]
@@ -79,7 +79,7 @@
   "locales": {
     "pl": {
       "title": "Ozdobne drzewo",
-      "description": "Dekoracyjne drzewo potomków w stylu botanicznym oparte na Topoli z płynną nawigacją oraz eksportem do SVG, PNG, PDF i druku."
+      "description": "Dekoracyjne drzewo potomków w stylu botanicznym oparte na Topoli z płynną nawigacją, eksportem do SVG, PNG i PDF oraz obsługą drukowania."
     }
   }
 }

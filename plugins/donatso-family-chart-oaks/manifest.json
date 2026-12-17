@@ -1,8 +1,8 @@
 {
   "id": "donatso-family-chart-oaks",
   "title": "Donatso Family Chart",
-  "description": "Interactive D3.js family tree visualization powered by donatso/family-chart: smooth animated re-centering, SVG and HTML card styles, portrait avatars, marriage labels, sibling views, and SVG/PNG/print exports.",
-  "author": "Przemek Wiech (wrapping donatso/family-chart)",
+  "description": "Interactive family tree powered by donatso/family-chart, with animated re-centering, multiple card styles, portrait avatars, marriage dates, sibling views, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (based on donatso/family-chart)",
   "version": "0.1.0",
   "releaseDate": "2026-12-16",
   "license": "Apache-2.0",
@@ -35,14 +35,14 @@
     },
     {
       "url": "./assets/shot-2.png",
-      "caption": "Horizontal Card + Circle Avatar"
+      "caption": "Horizontal Cards & Circle Avatars"
     }
   ],
   "curated": true,
   "locales": {
     "pl": {
       "title": "Drzewo rodzinne Donatso",
-      "description": "Interaktywna wizualizacja drzewa rodzinnego w D3.js oparta na donatso/family-chart: płynne animowane centrowanie, style kart SVG i HTML, portrety, etykiety ślubów, podgląd rodzeństwa oraz eksport do SVG, PNG i druku."
+      "description": "Interaktywne drzewo rodzinne oparte na donatso/family-chart: płynne, animowane centrowanie, różne style kart, portrety, daty ślubów, podgląd rodzeństwa oraz eksport do SVG i PNG i obsługa drukowania."
     }
   }
 }

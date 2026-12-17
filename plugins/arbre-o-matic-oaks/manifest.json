@@ -1,8 +1,8 @@
 {
   "id": "arbre-o-matic-oaks",
   "title": "Arbre-o-matic Fan Chart",
-  "description": "Genealogical fan chart ported from Florian Cassayre's Arbre-o-matic: concentric marriage rings, chronological time-weighted spacing, 11 data-driven color schemes, auto-fitted curved and radial SVG text, pan/zoom, and SVG/PNG/print exports.",
-  "author": "Przemek Wiech (ported from Florian Cassayre / Arbre-o-matic)",
+  "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (based on Arbre-o-matic)",
   "version": "0.1.1",
   "releaseDate": "2026-12-16",
   "license": "MIT",
@@ -13,8 +13,8 @@
       "version": "0.1.1",
       "date": "2026-12-16",
       "changes": [
-        "Add Polish (`pl`) title and description to `manifest.locales`",
-        "Update Polish `setAsRoot` label to \"Pokaż drzewo dla tej osoby\""
+        "Add Polish title and description to the plugin manifest",
+        "Update Polish re-root button label to \"Pokaż drzewo dla tej osoby\""
       ]
     },
     {
@@ -22,7 +22,7 @@
       "date": "2026-12-15",
       "changes": [
         "Initial standalone OAKS v1 release ported from Florian Cassayre's Arbre-o-matic fan chart",
-        "Supports concentric marriage rings, chronological time-weighted spacing, 11 color schemes, 180°–360° fan angles, 2–10 generations, smooth D3 pan/zoom, EN/PL/FR localization, light/dark themes, and SVG/PNG/printable HTML exports"
+        "Supports concentric marriage rings, chronological time-weighted spacing, 11 color schemes, 180°–360° fan angles, 2–10 generations, smooth pan and zoom, EN/PL/FR localization, light/dark themes, and SVG/PNG/printable HTML exports"
       ]
     }
   ],
@@ -50,7 +50,11 @@
   "locales": {
     "pl": {
       "title": "Wykres wachlarzowy Arbre-o-matic",
-      "description": "Genealogiczny wykres wachlarzowy przeniesiony z Arbre-o-matic Floriana Cassayre'a: koncentryczne pierścienie małżeństw, chronologiczne proporcje czasu, 11 schematów kolorów opartych na danych, automatycznie dopasowywany zakrzywiony i promieniowy tekst SVG, przesuwanie/powiększanie oraz eksport do SVG, PNG i druku."
+      "description": "Genealogiczny wykres wachlarzowy oparty na Arbre-o-matic Floriana Cassayre'a: pierścienie małżeństw, chronologiczne skalowanie pokoleń, 11 schematów kolorów, płynne przesuwanie i powiększanie oraz eksport do SVG i PNG i obsługa drukowania."
+    },
+    "fr": {
+      "title": "Éventail Arbre-o-matic",
+      "description": "Éventail généalogique basé sur Arbre-o-matic de Florian Cassayre : anneaux de mariage, espacement chronologique des générations, 11 palettes de couleurs, navigation fluide et exports SVG, PNG et impression."
     }
   }
 }

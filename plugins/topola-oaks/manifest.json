@@ -12,23 +12,23 @@
     {
       "version": "0.1.6",
       "date": "2026-12-16",
-      "changes": ["Update Polish `resetRoot` button label to \"Pokaż drzewo dla tej osoby\""]
+      "changes": ["Update Polish re-root button label to \"Pokaż drzewo dla tej osoby\""]
     },
     {
       "version": "0.1.5",
       "date": "2026-12-16",
-      "changes": ["Add Polish (`pl`) title and description to `manifest.locales`"]
+      "changes": ["Add Polish title and description to the plugin manifest"]
     },
     {
       "version": "0.1.4",
       "date": "2026-12-14",
-      "changes": ["Update `jspdf` dependency to `^4.2.0`"]
+      "changes": ["Update PDF export library (jsPDF) to 4.2.0"]
     },
     {
       "version": "0.1.3",
       "date": "2026-12-14",
       "changes": [
-        "Show the remote-source partial-dataset notice only in All Relatives mode, clarify the EN/PL wording, and add a dismiss button to hide it"
+        "Show the remote-source partial-dataset notice only in All relatives mode, clarify the EN/PL wording, and add a dismiss button to hide it"
       ]
     },
     {
@@ -50,8 +50,8 @@
       "version": "0.1.0",
       "date": "2026-12-09",
       "changes": [
-        "Initial standalone OAKS v1 release powered by topola@4.0.0",
-        "Supports Hourglass, Ancestors, Descendants, and All Relatives layouts in Detailed or Compact mode",
+        "Initial standalone OAKS v1 release powered by Topola 4.0",
+        "Supports Hourglass, Ancestors, Descendants, and All relatives layouts in Detailed or Compact mode",
         "Includes collapsible branches, portrait avatars, EN/PL localization, and SVG/PNG/PDF/print exports"
       ]
     }
@@ -83,8 +83,8 @@
   "curated": true,
   "locales": {
     "pl": {
-      "title": "Interaktywne drzewo",
-      "description": "Interaktywna wizualizacja drzewa genealogicznego oparta na Topoli: wykresy klepsydrowe, przodków, potomków i krewnych z eksportem do SVG, PNG, PDF i druku."
+      "title": "Drzewo rodzinne Topola",
+      "description": "Interaktywna wizualizacja drzewa rodzinnego oparta na Topoli: wykres klepsydrowy oraz wykresy przodków, potomków i krewnych z eksportem do SVG, PNG i PDF oraz obsługą drukowania."
     }
   }
 }
