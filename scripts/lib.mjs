@@ -71,6 +71,50 @@ export function loadPluginSource(registryRoot, dirName) {
     }
   }
 
+  // Optional localized README.<locale>.md files -> manifest.locales[locale].readme
+  const localizedReadmeFiles = fs
+    .readdirSync(pluginDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name)
+    .sort((a, b) => a.localeCompare(b));
+  for (const fileName of localizedReadmeFiles) {
+    const match = /^README\.(.+)\.md$/.exec(fileName);
+    if (!match) continue;
+    const lang = match[1];
+    if (
+      manifestFields.locales !== undefined &&
+      (!manifestFields.locales ||
+        typeof manifestFields.locales !== 'object' ||
+        Array.isArray(manifestFields.locales))
+    ) {
+      continue;
+    }
+    const existingLocales = manifestFields.locales ?? {};
+    const existingEntry = existingLocales[lang];
+    if (
+      existingEntry !== undefined &&
+      (!existingEntry || typeof existingEntry !== 'object' || Array.isArray(existingEntry))
+    ) {
+      continue;
+    }
+    if (existingEntry?.readme !== undefined) {
+      errors.push(
+        `plugins/${dirName}: define ${lang} readme in ${fileName} OR inline in manifest.json locales.${lang}.readme, not both`,
+      );
+      continue;
+    }
+    const md = fs.readFileSync(path.join(pluginDir, fileName), 'utf8').trim();
+    if (md.length > 0) {
+      manifestFields.locales = {
+        ...existingLocales,
+        [lang]: {
+          ...(existingEntry ?? {}),
+          readme: md,
+        },
+      };
+    }
+  }
+
   const schemaCheck = validatePluginManifest(manifestFields);
   if (!schemaCheck.valid) {
     errors.push(...schemaCheck.errors);

@@ -15,7 +15,8 @@ oaks-registry/
 ├── plugins/
 │   └── <plugin-id>/
 │       ├── manifest.json       # OAKS v1 PluginManifest (+ optional "curated": true)
-│       ├── README.md           # Markdown description (embedded into `readme` at build time)
+│       ├── README.md           # Default Markdown description (embedded into `readme` at build time)
+│       ├── README.<locale>.md  # Optional localized descriptions (embedded into `locales.<locale>.readme`)
 │       └── assets/
 │           ├── preview.png     # Raster thumbnail (PNG/WebP/JPEG, <= 250 KB)
 │           └── shot-1.png      # Sample screenshots (PNG/WebP/JPEG, <= 500 KB each)
@@ -38,7 +39,7 @@ oaks-registry/
 1. Host an immutable, CORS-enabled (`Access-Control-Allow-Origin: *`) HTTPS `plugin.js` bundle with a GitHub Artifact Attestation (SLSA Build Provenance) linked to your public `repositoryUrl`.
 2. Fork this repo and add `plugins/<your-plugin-id>/` containing:
    - `manifest.json` (OAKS v1 manifest pointing to your immutable `https://` `bundleUrl` and exact `sha256`, without inline `readme`)
-   - `README.md` (user-facing description embedded into `manifest.readme` at build time)
+   - `README.md` (user-facing description embedded into `manifest.readme` at build time; optionally add `README.<locale>.md`, e.g. `README.pl.md`, embedded into `manifest.locales.<locale>.readme`)
    - `assets/preview.png` (optional, <= 250 KB) and `assets/shot-*.png` (optional, <= 500 KB each)
 3. Open a pull request — CI automatically runs manifest/CORS/SHA-256 checks, SLSA provenance verification, and headless Playwright sandbox smoke tests.
 
