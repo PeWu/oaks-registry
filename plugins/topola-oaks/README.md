@@ -2,8 +2,8 @@ Interactive genealogy chart powered by **Topola**. Explore ancestors, descendant
 
 ### Highlights
 
-- **Click once** to select a person; **click again** to smoothly re-center the chart on them.
-- Switch between **Hourglass**, **Ancestors**, **Descendants**, and **All Relatives** in one click.
-- Supports **Detailed** and **Compact** card layouts in **Horizontal** or **Vertical** orientation.
-- Exports publication-ready **SVG**, **PNG**, **PDF**, and print layouts.
-- Runs 100% offline inside a zero-egress browser sandbox.
+- **Interactive navigation:** Click once to select a person; click again to smoothly re-root the chart on them.
+- **Multiple chart types:** Switch between **Hourglass**, **Ancestors**, **Descendants**, and **All relatives** from chart settings.
+- **Flexible layouts:** Choose **Detailed** or **Compact** cards in **Horizontal** or **Vertical** orientation.
+- **Export & print:** Exports publication-ready **SVG**, **PNG**, **PDF**, and print layouts.
+- **Offline & private:** Runs 100% offline inside a private browser sandbox.

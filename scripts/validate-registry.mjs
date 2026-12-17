@@ -242,7 +242,7 @@ for (const dirName of dirs) {
   if (isLocal && !/^https?:\/\//i.test(manifest.bundleUrl)) {
     const filePath = path.resolve(registryRoot, manifest.bundleUrl);
     if (!fs.existsSync(filePath)) {
-      const msg = `local bundle missing at ${filePath}`;
+      const msg = `Local bundle missing at ${filePath}`;
       console.error(`[FAIL] ${manifest.id}: ${msg}`);
       pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
       failures++;
@@ -251,7 +251,7 @@ for (const dirName of dirs) {
     bytes = fs.readFileSync(filePath);
   } else {
     if (!/^https:\/\//i.test(manifest.bundleUrl)) {
-      const msg = `remote mode requires https:// bundleUrl (got "${manifest.bundleUrl}")`;
+      const msg = `Remote mode requires https:// bundleUrl (got "${manifest.bundleUrl}")`;
       console.error(`[FAIL] ${manifest.id}: ${msg}`);
       pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
       failures++;
@@ -267,7 +267,7 @@ for (const dirName of dirs) {
     }
     const acao = resp.headers.get('access-control-allow-origin');
     if (!acao) {
-      const msg = `missing Access-Control-Allow-Origin header on ${manifest.bundleUrl}`;
+      const msg = `Missing Access-Control-Allow-Origin header on ${manifest.bundleUrl}`;
       console.error(`[FAIL] ${manifest.id}: ${msg}`);
       pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
       failures++;
@@ -277,7 +277,7 @@ for (const dirName of dirs) {
   }
 
   if (bytes.byteLength > MAX_BUNDLE_BYTES) {
-    const msg = `bundle size ${bytes.byteLength} bytes exceeds ${Math.round(MAX_BUNDLE_BYTES / (1024 * 1024))} MB budget`;
+    const msg = `Bundle size ${bytes.byteLength} bytes exceeds ${Math.round(MAX_BUNDLE_BYTES / (1024 * 1024))} MB budget`;
     console.error(`[FAIL] ${manifest.id}: ${msg}`);
     pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
     failures++;
@@ -353,7 +353,7 @@ for (const dirName of dirs) {
     if (img.url.startsWith('data:')) {
       if (!isLocal) {
         assetErrors.push(
-          `inline data: URIs are disallowed in production registry; host raster assets in plugins/${manifest.id}/assets/`,
+          `Inline data: URIs are disallowed in production registry; host raster assets in plugins/${manifest.id}/assets/`,
         );
       }
       continue;

@@ -2,7 +2,7 @@ Decorative botanical-style descendant family tree powered by **Topola**. Designe
 
 ### Highlights
 
-- Organic branching descendant layout with color-coded cards and portrait thumbnails.
-- Smooth zoom, pan, and click-to-refocus navigation on any descendant.
-- Supports **SVG**, **PNG**, **PDF**, and direct printing.
-- Runs 100% offline inside a zero-egress browser sandbox.
+- **Botanical descendant layout:** Organic branching descendant tree with color-coded cards and portrait avatars.
+- **Interactive navigation:** Smooth zoom, pan, and click-again navigation to re-root the chart on any descendant.
+- **Export & print:** Supports **SVG**, **PNG**, **PDF**, and direct printing.
+- **Offline & private:** Runs 100% offline inside a private browser sandbox.

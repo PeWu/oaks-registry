@@ -2,7 +2,7 @@ Focused biographical dossier for a single person, inspired by Topola Viewer's de
 
 ### Highlights
 
-- Displays portraits, vital dates, places, occupations, notes, and source citations from the expressive **Hub** format.
-- Jump directly to parents, spouses, siblings, and children via clickable family links.
-- Clean, distraction-free reading layout with print support.
-- Runs 100% offline inside a zero-egress sandbox.
+- **Complete biography:** Displays portraits, vital dates, places, occupations, notes, and source citations.
+- **Immediate family links:** Jump directly to parents, spouses, siblings, and children via clickable family links.
+- **Clean print layout:** Distraction-free reading layout with print support.
+- **Offline & private:** Runs 100% offline inside a private browser sandbox.

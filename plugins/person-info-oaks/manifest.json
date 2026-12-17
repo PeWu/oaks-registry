@@ -1,7 +1,7 @@
 {
   "id": "person-info-oaks",
   "title": "Person Info Page",
-  "description": "Full-pane biographical profile page modeled on Topola Viewer's details panel: portraits, immediate family navigation, chronological events, notes, sources, and validated external links.",
+  "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
   "version": "0.1.2",
   "releaseDate": "2026-12-16",
@@ -13,8 +13,8 @@
       "version": "0.1.2",
       "date": "2026-12-16",
       "changes": [
-        "Add Polish (`pl`) title and description to `manifest.locales`",
-        "Update Polish `setRoot` label to \"Pokaż drzewo dla tej osoby\""
+        "Add Polish title and description to the plugin manifest",
+        "Update Polish re-root button label to \"Pokaż drzewo dla tej osoby\""
       ]
     },
     {
@@ -50,14 +50,14 @@
     },
     {
       "url": "./assets/shot-2.png",
-      "caption": "Kowalski–Nowak Profile"
+      "caption": "Immediate Family & Life Events"
     }
   ],
   "curated": true,
   "locales": {
     "pl": {
       "title": "Dane osoby",
-      "description": "Pełnoekranowy profil biograficzny: portrety, nawigacja po najbliższej rodzinie, chronologiczne wydarzenia, notatki, źródła i zweryfikowane linki zewnętrzne."
+      "description": "Szczegółowy profil biograficzny: portrety, nawigacja po najbliższej rodzinie, chronologiczne wydarzenia, notatki, źródła i linki zewnętrzne."
     }
   }
 }
