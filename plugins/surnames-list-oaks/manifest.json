@@ -1,0 +1,48 @@
+{
+  "id": "surnames-list-oaks",
+  "title": "Surnames List",
+  "description": "Paternal and maternal ancestor surnames matrix ported from wikitree/wikitree-dynamic-tree: displays surnames by generation, scales and highlights each unique surname on its first appearance, cross-highlights repeated surnames on hover, and exports SVG/PNG/print reports.",
+  "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-18",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/surnames-list-oaks",
+  "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-18",
+      "changes": [
+        "Initial standalone OAKS v1 release ported from WikiTree's Surnames List view",
+        "Supports 2–8 ancestor generations, paternal/maternal column split, first-occurrence bold emphasis, toggleable `[?]` unknown placeholders, cross-generation hover highlighting, unique surnames summary ribbon, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.0/plugin.js",
+  "sha256": "98c9cd771446f9a31698644c47db7c888bac2e23feac3bf7ee4af537edfbfc29",
+  "networkAccess": [],
+  "supportedFormats": ["wikitree"],
+  "capabilities": {
+    "queries": ["getAncestors", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Paternal & Maternal Ancestor Surnames"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Compact Known-Only Surnames View"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Lista nazwisk",
+      "description": "Zestawienie nazwisk przodków ze strony ojca i matki przeniesione z wikitree/wikitree-dynamic-tree: wyświetla nazwiska według pokoleń, wyróżnia każde unikalne nazwisko przy pierwszym wystąpieniu, podświetla powtórzenia po najechaniu oraz eksportuje do SVG, PNG i druku."
+    }
+  }
+}

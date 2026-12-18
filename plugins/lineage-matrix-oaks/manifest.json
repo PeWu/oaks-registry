@@ -1,0 +1,48 @@
+{
+  "id": "lineage-matrix-oaks",
+  "title": "Lineage Matrix",
+  "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click-to-refocus, zoom/pan, and SVG/PNG/print exports.",
+  "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-17",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/lineage-matrix-oaks",
+  "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-17",
+      "changes": [
+        "Initial standalone OAKS v1 release ported from WikiTree's Lineage Matrix view",
+        "Supports 2–10 descendant generations, interleaved union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, parent quick-jump bar for leaf roots, drag-pan/zoom controls, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v0.1.0/plugin.js",
+  "sha256": "fd94d9e85e57984b0aa052fd6fbc3e953e549c18541947acf4182dabac01b5a4",
+  "networkAccess": [],
+  "supportedFormats": ["wikitree"],
+  "capabilities": {
+    "queries": ["getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "5-Generation Descendant Matrix (Kowalski Demo)"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Curie Family Lineage Matrix"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Macierz potomków",
+      "description": "Ortogonalna macierz potomków przeniesiona z wikitree/wikitree-dynamic-tree: wyświetla pokolenia przeplatane kolumnami związków (romby rodziców, koła małżonków, gwiazdki dzieci), podświetlanie ścieżki pokrewieństwa po najechaniu, kliknięcie zmieniające korzeń, powiększanie/przesuwanie oraz eksport do SVG, PNG i druku."
+    }
+  }
+}
