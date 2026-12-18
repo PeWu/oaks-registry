@@ -1,0 +1,48 @@
+{
+  "id": "generational-stats-oaks",
+  "title": "Generational Statistics",
+  "description": "Generational demographics table ported from wikitree/wikitree-dynamic-tree: analyzes ancestors or descendants by generation with profile completeness, pedigree collapse, birth-year ranges, marriage ages, generation lengths, lifespans, children and siblings averages, sortable drill-down lists, and SVG/PNG/print exports.",
+  "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-18",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/generational-stats-oaks",
+  "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-18",
+      "changes": [
+        "Initial standalone OAKS v1 release ported from WikiTree's Generational Statistics view",
+        "Supports Ancestors and Descendants modes (2–10 generations), gender and sibling filters, demographic highlight cards, sortable generation drill-down panel, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v0.1.0/plugin.js",
+  "sha256": "00affa348dab4f0b344fc86cab83daf28139613abb90515e43c58d3a3ca94497",
+  "networkAccess": [],
+  "supportedFormats": ["wikitree"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Ancestors Generational Statistics (Kowalski Demo)"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Descendants Generational Statistics"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Statystyki pokoleniowe",
+      "description": "Tabela demografii pokoleniowej przeniesiona z wikitree/wikitree-dynamic-tree: analizuje przodków lub potomków według pokoleń (kompletność profili, załamanie rodowodu, zakresy lat urodzenia, wiek ślubu, długość pokolenia, długość życia, średnia liczba dzieci i rodzeństwa), z sortowalnym podglądem osób oraz eksportem do SVG, PNG i druku."
+    }
+  }
+}
