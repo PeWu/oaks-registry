@@ -3,12 +3,19 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-17",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-19",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-19",
+      "changes": [
+        "Switch the `generations` setting from dropdown select to a numeric stepper (`type: 'number'`).\\n- Align CSS tokens with `--oaks-*`, set `color-scheme`, and add `:focus-visible` outlines on viewport controls."
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-17",
@@ -32,8 +39,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.2/plugin.js",
-  "sha256": "7936ba530d6d86a7c4d3f9b0b005556a94bd72254690b3b981305ef21a57d957",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.3/plugin.js",
+  "sha256": "13679e19c9fed0d721c8e243c3f2129dd3947083417db3cefd39c2b299f192d1",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

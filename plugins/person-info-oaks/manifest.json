@@ -3,12 +3,19 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.3",
-  "releaseDate": "2026-12-17",
+  "version": "0.1.4",
+  "releaseDate": "2026-12-19",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-19",
+      "changes": [
+        "Support light and dark themes via `onThemeChange` and `--oaks-*` CSS tokens while keeping printable HTML exports light.\\n- Center the empty state and add `:focus-visible` outlines on interactive controls."
+      ]
+    },
     {
       "version": "0.1.3",
       "date": "2026-12-17",
@@ -39,8 +46,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.3/plugin.js",
-  "sha256": "a72a4b011cd41e5bb2483a097e390e6e5fe37d7d4666b18be2df64bcb5a15599",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.4/plugin.js",
+  "sha256": "a44a1122f6019bb4384897d0e615fb375e145148876895df2598f0acbf54a2bc",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

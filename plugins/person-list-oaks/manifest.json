@@ -1,0 +1,40 @@
+{
+  "id": "person-list-oaks",
+  "title": "Person List",
+  "description": "Searchable, sortable list of people with unified name/date/place filtering, configurable columns, sex color-coding, and auto-scroll to the selected person.",
+  "locales": {
+    "pl": {
+      "title": "Lista osób",
+      "description": "Przeszukiwalna i sortowalna lista osób z jednoczesnym filtrowaniem po nazwisku, dacie i miejscu, konfigurowalnymi kolumnami, kolorowaniem według płci i automatycznym przewijaniem do wybranej osoby."
+    }
+  },
+  "author": "Przemek Wiech",
+  "homepageUrl": "https://github.com/PeWu/person-list-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAll", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "changes": [
+        "Initial release of Person List (`person-list-oaks`).",
+        "Unified search/filtering by name, date (including year ranges), and place.",
+        "Auto-scrolling to the selected person, with out-of-filter selected person pinned and clearly marked.",
+        "Configurable columns (last name, first name, birth date, birth place, death date, death place).",
+        "Configurable color-coding by sex (style and per-sex colors).",
+        "Sorting by last name, first name, and date of birth (ascending/descending).",
+        "Light/dark theme support, EN/PL localization, and printable HTML export."
+      ]
+    }
+  ],
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.1.0/plugin.js",
+  "sha256": "673fb3f7c5b4a82f9ba4fd75de96279e78deb1f602f9cf133dcaf1e0cd1717a4",
+  "curated": true
+}
