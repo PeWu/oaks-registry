@@ -1,40 +1,59 @@
 {
   "id": "person-list-oaks",
   "title": "Person List",
-  "description": "Searchable, sortable list of people with unified name/date/place filtering, configurable columns, sex color-coding, and auto-scroll to the selected person.",
-  "locales": {
-    "pl": {
-      "title": "Lista osób",
-      "description": "Przeszukiwalna i sortowalna lista osób z jednoczesnym filtrowaniem po nazwisku, dacie i miejscu, konfigurowalnymi kolumnami, kolorowaniem według płci i automatycznym przewijaniem do wybranej osoby."
-    }
-  },
+  "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "homepageUrl": "https://github.com/PeWu/person-list-oaks",
-  "protocolVersion": "1",
-  "networkAccess": [],
-  "supportedFormats": ["simple"],
-  "capabilities": {
-    "queries": ["getAll", "getPeople"],
-    "requiresCompleteDataset": false
-  },
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "releaseDate": "2026-12-19",
   "license": "Apache-2.0",
+  "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
     {
-      "version": "0.1.0",
+      "version": "0.2.0",
+      "date": "2026-12-19",
       "changes": [
-        "Initial release of Person List (`person-list-oaks`).",
-        "Unified search/filtering by name, date (including year ranges), and place.",
-        "Auto-scrolling to the selected person, with out-of-filter selected person pinned and clearly marked.",
-        "Configurable columns (last name, first name, birth date, birth place, death date, death place).",
-        "Configurable color-coding by sex (style and per-sex colors).",
-        "Sorting by last name, first name, and date of birth (ascending/descending).",
-        "Light/dark theme support, EN/PL localization, and printable HTML export."
+        "Reworked virtualized table rendering with fixed colgroup layout and pre-sorted filtering for instant responsiveness on 5,000+ person trees",
+        "Moved the out-of-filter selected person row into a sticky footer so clicking or double-clicking filtered rows causes zero layout shift",
+        "Updated sex color-coding to keep clean white/dark row backgrounds with a crisp colored strip on the left",
+        "Preserved row DOM nodes on selection so double-click to set root works reliably across all views",
+        "Reordered host settings so Birth place, Death place, Birth date, and Death date appear in the quick settings bar while Sorting stays in All options",
+        "Upgraded to @oaksjs/plugin@^0.1.3 and @oaksjs/devtools@^0.3.0 with auto-discovered Polish README"
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-19",
+      "changes": [
+        "Initial release of Person List (person-list-oaks) with unified search/filtering, configurable columns, sex color-coding, sorting, auto-scroll to selected person, light/dark themes, EN/PL localization, and printable HTML export"
       ]
     }
   ],
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.1.0/plugin.js",
-  "sha256": "673fb3f7c5b4a82f9ba4fd75de96279e78deb1f602f9cf133dcaf1e0cd1717a4",
-  "curated": true
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.0/plugin.js",
+  "sha256": "87d2456e267d00dc272c6f8ef09ef6e90d89e40faa9d68dd0ae1ded9f4164746",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAll", "getPeople", "getAncestors", "getDescendants"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Sortable Person List with Sex Color Strip & Birth/Death Columns"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Filtered View with Selected Person Pinned in Sticky Out-of-Filter Footer"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Lista osób",
+      "description": "Przeszukiwalna i sortowalna lista osób w drzewie rodzinnym z jednym polem filtrowania (imię, nazwisko, data, miejsce), konfigurowalnymi kolumnami urodzenia i śmierci, opcjonalnym kolorowaniem według płci, automatycznym przewijaniem do wybranej osoby oraz eksportem do druku."
+    }
+  }
 }

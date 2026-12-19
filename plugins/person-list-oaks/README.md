@@ -1,8 +1,8 @@
-Searchable, sortable table of everyone in the family tree with unified filtering, customizable columns, and sex color-coding.
+Searchable, sortable **Person List** directory for [OAKS v1](https://github.com/PeWu/oaks) hosts — ideal as a companion pane alongside family tree charts and biographical profiles.
 
 ### Highlights
 
-- **Unified search:** Filter simultaneously by name, date (or year range), and place from one search box.
-- **Smart selection:** Auto-scrolls to the selected person and keeps them pinned with a clear indicator even when excluded by the active filter.
-- **Customizable display:** Configure visible columns (last name, first name, birth/death date and place), sorting, and sex color-coding.
-- **Offline & private:** Runs 100% offline inside a private browser sandbox.
+- **Unified search & filter:** Type any combination of names, dates, or places in a single search box (accent- and diacritic-insensitive, multi-term matching).
+- **Selected person always in view:** Automatically scrolls to the currently selected person when navigating in any pane. If the selected person does not match the active filter, they remain pinned and clearly marked as outside the filter.
+- **Configurable columns:** Toggle **Last name**, **First name**, **Birth date**, **Birth place**, **Death date**, and **Death place** independently in the host settings.
+- **Flexible sorting & styling:** Sort ascending or descending by **Last name**, **First name**, or **Birth date** (via column headers or host settings), with optional **color-coding by sex**, light/dark theme support, EN/PL localization, and printable HTML export.
