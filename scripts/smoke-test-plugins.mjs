@@ -155,9 +155,10 @@ try {
     const unexpectedRequests = [];
 
     const allowedOrigins = new Set([origin, ...manifest.networkAccess]);
+    let allowedExactBundleUrl = null;
     if (/^https?:\/\//i.test(manifest.bundleUrl)) {
       try {
-        allowedOrigins.add(new URL(manifest.bundleUrl).origin);
+        allowedExactBundleUrl = new URL(manifest.bundleUrl).href;
       } catch {
         // handled by loader
       }
@@ -176,8 +177,9 @@ try {
       const url = req.url();
       if (url.startsWith('blob:') || url.startsWith('data:') || url.startsWith('about:')) return;
       try {
-        const reqOrigin = new URL(url).origin;
-        if (!allowedOrigins.has(reqOrigin)) {
+        const parsed = new URL(url);
+        if (allowedExactBundleUrl && parsed.href === allowedExactBundleUrl) return;
+        if (!allowedOrigins.has(parsed.origin)) {
           unexpectedRequests.push(`${req.method()} ${url}`);
         }
       } catch {
@@ -198,10 +200,7 @@ try {
       await page.goto(origin, { waitUntil: 'domcontentloaded' });
 
       // Adjust relative bundleUrl for local serving so PluginBundleLoader resolves against /manifests/
-      const manifestUrl =
-        args.local && !/^https?:\/\//i.test(manifest.bundleUrl)
-          ? `${origin}/manifests/${manifest.id}.json`
-          : `${origin}/manifests/${manifest.id}.json`;
+      const manifestUrl = `${origin}/manifests/${manifest.id}.json`;
 
       if (args.local && !/^https?:\/\//i.test(manifest.bundleUrl)) {
         const normalizedRel = manifest.bundleUrl.replace(/^\.\//, '/');

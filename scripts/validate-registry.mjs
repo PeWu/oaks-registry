@@ -28,6 +28,7 @@ import {
   MAX_BUNDLE_BYTES,
   MAX_PREVIEW_BYTES,
   MAX_SCREENSHOT_BYTES,
+  detectImageMime,
   discoverPluginDirs,
   extractGitHubRepo,
   loadPluginSource,
@@ -36,6 +37,90 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const registryRoot = path.resolve(__dirname, '..');
+const FETCH_TIMEOUT_MS = 15_000;
+const FETCH_MAX_ATTEMPTS = 3;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function fetchWithRetry(
+  url,
+  { timeoutMs = FETCH_TIMEOUT_MS, maxAttempts = FETCH_MAX_ATTEMPTS } = {},
+) {
+  let lastError;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const resp = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+      if (resp.status >= 500 && resp.status < 600 && attempt < maxAttempts) {
+        await resp.body?.cancel().catch(() => {});
+        await sleep(500 * 2 ** (attempt - 1));
+        continue;
+      }
+      return resp;
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts) {
+        await sleep(500 * 2 ** (attempt - 1));
+        continue;
+      }
+      throw lastError;
+    }
+  }
+  throw lastError;
+}
+
+async function readResponseBytesBounded(resp, maxBytes) {
+  const contentLengthHeader = resp.headers.get('content-length');
+  if (contentLengthHeader) {
+    const declared = Number(contentLengthHeader);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      await resp.body?.cancel().catch(() => {});
+      return { ok: false, bytesRead: declared };
+    }
+  }
+  if (!resp.body) {
+    return { ok: true, bytes: Buffer.alloc(0) };
+  }
+  const reader = resp.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, bytesRead: total };
+      }
+      chunks.push(value);
+    }
+    return { ok: true, bytes: Buffer.concat(chunks, total) };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+function checkImmutableBundleUrl(bundleUrl) {
+  let parsed;
+  try {
+    parsed = new URL(bundleUrl);
+  } catch {
+    return `Invalid bundleUrl "${bundleUrl}"`;
+  }
+  const pathname = parsed.pathname;
+  if (/(?:^|\/)latest(?:\/|$)/i.test(pathname)) {
+    return `Mutable bundleUrl "${bundleUrl}" is disallowed (contains "/latest/"); pin to an immutable version or commit SHA.`;
+  }
+  if (/@(?:main|master|latest|head)(?:\/|$)/i.test(pathname)) {
+    return `Mutable bundleUrl "${bundleUrl}" is disallowed (uses a mutable branch/tag ref); pin to an immutable version or commit SHA.`;
+  }
+  if (/\/refs\/heads\//i.test(pathname)) {
+    return `Mutable bundleUrl "${bundleUrl}" is disallowed (references a branch via /refs/heads/); pin to an immutable version or commit SHA.`;
+  }
+  return null;
+}
 
 function parseArgs(argv) {
   const args = { local: false, verifyAttestations: false, baseRef: null, out: null };
@@ -150,18 +235,37 @@ async function validateRemoteImage(url, { isPreview }) {
   if (!/^https:\/\//i.test(url)) {
     return `Remote mode requires https:// or local ./assets/... image URL (got "${url}")`;
   }
-  const resp = await fetch(url);
+  let resp;
+  try {
+    resp = await fetchWithRetry(url);
+  } catch (err) {
+    return `Error fetching image ${url}: ${err instanceof Error ? err.message : String(err)}`;
+  }
   if (!resp.ok) {
+    await resp.body?.cancel().catch(() => {});
     return `HTTP ${resp.status} fetching image ${url}`;
   }
   const contentType = (resp.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (!ALLOWED_IMAGE_MIMES.has(contentType)) {
+    await resp.body?.cancel().catch(() => {});
     return `Unsupported image content-type "${contentType}" at ${url} (allowed: ${[...ALLOWED_IMAGE_MIMES].join(', ')})`;
   }
-  const bytes = Buffer.from(await resp.arrayBuffer());
   const limit = isPreview ? MAX_PREVIEW_BYTES : MAX_SCREENSHOT_BYTES;
-  if (bytes.byteLength > limit) {
-    return `Remote image ${url} is ${bytes.byteLength} bytes, exceeding ${Math.round(limit / 1024)} KB limit`;
+  let readResult;
+  try {
+    readResult = await readResponseBytesBounded(resp, limit);
+  } catch (err) {
+    return `Error reading image ${url}: ${err instanceof Error ? err.message : String(err)}`;
+  }
+  if (!readResult.ok) {
+    return `Remote image ${url} exceeds ${Math.round(limit / 1024)} KB limit`;
+  }
+  const detectedMime = detectImageMime(readResult.bytes);
+  if (!detectedMime) {
+    return `Remote image ${url} does not have valid PNG, JPEG, or WebP magic bytes`;
+  }
+  if (detectedMime !== contentType) {
+    return `Remote image ${url} content-type "${contentType}" does not match detected format "${detectedMime}"`;
   }
   return null;
 }
@@ -257,8 +361,25 @@ for (const dirName of dirs) {
       failures++;
       continue;
     }
-    const resp = await fetch(manifest.bundleUrl);
+    const mutabilityErr = checkImmutableBundleUrl(manifest.bundleUrl);
+    if (mutabilityErr) {
+      console.error(`[FAIL] ${manifest.id}: ${mutabilityErr}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [mutabilityErr] });
+      failures++;
+      continue;
+    }
+    let resp;
+    try {
+      resp = await fetchWithRetry(manifest.bundleUrl);
+    } catch (err) {
+      const msg = `Error fetching ${manifest.bundleUrl}: ${err instanceof Error ? err.message : String(err)}`;
+      console.error(`[FAIL] ${manifest.id}: ${msg}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
+      failures++;
+      continue;
+    }
     if (!resp.ok) {
+      await resp.body?.cancel().catch(() => {});
       const msg = `HTTP ${resp.status} fetching ${manifest.bundleUrl}`;
       console.error(`[FAIL] ${manifest.id}: ${msg}`);
       pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
@@ -266,14 +387,32 @@ for (const dirName of dirs) {
       continue;
     }
     const acao = resp.headers.get('access-control-allow-origin');
-    if (!acao) {
-      const msg = `Missing Access-Control-Allow-Origin header on ${manifest.bundleUrl}`;
+    if (!acao || acao.trim() !== '*') {
+      await resp.body?.cancel().catch(() => {});
+      const msg = `Expected Access-Control-Allow-Origin: * on ${manifest.bundleUrl} (got ${acao ? `"${acao}"` : 'missing'})`;
       console.error(`[FAIL] ${manifest.id}: ${msg}`);
       pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
       failures++;
       continue;
     }
-    bytes = Buffer.from(await resp.arrayBuffer());
+    let readResult;
+    try {
+      readResult = await readResponseBytesBounded(resp, MAX_BUNDLE_BYTES);
+    } catch (err) {
+      const msg = `Error reading ${manifest.bundleUrl}: ${err instanceof Error ? err.message : String(err)}`;
+      console.error(`[FAIL] ${manifest.id}: ${msg}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
+      failures++;
+      continue;
+    }
+    if (!readResult.ok) {
+      const msg = `Bundle size exceeds ${Math.round(MAX_BUNDLE_BYTES / (1024 * 1024))} MB budget`;
+      console.error(`[FAIL] ${manifest.id}: ${msg}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
+      failures++;
+      continue;
+    }
+    bytes = readResult.bytes;
   }
 
   if (bytes.byteLength > MAX_BUNDLE_BYTES) {
@@ -300,39 +439,52 @@ for (const dirName of dirs) {
   if (args.verifyAttestations && !isLocal) {
     const repo = extractGitHubRepo(manifest.repositoryUrl);
     if (!repo) {
-      console.warn(
-        `[WARN] ${manifest.id}: skipping GitHub attestation check (repositoryUrl is not a GitHub repo)`,
-      );
-    } else {
-      const check = verifyGitHubAttestation(manifest.id, bytes, repo);
-      if (!check.ok) {
-        console.error(`[FAIL] ${manifest.id}: ${check.error}`);
-        pluginReports.push({ id: manifest.id, ok: false, errors: [check.error] });
-        failures++;
-        continue;
-      }
-      attestedCommit = check.attestedCommit;
-      attestationNote = `, provenance verified (${repo}${attestedCommit ? `@${attestedCommit.slice(0, 7)}` : ''})`;
+      const msg = `SLSA provenance verification requires a GitHub repositoryUrl (got "${manifest.repositoryUrl ?? ''}")`;
+      console.error(`[FAIL] ${manifest.id}: ${msg}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [msg] });
+      failures++;
+      continue;
+    }
+    const check = verifyGitHubAttestation(manifest.id, bytes, repo);
+    if (!check.ok) {
+      console.error(`[FAIL] ${manifest.id}: ${check.error}`);
+      pluginReports.push({ id: manifest.id, ok: false, errors: [check.error] });
+      failures++;
+      continue;
+    }
+    attestedCommit = check.attestedCommit;
+    attestationNote = `, provenance verified (${repo}${attestedCommit ? `@${attestedCommit.slice(0, 7)}` : ''})`;
 
-      // Also resolve previous attested commit when bundle changed (for source-diff AI review)
-      if (
-        prevManifest &&
-        prevManifest.bundleUrl &&
-        prevManifest.bundleUrl !== manifest.bundleUrl &&
-        /^https:\/\//i.test(prevManifest.bundleUrl)
-      ) {
-        try {
-          const prevResp = await fetch(prevManifest.bundleUrl);
-          if (prevResp.ok) {
-            const prevBytes = Buffer.from(await prevResp.arrayBuffer());
-            const prevCheck = verifyGitHubAttestation(`${manifest.id}-prev`, prevBytes, repo);
-            if (prevCheck.ok) {
-              prevAttestedCommit = prevCheck.attestedCommit;
+    // Also resolve previous attested commit when bundle changed (for source-diff AI review)
+    const prevRepo = extractGitHubRepo(prevManifest?.repositoryUrl);
+    if (
+      prevManifest &&
+      prevRepo &&
+      typeof prevManifest.sha256 === 'string' &&
+      prevManifest.bundleUrl &&
+      prevManifest.bundleUrl !== manifest.bundleUrl &&
+      /^https:\/\//i.test(prevManifest.bundleUrl)
+    ) {
+      try {
+        const prevResp = await fetchWithRetry(prevManifest.bundleUrl);
+        if (prevResp.ok) {
+          const prevRead = await readResponseBytesBounded(prevResp, MAX_BUNDLE_BYTES);
+          if (prevRead.ok) {
+            const prevActualSha = crypto.createHash('sha256').update(prevRead.bytes).digest('hex');
+            if (prevActualSha === prevManifest.sha256) {
+              const prevCheck = verifyGitHubAttestation(
+                `${manifest.id}-prev`,
+                prevRead.bytes,
+                prevRepo,
+              );
+              if (prevCheck.ok) {
+                prevAttestedCommit = prevCheck.attestedCommit;
+              }
             }
           }
-        } catch {
-          // best-effort previous commit lookup for diffing
         }
+      } catch {
+        // best-effort previous commit lookup for diffing
       }
     }
   }

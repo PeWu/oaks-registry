@@ -8,6 +8,53 @@ export const MAX_PREVIEW_BYTES = 250 * 1024;
 export const MAX_SCREENSHOT_BYTES = 500 * 1024;
 export const MAX_BUNDLE_BYTES = 3 * 1024 * 1024;
 
+const EXT_TO_IMAGE_MIME = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+};
+
+/**
+ * Inspects magic bytes for PNG, JPEG, or WebP and returns the detected MIME type or null.
+ */
+export function detectImageMime(bytes) {
+  if (!bytes || bytes.length < 3) return null;
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47 &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return 'image/png';
+  }
+  // JPEG: FF D8 FF
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    return 'image/jpeg';
+  }
+  // WebP: RIFF....WEBP
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    return 'image/webp';
+  }
+  return null;
+}
+
 export function discoverPluginDirs(registryRoot) {
   const pluginsRoot = path.join(registryRoot, 'plugins');
   if (!fs.existsSync(pluginsRoot)) return [];
@@ -78,7 +125,7 @@ export function loadPluginSource(registryRoot, dirName) {
     .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b));
   for (const fileName of localizedReadmeFiles) {
-    const match = /^README\.(.+)\.md$/.exec(fileName);
+    const match = /^README\.([a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)\.md$/.exec(fileName);
     if (!match) continue;
     const lang = match[1];
     if (
@@ -167,6 +214,29 @@ export function resolveAndValidateLocalAsset(pluginDir, relUrl, { isPreview = fa
     return {
       ok: false,
       error: `Asset "${relUrl}" is ${stat.size} bytes, exceeding ${Math.round(limit / 1024)} KB limit`,
+    };
+  }
+
+  const header = Buffer.alloc(12);
+  let bytesRead = 0;
+  const fd = fs.openSync(resolved, 'r');
+  try {
+    bytesRead = fs.readSync(fd, header, 0, 12, 0);
+  } finally {
+    fs.closeSync(fd);
+  }
+  const detectedMime = detectImageMime(header.subarray(0, bytesRead));
+  if (!detectedMime) {
+    return {
+      ok: false,
+      error: `Asset "${relUrl}" does not have valid PNG, JPEG, or WebP magic bytes`,
+    };
+  }
+  const expectedMime = EXT_TO_IMAGE_MIME[ext];
+  if (expectedMime && detectedMime !== expectedMime) {
+    return {
+      ok: false,
+      error: `Asset "${relUrl}" extension "${ext}" does not match detected image format "${detectedMime}"`,
     };
   }
 
