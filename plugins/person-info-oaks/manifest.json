@@ -3,12 +3,21 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.6",
+      "date": "2026-12-20",
+      "changes": [
+        "Inline `blob:` portraits into standalone `print-html` exports and migrate portrait caching to `createMediaCache` with `onDestroy()` cleanup",
+        "Fix UTC-vs-local date offset bug via `formatSimpleDate`, patch loaded portraits in place, and expose visibility settings in `settingsSchema`",
+        "Adopt `@oaksjs/plugin@^0.1.4` helpers, fix narrow-pane overflow and dark-mode button hover contrast, and add Vitest test suite"
+      ]
+    },
     {
       "version": "0.1.5",
       "date": "2026-12-20",
@@ -54,8 +63,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.5/plugin.js",
-  "sha256": "4a3417558c58d69b95d97b8add7cdceadd1f7be56c4a9ffa2f7bf03596dc3dd1",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.6/plugin.js",
+  "sha256": "e5d8656b52f48a4e8a520a2dd52f1e708574606d80f69cfbec76c7b34ea7664b",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

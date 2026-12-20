@@ -3,12 +3,21 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "releaseDate": "2026-12-20",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.5",
+      "date": "2026-12-20",
+      "changes": [
+        "Add keyboard navigation (`Tab`/`Enter`/`Space`) on fan wedges, in-place selection overlay, and dark-mode gradient palettes",
+        "Fix dark-mode `print-html`/`svg` export legibility and narrow-pane selection pill overlap with the zoom toolbar",
+        "Adopt `@oaksjs/plugin@^0.1.4` helpers, partial-source notice banner, localized `N.N.` fallback, and expanded Vitest tests"
+      ]
+    },
     {
       "version": "0.1.4",
       "date": "2026-12-20",
@@ -47,8 +56,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.4/plugin.js",
-  "sha256": "f8b3e779aec3ce0ad28988843cd0d06eca68cfb58b2ed022f923ba7fabf43293",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.5/plugin.js",
+  "sha256": "2146c6e95ddfe47c6ee9d8e2eea801efcb23342dea12f8a49d5fca2c4b4409cf",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
