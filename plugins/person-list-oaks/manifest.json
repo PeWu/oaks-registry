@@ -3,12 +3,22 @@
   "title": "Person List",
   "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
+    {
+      "version": "0.2.4",
+      "date": "2026-12-20",
+      "changes": [
+        "Catch non-`CANCELLED` `getAll` errors inside `loadData()` and render an in-pane error state while still completing `onInit`",
+        "Improve dark-mode surface hierarchy (`--oaks-surface-solid`), use a neutral compact root dot below `420px`, clamp `.pl-outside-badge` in narrow panes, and align `.pl-col-actions` width to `32px`",
+        "Add `aria-rowcount` / `aria-rowindex` grid attributes, wire `Home`/`End`/`PageUp`/`PageDown` keyboard navigation, and debounce `persistPluginState()` during search input",
+        "Adopt `@oaksjs/plugin@^0.1.6` helpers (`isPartialSubgraph`, `mergeSimpleData`, `sanitizeSex`, `autoMountPlugin`) and `@oaksjs/devtools@^0.3.2`, update `README.md` manifest URL, and expand unit/lifecycle tests"
+      ]
+    },
     {
       "version": "0.2.3",
       "date": "2026-12-20",
@@ -59,8 +69,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.3/plugin.js",
-  "sha256": "21005078a1e24851a5a73c886f612d5a539c85ea0bb194dfe2682310fc26134c",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.4/plugin.js",
+  "sha256": "ed5ff8a691cc07d1694adf1ef2e41ec37ce4b5f1602cb954ad6b0656cef04074",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

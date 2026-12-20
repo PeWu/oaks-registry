@@ -186,15 +186,15 @@ importers:
   .:
     dependencies:
       '@oaksjs/plugin':
-        specifier: ^0.1.2
-        version: 0.1.2
+        specifier: ^0.1.6
+        version: 0.1.6
     devDependencies:
       '@oaksjs/datasource':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.2.5
+        version: 0.2.5
       '@oaksjs/shell':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.2.4
+        version: 0.2.4
       esbuild:
         specifier: ^0.25.4
         version: 0.25.12
@@ -363,21 +363,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oaksjs/datasource@0.1.1':
-    resolution: {integrity: sha512-dRA46loXjFjXEeAyO56iTqE/lP6r9CFUgalups6go5/FLZWAb5bTBqjVTe5kQ1XccWE4g0II1i3NygTIS/8YJw==}
+  '@oaksjs/datasource@0.2.5':
+    resolution: {integrity: sha512-IVgeQP34EyTgPAiDgljMa21U1EsEfpCKE6Rgd9AHEf6dFlr3XQkx9RLJ+s2560BB9MVYxW+D45D5MERehVtoDQ==}
 
-  '@oaksjs/plugin@0.1.2':
-    resolution: {integrity: sha512-K89vkqEJMbzf3woGRGKDrSaacU4P5fw0IlbgCyNpa15CxJIQT/aJFe/IW0gh9fqM14DWzzC5OtBG8QcewAMksg==}
+  '@oaksjs/plugin@0.1.6':
+    resolution: {integrity: sha512-eNISrrVBlVHQYs/xzkDWg6kCgxPM0E9ZJh4h5Wz7pM98L17zqAKsoKqw228J3FZER6FzRuL7zAz7EoVzajmbGQ==}
 
-  '@oaksjs/shell@0.1.1':
-    resolution: {integrity: sha512-2FKdj0Pgi41HcDC0GjlG8GcEp21HqJm9I6VUbM0X8d1Dcz7TYt4yrXvZ5Fp5T+OMmMxi8jgyX1vXLT7dEL3dYw==}
-
-  buffer-from@1.1.2:
-    resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
-
-  concat-stream@2.0.0:
-    resolution: {integrity: sha512-MWufYdFw53ccGjCA+Ol7XJYpAlW6/prSMzuPOTRnJGcGzuhLn4Scrz7qf6o8bROZ514ltazcIFJZevcfbo0x7A==}
-    engines: {'0': node >= 6.0}
+  '@oaksjs/shell@0.2.4':
+    resolution: {integrity: sha512-Ebi3HvKX4+oWh25RhDfes9BU/nZtOl9QyDwoWFQHcvka0CQ5QwYCUyLPz2ywqImj625Y7saZAvkJTWx0ZuYn1A==}
 
   esbuild@0.25.12:
     resolution: {integrity: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==}
@@ -391,13 +384,6 @@ packages:
     resolution: {integrity: sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
-
-  inherits@2.0.4:
-    resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
-
-  parse-gedcom@1.0.5:
-    resolution: {integrity: sha512-G/VnCs7Ka/6u3ekzef0L3Z4pD1ppGNPC2RP5lTP4iTMigd8DCZkOMFkLmTk2N8cSnJ5bK0jZPuJki4T6PHfycw==}
-    hasBin: true
 
   playwright-core@1.58.2:
     resolution: {integrity: sha512-yZkEtftgwS8CsfYo7nm0KE8jsvm6i/PTgVtB8DL726wNf6H2IMsDuxCpJj59KDaxCtSnrWan2AeDqM7JBaultg==}
@@ -413,26 +399,6 @@ packages:
     resolution: {integrity: sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==}
     engines: {node: '>=14'}
     hasBin: true
-
-  readable-stream@3.6.2:
-    resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
-    engines: {node: '>= 6'}
-
-  safe-buffer@5.2.1:
-    resolution: {integrity: sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==}
-
-  string_decoder@1.4.0:
-    resolution: {integrity: sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==}
-
-  tree-crawl@1.2.2:
-    resolution: {integrity: sha512-z1Or/cFreevESD/U7w1mFdxcQi9MOCZtRwD8zD+o1AetbE4jZEWlqiGMSnLKDXrwfmPNU7bqvq3hz9d/cmZ87g==}
-    engines: {node: '>=5'}
-
-  typedarray@0.0.6:
-    resolution: {integrity: sha512-/aCDEGatGvZ2BIk+HmLf4ifCJFwvKFNb9/JeZPMulfgFracn9QFcAf5GO8B/mweUjSoblS5In0cWhqpfs/5PQA==}
-
-  util-deprecate@1.0.2:
-    resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
 snapshots:
 
@@ -514,27 +480,17 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@oaksjs/datasource@0.1.1':
+  '@oaksjs/datasource@0.2.5':
     dependencies:
-      '@oaksjs/plugin': 0.1.2
-      '@oaksjs/shell': 0.1.1
+      '@oaksjs/plugin': 0.1.6
+      '@oaksjs/shell': 0.2.4
       fflate: 0.8.4
-      parse-gedcom: 1.0.5
 
-  '@oaksjs/plugin@0.1.2': {}
+  '@oaksjs/plugin@0.1.6': {}
 
-  '@oaksjs/shell@0.1.1':
+  '@oaksjs/shell@0.2.4':
     dependencies:
-      '@oaksjs/plugin': 0.1.2
-
-  buffer-from@1.1.2: {}
-
-  concat-stream@2.0.0:
-    dependencies:
-      buffer-from: 1.1.2
-      inherits: 2.0.4
-      readable-stream: 3.6.2
-      typedarray: 0.0.6
+      '@oaksjs/plugin': 0.1.6
 
   esbuild@0.25.12:
     optionalDependencies:
@@ -570,13 +526,6 @@ snapshots:
   fsevents@2.3.2:
     optional: true
 
-  inherits@2.0.4: {}
-
-  parse-gedcom@1.0.5:
-    dependencies:
-      concat-stream: 2.0.0
-      tree-crawl: 1.2.2
-
   playwright-core@1.58.2: {}
 
   playwright@1.58.2:
@@ -586,21 +535,3 @@ snapshots:
       fsevents: 2.3.2
 
   prettier@3.10.2: {}
-
-  readable-stream@3.6.2:
-    dependencies:
-      inherits: 2.0.4
-      string_decoder: 1.4.0
-      util-deprecate: 1.0.2
-
-  safe-buffer@5.2.1: {}
-
-  string_decoder@1.4.0:
-    dependencies:
-      safe-buffer: 5.2.1
-
-  tree-crawl@1.2.2: {}
-
-  typedarray@0.0.6: {}
-
-  util-deprecate@1.0.2: {}

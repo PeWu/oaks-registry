@@ -3,12 +3,22 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.12",
+      "date": "2026-12-20",
+      "changes": [
+        "Upgrade to `topola@^4.2.0`, `@oaksjs/plugin@^0.1.6`, and `@oaksjs/devtools@^0.3.2`",
+        "Recover gracefully from non-`CANCELLED` query errors with an in-pane notice/error state instead of crashing the chart",
+        "Localize Topola expander and person `aria-label`s, cap `maxNodes` at 20,000, fix `.frame` selection highlight and dark-mode expander theme tokens",
+        "Reject unknown export formats, validate export `scale` and canvas context, prioritize `primaryMediaId`, merge occupations/titles/notes/alternateNames, and expand unit tests"
+      ]
+    },
     {
       "version": "0.1.11",
       "date": "2026-12-20",
@@ -97,8 +107,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.11/plugin.js",
-  "sha256": "03e58214c0b15cd9b22f672039e5b4df87db6f6c0857887650a1cd9d3ed5611c",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.12/plugin.js",
+  "sha256": "46d2212fe71cd5cfd560928029f596e650517eb68b3451e4cd085255fb2f6193",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

@@ -1,8 +1,8 @@
-Przejrzysta karta biograficzna pojedynczej osoby, inspirowana panelem szczegółów z Topola Viewer.
+Szczegółowy profil biograficzny jednej osoby, inspirowany panelem szczegółów Topola Viewer.
 
 ### Najważniejsze funkcje
 
-- **Pełna biografia:** Wyświetla portrety, daty i miejsca wydarzeń życiowych, zawody, notatki oraz cytowania źródeł.
-- **Linki do najbliższej rodziny:** Przechodź bezpośrednio do rodziców, małżonków, rodzeństwa i dzieci za pomocą klikalnych linków.
-- **Czytelny układ do druku:** Minimalistyczny widok bez rozpraszaczy z obsługą drukowania.
-- **Offline i prywatność:** Działa w 100% offline wewnątrz prywatnej piaskownicy przeglądarki.
+- **Kompletna biografia:** Wyświetla portrety, daty wydarzeń życiowych, miejsca, zawody, notatki i cytowania źródeł.
+- **Nawigacja po najbliższej rodzinie:** Bezpośrednie przechodzenie do rodziców, małżonków, rodzeństwa i dzieci za pomocą klikalnych linków.
+- **Czytelny układ do druku:** Przejrzysty widok bez zbędnych elementów ze wsparciem eksportu do druku.
+- **Offline i prywatnie:** Działa w 100% offline w prywatnej piaskownicy przeglądarki.

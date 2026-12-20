@@ -19,11 +19,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.2"
+    "@oaksjs/plugin": "^0.1.6"
   },
   "devDependencies": {
-    "@oaksjs/datasource": "^0.1.1",
-    "@oaksjs/shell": "^0.1.1",
+    "@oaksjs/datasource": "^0.2.5",
+    "@oaksjs/shell": "^0.2.4",
     "esbuild": "^0.25.4",
     "playwright": "1.58.2",
     "prettier": "^3.5.3"

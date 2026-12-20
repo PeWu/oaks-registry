@@ -3,12 +3,21 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.12",
+      "date": "2026-12-20",
+      "changes": [
+        "Upgrade to `topola@^4.2.0`, `@oaksjs/plugin@^0.1.6`, and `@oaksjs/devtools@^0.3.2`, using `patchConfig({ schemes })` for zero-relayout selection highlights, `personLabel` for full-name SVG accessibility, and `autoMountPlugin`",
+        "Recover from non-cancelled query errors with a localized in-pane notice or empty state while preserving the last valid chart, and separate `renderedRootId` from `pendingRootId` to prevent root desync on failed/cancelled lazy fetches",
+        "Avoid `getAll()` on lazy sources when `rootPersonId` is null, replace `JSON.stringify` diffing with structural field comparison, validate export scale and canvas context, clamp `descendantGenerations` to `[1, 8]`, and keep `baseGeneration` consistent across re-root paths"
+      ]
+    },
     {
       "version": "0.1.11",
       "date": "2026-12-20",
@@ -95,8 +104,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.11/plugin.js",
-  "sha256": "3a4b291941660ad2ad6a1a5abfaf7e26aeed618c63f22063122d9d36e82dbde6",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.12/plugin.js",
+  "sha256": "9bb2ddd5c236f3d4f80bbb15e5e32137ad16f2cf8f21afe1f313af25a45fef93",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

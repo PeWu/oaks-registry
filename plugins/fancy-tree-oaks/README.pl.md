@@ -1,8 +1,8 @@
-Dekoracyjne drzewo potomków w stylu botanicznym oparte na **Topoli**. Stworzone z myślą o plakatach rodzinnych do druku, pamiątkach rodowych i wizualnym opowiadaniu historii rodziny.
+Dekoracyjne drzewo potomków w stylu botanicznym oparte na **Topoli**. Zaprojektowane z myślą o plakatach rodzinnych do druku, pamiątkach rodowych i wizualnym opowiadaniu historii rodziny.
 
 ### Najważniejsze funkcje
 
-- **Botaniczny układ potomków:** Organicznie rozgałęzione drzewo potomków z kolorowymi kartami i portretami.
-- **Interaktywna nawigacja:** Płynne powiększanie, przesuwanie oraz ponowne kliknięcie osoby, aby ustawić ją jako korzeń wykresu.
-- **Eksport i druk:** Obsługuje eksport do **SVG**, **PNG**, **PDF** oraz bezpośredni druk.
-- **Offline i prywatność:** Działa w 100% offline wewnątrz prywatnej piaskownicy przeglądarki.
+- **Botaniczny układ potomków:** Organiczne, rozgałęzione drzewo potomków z okręgami kolorowanymi według pokoleń, płci lub w wersji monochromatycznej.
+- **Interaktywna nawigacja:** Płynne powiększanie, przesuwanie, obsługa klawiatury oraz zaznaczanie kliknięciem i zmiana osoby głównej podwójnym kliknięciem lub klawiszem Enter.
+- **Eksport i druk:** Obsługa formatów **SVG**, **PNG**, **PDF** oraz bezpośredniego drukowania.
+- **Offline i prywatnie:** Działa w 100% offline w prywatnej piaskownicy przeglądarki.

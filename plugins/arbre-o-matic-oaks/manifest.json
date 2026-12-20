@@ -3,12 +3,22 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "releaseDate": "2026-12-20",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.7",
+      "date": "2026-12-20",
+      "changes": [
+        "Migrate pan/zoom viewport to `createSvgViewport` from `@oaksjs/plugin@^0.1.6` and drop `d3-zoom`",
+        "Guard auto-mount via `autoMountPlugin` and prefix `<textPath>` IDs per render so detached exports never collide with live SVG IDs",
+        "Preserve user zoom on cosmetic setting changes, ignore pan-drag click releases, clear stale notices on `not-found`, and fix `setRoot` deduplication while loading",
+        "Validate export format up front, derive export filenames from the active hierarchy, add `--bundle dist/plugin.js` to `validate`, and expand unit tests"
+      ]
+    },
     {
       "version": "0.1.6",
       "date": "2026-12-20",
@@ -67,8 +77,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.6/plugin.js",
-  "sha256": "e9cd27b60b8e34570f8d1f44216dcff33b84a4acc49184adfe7f7ef965f42a82",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.7/plugin.js",
+  "sha256": "6978ef127bd5659063364eefc6737455009bd032cfcf2b63e7c826a8456caf4e",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
