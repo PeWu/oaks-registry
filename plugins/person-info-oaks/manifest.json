@@ -3,12 +3,20 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.4",
-  "releaseDate": "2026-12-19",
+  "version": "0.1.5",
+  "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.5",
+      "date": "2026-12-20",
+      "changes": [
+        "Cancel superseded profile fetches with `createRenderController()` and clean up in `onDestroy()`",
+        "Add visible `:focus-visible` outlines on profile action and navigation buttons"
+      ]
+    },
     {
       "version": "0.1.4",
       "date": "2026-12-19",
@@ -46,8 +54,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.4/plugin.js",
-  "sha256": "a44a1122f6019bb4384897d0e615fb375e145148876895df2598f0acbf54a2bc",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.5/plugin.js",
+  "sha256": "4a3417558c58d69b95d97b8add7cdceadd1f7be56c4a9ffa2f7bf03596dc3dd1",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

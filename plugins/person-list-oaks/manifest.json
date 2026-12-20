@@ -3,35 +3,45 @@
   "title": "Person List",
   "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "version": "0.2.0",
-  "releaseDate": "2026-12-19",
+  "version": "0.2.1",
+  "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
     {
+      "version": "0.2.1",
+      "date": "2026-12-20",
+      "changes": [
+        "Jump immediately when scrolling to a distant selected person while keeping smooth scrolling for nearby rows",
+        "Mount inside `#app`, adopt `--oaks-*` theme tokens and `color-scheme`, and make the partial-source notice dismissible",
+        "Remove duplicated sort controls from host settings and persist column-header sort state via OAKS `pluginState`",
+        "Add `createRenderController()` cancellation and `onDestroy()` cleanup"
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-19",
       "changes": [
-        "Reworked virtualized table rendering with fixed colgroup layout and pre-sorted filtering for instant responsiveness on 5,000+ person trees",
-        "Moved the out-of-filter selected person row into a sticky footer so clicking or double-clicking filtered rows causes zero layout shift",
+        "Reworked virtualized table rendering with fixed `<colgroup>` layout and pre-sorted filtering for instant responsiveness on 5,000+ person trees",
+        "Moved the out-of-filter selected person row into a sticky `<tfoot>` (`position: sticky; bottom: 0`) so clicking or double-clicking filtered rows causes zero layout shift",
         "Updated sex color-coding to keep clean white/dark row backgrounds with a crisp colored strip on the left",
         "Preserved row DOM nodes on selection so double-click to set root works reliably across all views",
         "Reordered host settings so Birth place, Death place, Birth date, and Death date appear in the quick settings bar while Sorting stays in All options",
-        "Upgraded to @oaksjs/plugin@^0.1.3 and @oaksjs/devtools@^0.3.0 with auto-discovered Polish README"
+        "Upgraded to `@oaksjs/plugin@^0.1.3` and `@oaksjs/devtools@^0.3.0` with auto-discovered Polish `PLUGIN_README.pl.md`"
       ]
     },
     {
       "version": "0.1.0",
       "date": "2026-12-19",
       "changes": [
-        "Initial release of Person List (person-list-oaks) with unified search/filtering, configurable columns, sex color-coding, sorting, auto-scroll to selected person, light/dark themes, EN/PL localization, and printable HTML export"
+        "Initial release of Person List (`person-list-oaks`) with unified search/filtering, configurable columns, sex color-coding, sorting, auto-scroll to selected person, light/dark themes, EN/PL localization, and printable HTML export"
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.0/plugin.js",
-  "sha256": "87d2456e267d00dc272c6f8ef09ef6e90d89e40faa9d68dd0ae1ded9f4164746",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.1/plugin.js",
+  "sha256": "0eb7d0fa1c598255fc8b70b9d15be026e0d3ab0ce2937a21909bfeac2c65b6ea",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

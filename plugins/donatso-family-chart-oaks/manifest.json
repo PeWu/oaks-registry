@@ -1,14 +1,24 @@
 {
   "id": "donatso-family-chart-oaks",
   "title": "Donatso Family Chart",
-  "description": "Interactive family tree powered by donatso/family-chart, with animated re-centering, multiple card styles, portrait avatars, marriage dates, sibling views, and SVG, PNG, and print exports.",
+  "description": "Interactive D3.js family tree visualization powered by donatso/family-chart: smooth animated re-centering, SVG and HTML card styles, portrait avatars, marriage labels, sibling views, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (based on donatso/family-chart)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-16",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-20",
+      "changes": [
+        "Fix erratic zoom in/out when clicking individuals",
+        "Single-click selects a person; double-click or the bottom-left selection pill re-roots the chart",
+        "Move pan/zoom controls to the bottom-right toolbar (−, ⤢, +, ⌖) and add ResizeObserver auto-refit",
+        "Adopt `--oaks-*` light/dark tokens, dismissible top-left partial-source banner, Sentence-case settings, and Polish manifest metadata"
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-16",
@@ -19,8 +29,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.0/plugin.js",
-  "sha256": "abf661226da62343afa114e52b88afc0434a90e01696e4f86d3c78c1a5927a42",
+  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.2/plugin.js",
+  "sha256": "6ff15aa475251c7197847093f29d9abaa25a09b721e1ec81b5c79d88c597f3f5",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -42,7 +52,7 @@
   "locales": {
     "pl": {
       "title": "Drzewo rodzinne Donatso",
-      "description": "Interaktywne drzewo rodzinne oparte na donatso/family-chart: płynne, animowane centrowanie, różne style kart, portrety, daty ślubów, podgląd rodzeństwa oraz eksport do SVG i PNG i obsługa drukowania."
+      "description": "Interaktywna wizualizacja drzewa rodzinnego D3.js oparta na donatso/family-chart: płynne animowane wyśrodkowanie, style kart SVG i HTML, portrety, etykiety małżeństw, widok rodzeństwa oraz eksport do SVG, PNG i druku."
     }
   }
 }
