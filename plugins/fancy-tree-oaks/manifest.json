@@ -3,12 +3,19 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.8",
-  "releaseDate": "2026-12-19",
+  "version": "0.1.9",
+  "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.9",
+      "date": "2026-12-20",
+      "changes": [
+        "Require double-click (or Enter / bottom-left pill) to re-root so single clicks always select only"
+      ]
+    },
     {
       "version": "0.1.8",
       "date": "2026-12-19",
@@ -70,8 +77,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.8/plugin.js",
-  "sha256": "6bb1096ce820adff211db805bd461bc2ce22f744daa448a4e2dbb782adb2f1cb",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.9/plugin.js",
+  "sha256": "8f42026d883b3a9e1efcc4d0d8c26addd8557d95d7273e200b6b2bc7c92b7542",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
