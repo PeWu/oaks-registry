@@ -3,12 +3,21 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.11",
+      "date": "2026-12-20",
+      "changes": [
+        "Adopt `@oaksjs/plugin@^0.1.5` (`createSvgViewport`, `inlineSvgBlobImages`, `mergeSettings`) and `@oaksjs/devtools@^0.3.1`",
+        "Use CSP-safe portrait inlining, honor `onExport` `scale` option, and add `:focus-visible` outlines for cards and expanders",
+        "Merge `All relatives` data on lazy sources without discarding `rootPersonId`, index people in a `Map`, rebuild graph on locale change, recenter on keyboard Enter, and add protocol tests"
+      ]
+    },
     {
       "version": "0.1.10",
       "date": "2026-12-20",
@@ -88,8 +97,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.10/plugin.js",
-  "sha256": "6e17f04f9b1c2298808bd174e931fe6cb333013440d6c90f268f9bb0ca198a86",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.11/plugin.js",
+  "sha256": "03e58214c0b15cd9b22f672039e5b4df87db6f6c0857887650a1cd9d3ed5611c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

@@ -3,12 +3,22 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "releaseDate": "2026-12-20",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.6",
+      "date": "2026-12-20",
+      "changes": [
+        "Fix false-positive partial-dataset banner on eager local GEDCOM sources via `isPartialSubgraph` from `@oaksjs/plugin@^0.1.5`",
+        "Refresh SVG wedge `aria-label` attributes on locale changes, set `aria-pressed` on selected wedges, and fix `setRoot` retry after `not-found`",
+        "Improve narrow-pane `fitToViewport` zoom range, light-background export contrast from dark mode, 10-generation text auto-fit performance, date range formatting, and dark-mode wedge hover",
+        "Adopt `mergeSettings`, add Polish and French plugin READMEs, and expand DOM and `createMockPluginHost` protocol tests"
+      ]
+    },
     {
       "version": "0.1.5",
       "date": "2026-12-20",
@@ -30,7 +40,8 @@
       "version": "0.1.3",
       "date": "2026-12-19",
       "changes": [
-        "Switch the `generations` setting from dropdown select to a numeric stepper (`type: 'number'`).\\n- Align CSS tokens with `--oaks-*`, set `color-scheme`, and add `:focus-visible` outlines on viewport controls."
+        "Switch the `generations` setting from dropdown select to a numeric stepper (`type: 'number'`).",
+        "Align CSS tokens with `--oaks-*`, set `color-scheme`, and add `:focus-visible` outlines on viewport controls."
       ]
     },
     {
@@ -56,8 +67,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.5/plugin.js",
-  "sha256": "2146c6e95ddfe47c6ee9d8e2eea801efcb23342dea12f8a49d5fca2c4b4409cf",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.6/plugin.js",
+  "sha256": "e9cd27b60b8e34570f8d1f44216dcff33b84a4acc49184adfe7f7ef965f42a82",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

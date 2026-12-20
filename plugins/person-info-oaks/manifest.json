@@ -3,12 +3,21 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.7",
+      "date": "2026-12-20",
+      "changes": [
+        "Handle non-cancelled query errors inline with localized messaging, guard external link clicks, and avoid redundant fetches when root changes leave the active person unchanged",
+        "Adopt `@oaksjs/plugin@^0.1.5` (`mergeSettings`), prioritize `primaryMediaId` loading, parallelize `print-html` portrait conversion, and add Polish plugin README",
+        "Improve print pagination, narrow-pane text wrapping, missing-person vs empty state handling, name trimming, and heading semantics; add protocol lifecycle tests"
+      ]
+    },
     {
       "version": "0.1.6",
       "date": "2026-12-20",
@@ -30,7 +39,8 @@
       "version": "0.1.4",
       "date": "2026-12-19",
       "changes": [
-        "Support light and dark themes via `onThemeChange` and `--oaks-*` CSS tokens while keeping printable HTML exports light.\\n- Center the empty state and add `:focus-visible` outlines on interactive controls."
+        "Support light and dark themes via `onThemeChange` and `--oaks-*` CSS tokens while keeping printable HTML exports light.",
+        "Center the empty state and add `:focus-visible` outlines on interactive controls."
       ]
     },
     {
@@ -63,8 +73,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.6/plugin.js",
-  "sha256": "e5d8656b52f48a4e8a520a2dd52f1e708574606d80f69cfbec76c7b34ea7664b",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.7/plugin.js",
+  "sha256": "9c161fbdc5319b125e65d00dcb5102101209687acb5dd64f2d3f6fcae2b711c7",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

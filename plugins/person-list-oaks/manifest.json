@@ -3,12 +3,22 @@
   "title": "Person List",
   "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "releaseDate": "2026-12-20",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
+    {
+      "version": "0.2.3",
+      "date": "2026-12-20",
+      "changes": [
+        "Fix async data-merge and selection races on lazy sources, preserve cached profiles when root clears, use `mergeSettings` for default resets, and ignore double-clicks on root action buttons",
+        "Improve narrow-pane and dark-mode layout: clip overflowing headers, render compact root badges below 420px, center empty states, use theme-aware shadows, and avoid duplicating `fullName` in empty cells",
+        "Fix keyboard navigation order from the sticky out-of-filter footer, restore table focus across virtual re-renders, add `role=\"grid\"` with localized `aria-label`, and remove unused `qualBetween` i18n key",
+        "Adopt `@oaksjs/plugin@^0.1.5` and `@oaksjs/devtools@^0.3.1`, export `createPersonListPluginCallbacks()`, and add full OAKS protocol & lifecycle tests"
+      ]
+    },
     {
       "version": "0.2.2",
       "date": "2026-12-20",
@@ -49,8 +59,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.2/plugin.js",
-  "sha256": "c6d9e1c6cf46217d47ef5771780c6dcc4886c56fd9ebf8206e63caa232b271c7",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.3/plugin.js",
+  "sha256": "21005078a1e24851a5a73c886f612d5a539c85ea0bb194dfe2682310fc26134c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
