@@ -489,20 +489,36 @@ for (const dirName of dirs) {
     }
   }
 
-  // 3. Validate previewImage / dark / icon variants & screenshots
+  // 3. Validate previewImage / dark / icon variants (2:1 card & 1:1 icon) & screenshots
+  const assetErrors = [];
+  const previewFields = [
+    { field: 'previewImage', expectedAspect: 'card' },
+    { field: 'previewImageDark', expectedAspect: 'card' },
+    { field: 'previewIcon', expectedAspect: 'icon' },
+    { field: 'previewIconDark', expectedAspect: 'icon' },
+  ];
   const imageChecks = [];
-  for (const field of ['previewImage', 'previewImageDark', 'previewIcon', 'previewIconDark']) {
-    if (manifest[field]) {
-      imageChecks.push({ url: manifest[field], isPreview: true });
+  for (const { field, expectedAspect } of previewFields) {
+    if (!manifest[field]) {
+      assetErrors.push(
+        `Missing required "${field}" thumbnail (expected local ${expectedAspect === 'card' ? '2:1 card, e.g. 640x320' : '1:1 icon, e.g. 160x160'} inside assets/)`,
+      );
+    } else {
+      imageChecks.push({ field, url: manifest[field], isPreview: true, expectedAspect });
     }
   }
   if (Array.isArray(manifest.screenshots)) {
     for (const shot of manifest.screenshots) {
-      imageChecks.push({ url: shot.url, isPreview: false });
+      imageChecks.push({
+        field: 'screenshots',
+        url: shot.url,
+        isPreview: false,
+        expectedAspect: null,
+      });
     }
   }
 
-  const assetErrors = [];
+  const previewHashes = new Map();
   for (const img of imageChecks) {
     if (img.url.startsWith('data:')) {
       if (!isLocal) {
@@ -519,8 +535,33 @@ for (const dirName of dirs) {
       }
       continue;
     }
-    const check = resolveAndValidateLocalAsset(pluginDir, img.url, { isPreview: img.isPreview });
-    if (!check.ok) assetErrors.push(check.error);
+    const check = resolveAndValidateLocalAsset(pluginDir, img.url, {
+      isPreview: img.isPreview,
+      expectedAspect: img.expectedAspect,
+    });
+    if (!check.ok) {
+      assetErrors.push(check.error);
+    } else if (img.isPreview && check.sha256) {
+      previewHashes.set(img.field, check.sha256);
+    }
+  }
+  if (
+    previewHashes.has('previewImage') &&
+    previewHashes.has('previewImageDark') &&
+    previewHashes.get('previewImage') === previewHashes.get('previewImageDark')
+  ) {
+    assetErrors.push(
+      'previewImageDark must be a distinct dark-theme capture, not identical to previewImage',
+    );
+  }
+  if (
+    previewHashes.has('previewIcon') &&
+    previewHashes.has('previewIconDark') &&
+    previewHashes.get('previewIcon') === previewHashes.get('previewIconDark')
+  ) {
+    assetErrors.push(
+      'previewIconDark must be a distinct dark-theme capture, not identical to previewIcon',
+    );
   }
   if (assetErrors.length > 0) {
     for (const err of assetErrors) console.error(`[FAIL] ${manifest.id}: ${err}`);

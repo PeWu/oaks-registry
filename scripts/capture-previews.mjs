@@ -174,7 +174,21 @@ async function captureTheme(browser, origin, p, theme) {
   }
 }
 
-const targets = onlySet ? PLUGINS.filter((p) => onlySet.has(p.id)) : PLUGINS;
+const sourceIdx = argv.indexOf('--source');
+const defaultSource = sourceIdx !== -1 && argv[sourceIdx + 1] ? argv[sourceIdx + 1].trim() : 'demo';
+
+const knownById = new Map(PLUGINS.map((p) => [p.id, p]));
+const targets = onlySet
+  ? [...onlySet].map(
+      (id) =>
+        knownById.get(id) ?? {
+          id,
+          source: defaultSource,
+          exp: { pos: '50% 48%', ox: '50%', oy: '48%', s: 1.75 },
+          sq: { pos: '50% 48%', ox: '50%', oy: '48%', s: 2.1 },
+        },
+    )
+  : PLUGINS;
 if (targets.length === 0) {
   console.error('No matching plugins found.');
   process.exit(1);

@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validatePluginManifest } from '@oaksjs/plugin/manifest';
@@ -180,11 +181,59 @@ export function loadPluginSource(registryRoot, dirName) {
   };
 }
 
+/** Reads pixel `{ width, height }` from PNG, WebP, or JPEG buffers without external dependencies. */
+export function readImageDimensions(buf, mime) {
+  if (mime === 'image/png' && buf.length >= 24) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  if (mime === 'image/webp' && buf.length >= 30) {
+    const chunk = buf.toString('ascii', 12, 16);
+    if (chunk === 'VP8X' && buf.length >= 30) {
+      const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+      const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+      return { width, height };
+    }
+    if (chunk === 'VP8 ' && buf.length >= 30) {
+      return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+    }
+    if (chunk === 'VP8L' && buf.length >= 25) {
+      const bits = buf.readUInt32LE(21);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+    }
+  }
+  if (mime === 'image/jpeg') {
+    let i = 2;
+    while (i + 8 < buf.length) {
+      if (buf[i] !== 0xff) {
+        i++;
+        continue;
+      }
+      const marker = buf[i + 1];
+      if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+      if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7)) {
+        i += 2;
+        continue;
+      }
+      const segLen = buf.readUInt16BE(i + 2);
+      if (segLen < 2) break;
+      i += 2 + segLen;
+    }
+  }
+  return null;
+}
+
 /**
  * Validates that a relative image path points to an existing raster image inside
- * `plugins/<id>/assets/` with no directory traversal and within size limits.
+ * `plugins/<id>/assets/` with no directory traversal, within size limits, and
+ * matching any required preview aspect ratio (`'card'` 2:1 or `'icon'` 1:1).
  */
-export function resolveAndValidateLocalAsset(pluginDir, relUrl, { isPreview = false } = {}) {
+export function resolveAndValidateLocalAsset(
+  pluginDir,
+  relUrl,
+  { isPreview = false, expectedAspect = null } = {},
+) {
   const assetsRoot = path.resolve(pluginDir, 'assets');
   const resolved = path.resolve(pluginDir, relUrl);
   const relToAssets = path.relative(assetsRoot, resolved);
@@ -217,15 +266,8 @@ export function resolveAndValidateLocalAsset(pluginDir, relUrl, { isPreview = fa
     };
   }
 
-  const header = Buffer.alloc(12);
-  let bytesRead = 0;
-  const fd = fs.openSync(resolved, 'r');
-  try {
-    bytesRead = fs.readSync(fd, header, 0, 12, 0);
-  } finally {
-    fs.closeSync(fd);
-  }
-  const detectedMime = detectImageMime(header.subarray(0, bytesRead));
+  const fileBuf = fs.readFileSync(resolved);
+  const detectedMime = detectImageMime(fileBuf.subarray(0, 12));
   if (!detectedMime) {
     return {
       ok: false,
@@ -240,11 +282,48 @@ export function resolveAndValidateLocalAsset(pluginDir, relUrl, { isPreview = fa
     };
   }
 
+  const dims = readImageDimensions(fileBuf, detectedMime);
+  if (expectedAspect === 'card') {
+    if (!dims || dims.width < 400 || dims.height < 200) {
+      return {
+        ok: false,
+        error: `Preview card "${relUrl}" must be at least 400x200 px (got ${dims ? `${dims.width}x${dims.height}` : 'unknown'})`,
+      };
+    }
+    const ratio = dims.width / dims.height;
+    if (ratio < 1.85 || ratio > 2.15) {
+      return {
+        ok: false,
+        error: `Preview card "${relUrl}" must have a 2:1 aspect ratio (got ${dims.width}x${dims.height}, ratio ${ratio.toFixed(2)})`,
+      };
+    }
+  } else if (expectedAspect === 'icon') {
+    if (!dims || dims.width < 96 || dims.height < 96) {
+      return {
+        ok: false,
+        error: `Preview icon "${relUrl}" must be at least 96x96 px (got ${dims ? `${dims.width}x${dims.height}` : 'unknown'})`,
+      };
+    }
+    const ratio = dims.width / dims.height;
+    if (ratio < 0.92 || ratio > 1.08) {
+      return {
+        ok: false,
+        error: `Preview icon "${relUrl}" must have a 1:1 square aspect ratio (got ${dims.width}x${dims.height}, ratio ${ratio.toFixed(2)})`,
+      };
+    }
+  }
+
+  const sha256 = crypto.createHash('sha256').update(fileBuf).digest('hex');
+
   return {
     ok: true,
     absPath: resolved,
     relInsideAssets: relToAssets.split(path.sep).join('/'),
     size: stat.size,
+    detectedMime,
+    width: dims?.width ?? null,
+    height: dims?.height ?? null,
+    sha256,
   };
 }
 

@@ -18,11 +18,15 @@ oaks-registry/
 │       ├── README.md           # Default Markdown description (embedded into `readme` at build time)
 │       ├── README.<locale>.md  # Optional localized descriptions (embedded into `locales.<locale>.readme`)
 │       └── assets/
-│           ├── preview.png     # Raster thumbnail (PNG/WebP/JPEG, <= 250 KB)
-│           └── shot-1.png      # Sample screenshots (PNG/WebP/JPEG, <= 500 KB each)
+│           ├── preview.png           # Light 2:1 close-up detail crop (640x320, <= 250 KB)
+│           ├── preview-dark.png      # Dark 2:1 close-up detail crop (640x320, <= 250 KB)
+│           ├── preview-icon.png      # Light 1:1 tight square crop (160x160, <= 250 KB)
+│           ├── preview-icon-dark.png # Dark 1:1 tight square crop (160x160, <= 250 KB)
+│           └── shot-1.png            # Sample screenshots (PNG/WebP/JPEG, <= 500 KB each)
 ├── scripts/
 │   ├── build-registry.mjs      # Compiles plugins/* -> dist/registry.json + dist/assets/
 │   ├── validate-registry.mjs   # Validates manifests, CORS, SHA-256, 3 MB budget, SLSA provenance & assets
+│   ├── capture-previews.mjs    # Generates light/dark 2:1 & 1:1 cropped thumbnails via Playwright
 │   ├── check-pr-scope.mjs      # Deterministic PR diff-scope & Tier 1 / Tier 2 classifier
 │   ├── smoke-test-plugins.mjs  # Headless Playwright sandbox runtime test (boot, lifecycle, exports, egress)
 │   └── ai-review-pr.mjs        # Trusted two-stage AI diff reviewer & PR triage commenter
@@ -42,7 +46,10 @@ oaks-registry/
 2. Fork this repo and add `plugins/<your-plugin-id>/` containing:
    - `manifest.json` (OAKS v1 manifest pointing to your immutable `https://` `bundleUrl` and exact `sha256`, without inline `readme`)
    - `README.md` (user-facing description embedded into `manifest.readme` at build time; optionally add `README.<locale>.md`, e.g. `README.pl.md`, embedded into `manifest.locales.<locale>.readme`)
-   - `assets/preview.png` (optional, <= 250 KB) and `assets/shot-*.png` (optional, <= 500 KB each)
+   - `assets/preview.png`, `assets/preview-dark.png` (required 2:1 close-up detail crops, recommended `640×320`, min `400×200`, <= 250 KB each, distinct light & dark captures)
+   - `assets/preview-icon.png`, `assets/preview-icon-dark.png` (required 1:1 tight square crops for collapsed rails, recommended `160×160`, min `96×96`, <= 250 KB each, distinct light & dark captures)
+   - `assets/shot-*.png` (optional full-view sample screenshots, <= 500 KB each)
+   - **Tip:** Frame thumbnails tightly around 2–3 signature cards/elements (no large empty margins or zoom toolbars). You can auto-generate all 4 PNGs via `node scripts/capture-previews.mjs --only <your-plugin-id>`.
 3. Open a pull request — CI automatically runs manifest/CORS/SHA-256 checks, SLSA provenance verification, and headless Playwright sandbox smoke tests.
 
 ## PR Automation & Trust Model
