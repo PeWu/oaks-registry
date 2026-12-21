@@ -3,12 +3,21 @@
   "title": "Contextual Family Tree (CFT)",
   "description": "Lifespan-scaled contextual ancestor visualization ported from jlmborges/ContextualFamilyTrees (Borges 2019): compares spouse lifespans, marriages, divorces, remarriage ticks, birth-order child survival & mortality glyphs, missing dates, and pedigree collapse arrows.",
   "author": "Przemek Wiech (ported from José Luís Cabral de Moura Borges / CFT)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-19",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-21",
   "license": "GPL-3.0-or-later",
   "homepageUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Defer pointer capture until drag threshold is crossed so single-click selection and double-click re-rooting are not retargeted away from person nodes",
+        "Toggle `.cft-selected` in place instead of replacing the SVG DOM on selection changes so double-click events fire reliably",
+        "Set `pointer-events=\"none\"` on decorative union lines, marriage rings, and missing-date dots, and add keyboard focus (`Enter` to re-root, `Space` to select) on person targets"
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-19",
@@ -19,8 +28,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.0/plugin.js",
-  "sha256": "be66d0eff262ee615a169aa057fe787757053faa4a75b5a0a867fddc4accbe49",
+  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.1/plugin.js",
+  "sha256": "a58e15812ec7fc776ef178ebfd84062fb1beff7fe1fecf142e4cf1bff31ae50e",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
