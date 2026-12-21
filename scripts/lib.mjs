@@ -162,17 +162,7 @@ export function loadPluginSource(registryRoot, dirName) {
     }
   }
 
-  const { previewImageDark, previewIcon, previewIconDark, ...coreManifestFields } = manifestFields;
-  for (const [k, v] of [
-    ['previewImageDark', previewImageDark],
-    ['previewIcon', previewIcon],
-    ['previewIconDark', previewIconDark],
-  ]) {
-    if (v !== undefined && (typeof v !== 'string' || v.trim().length === 0)) {
-      errors.push(`${k} must be a non-empty string`);
-    }
-  }
-  const schemaCheck = validatePluginManifest(coreManifestFields);
+  const schemaCheck = validatePluginManifest(manifestFields);
   if (!schemaCheck.valid) {
     errors.push(...schemaCheck.errors);
   }
