@@ -3,12 +3,22 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.12",
-  "releaseDate": "2026-12-20",
+  "version": "0.1.13",
+  "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.13",
+      "date": "2026-12-21",
+      "changes": [
+        "Add full dark-mode card styling, dark generation and sex color palettes, and legible light-paper exports for SVG, PNG, PDF, and printing",
+        "Fit the full hourglass or tree cleanly inside the viewport on initial load and mobile resize without cropping top ancestors, and cap card widths so long place names stay compact",
+        "Smooth out card selection highlights without extra re-layouts, allow keyboard Enter on the root card to recenter, and keep generation colors stable when re-rooting from the selection bar",
+        "Prevent failed online lookups from corrupting the active root person, localize off-graph selections and error banners cleanly on language switch, and show partial-dataset notices across all chart modes"
+      ]
+    },
     {
       "version": "0.1.12",
       "date": "2026-12-20",
@@ -107,8 +117,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.12/plugin.js",
-  "sha256": "46d2212fe71cd5cfd560928029f596e650517eb68b3451e4cd085255fb2f6193",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.13/plugin.js",
+  "sha256": "ac706682c6d3901573650f710f7df4425c6f6e328a89ba078c52ec0ef36c3b2a",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

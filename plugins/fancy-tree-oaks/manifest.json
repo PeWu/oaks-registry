@@ -3,12 +3,21 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.12",
-  "releaseDate": "2026-12-20",
+  "version": "0.1.13",
+  "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.13",
+      "date": "2026-12-21",
+      "changes": [
+        "Add nocturnal dark-mode styling for sky, grass, foliage, branches, and person circles while keeping SVG, PNG, PDF, and print exports crisp on light paper",
+        "Fix couple-circle selection ring styling, eliminate duplicate re-layouts on selection clicks, and allow smooth pan-dragging starting directly on person circles",
+        "Re-enable auto-refit after double-click re-rooting, recenter when activating the current root person, cap rendered nodes at 20,000, and show localized selection pills for off-graph people"
+      ]
+    },
     {
       "version": "0.1.12",
       "date": "2026-12-20",
@@ -104,8 +113,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.12/plugin.js",
-  "sha256": "9bb2ddd5c236f3d4f80bbb15e5e32137ad16f2cf8f21afe1f313af25a45fef93",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.13/plugin.js",
+  "sha256": "ce17959fd298c95424f5d93c27197bca8b8a8bc2835790f113c8a9bc98b6c221",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

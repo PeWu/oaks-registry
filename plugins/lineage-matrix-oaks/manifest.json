@@ -1,7 +1,7 @@
 {
   "id": "lineage-matrix-oaks",
   "title": "Lineage Matrix",
-  "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click-to-refocus, zoom/pan, and SVG/PNG/print exports.",
+  "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click to select and double-click to refocus, zoom/pan, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
   "version": "0.1.0",
   "releaseDate": "2026-12-17",
@@ -31,7 +31,7 @@
   "screenshots": [
     {
       "url": "./assets/shot-1.png",
-      "caption": "5-Generation Descendant Matrix (Kowalski Demo)"
+      "caption": "5-Generation Descendant Matrix"
     },
     {
       "url": "./assets/shot-2.png",
@@ -42,7 +42,7 @@
   "locales": {
     "pl": {
       "title": "Macierz potomków",
-      "description": "Ortogonalna macierz potomków przeniesiona z wikitree/wikitree-dynamic-tree: wyświetla pokolenia przeplatane kolumnami związków (romby rodziców, koła małżonków, gwiazdki dzieci), podświetlanie ścieżki pokrewieństwa po najechaniu, kliknięcie zmieniające korzeń, powiększanie/przesuwanie oraz eksport do SVG, PNG i druku."
+      "description": "Ortogonalna macierz potomków przeniesiona z wikitree/wikitree-dynamic-tree: wyświetla pokolenia przeplatane kolumnami związków (romby rodziców, koła małżonków, gwiazdki dzieci), podświetlanie ścieżki pokrewieństwa po najechaniu, zaznaczanie i zmianę osoby głównej, powiększanie/przesuwanie oraz eksport do SVG, PNG i druku."
     }
   }
 }

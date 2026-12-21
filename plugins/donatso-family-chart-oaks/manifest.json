@@ -3,12 +3,23 @@
   "title": "Donatso Family Chart",
   "description": "Interactive D3.js family tree visualization powered by donatso/family-chart: smooth animated re-centering, SVG and HTML card styles, portrait avatars, marriage labels, sibling views, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (based on donatso/family-chart)",
-  "version": "0.1.6",
-  "releaseDate": "2026-12-20",
+  "version": "0.1.7",
+  "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.7",
+      "date": "2026-12-21",
+      "changes": [
+        "Prevent pan-drag releases over mini-tree icons or person cards from accidentally selecting or re-rooting",
+        "Widen card spacing so long place names ellipsize cleanly and marriage-year labels never overlap card borders",
+        "Improve dark-mode card text contrast, strengthen selected-card outlines, and remove double focus rings on HTML cards",
+        "Keep cosmetic display toggles fast without redundant remote refetches, and strip interactive controls from live SVG exports",
+        "Show a centered loading message, a clear not-found state, localized off-graph selection labels, and full cleanup on unmount"
+      ]
+    },
     {
       "version": "0.1.6",
       "date": "2026-12-20",
@@ -64,8 +75,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.6/plugin.js",
-  "sha256": "dd18079928aa787362a1210b086edd098c848d4ce22ceaeb0b8214987a9e0496",
+  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.7/plugin.js",
+  "sha256": "2f97f837ba966dee17fb15ccc1a5b7ccedd3edc90c696262f2e941d0a2426bb5",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

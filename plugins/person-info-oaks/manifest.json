@@ -3,12 +3,21 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.8",
-  "releaseDate": "2026-12-20",
+  "version": "0.1.9",
+  "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.9",
+      "date": "2026-12-21",
+      "changes": [
+        "Format event coordinates in a subtle compact style and hide raw decimals inline next to named places on narrow panes while keeping them in tooltips and print exports",
+        "Fix double divider below the header when a person has no immediate family, stack facts and attributes cleanly on narrow panes, and guard missing names safely with N.N.",
+        "Polish dark-mode surfaces, print page margins, portrait export concurrency, load-error export handling, lifecycle cleanup, and plugin documentation"
+      ]
+    },
     {
       "version": "0.1.8",
       "date": "2026-12-20",
@@ -82,8 +91,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.8/plugin.js",
-  "sha256": "574970b827b837906e9456dc5141fe5367cce7ab308897f0388c8f6d962e53f8",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.9/plugin.js",
+  "sha256": "f1f23b5f965b99fbab70b9b48be0e75a1397e2663c1273814851730b9bf53ba7",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

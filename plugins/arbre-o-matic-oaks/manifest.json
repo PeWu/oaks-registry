@@ -3,12 +3,22 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.7",
-  "releaseDate": "2026-12-20",
+  "version": "0.1.8",
+  "releaseDate": "2026-12-21",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.8",
+      "date": "2026-12-21",
+      "changes": [
+        "Resolve names for selected relatives outside the current ancestor fan so the selection bar shows their real name",
+        "Hide the selection bar when the root person is selected, clear it immediately while re-rooting, and keep keyboard Enter re-rooting in sync",
+        "Sanitize custom export background colors, adapt chart ink for both light and dark export backgrounds, and honor custom print titles",
+        "Standardize the Fit toolbar label, improve birth-year gradient contrast in light mode, and update to the latest OAKS plugin chrome"
+      ]
+    },
     {
       "version": "0.1.7",
       "date": "2026-12-20",
@@ -77,8 +87,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.7/plugin.js",
-  "sha256": "6978ef127bd5659063364eefc6737455009bd032cfcf2b63e7c826a8456caf4e",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.8/plugin.js",
+  "sha256": "afeb53815ce51a34e94be328a30d5bdad642a6feae31223c3e982d8b562c0c69",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
