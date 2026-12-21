@@ -3,12 +3,19 @@
   "title": "Person List",
   "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
+    {
+      "version": "0.2.6",
+      "date": "2026-12-21",
+      "changes": [
+        "Use natural Polish labels (\"Data śmierci\" and \"Miejsce śmierci\") for death date and death place columns"
+      ]
+    },
     {
       "version": "0.2.5",
       "date": "2026-12-21",
@@ -78,8 +85,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.5/plugin.js",
-  "sha256": "65a0e2bd8792fd9de588ef591181dc24d6294d3b435d53a4f40e1b36c379821f",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.6/plugin.js",
+  "sha256": "cd0d35f2d4ead5f10e34b7de6bc57d7beca0a37d3db0cc125b654251e3223477",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -87,6 +94,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",

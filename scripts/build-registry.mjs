@@ -71,8 +71,10 @@ for (const { pluginDir, manifest, curated } of loadedPlugins) {
     return `./assets/${manifest.id}/${check.relInsideAssets}`;
   };
 
-  if (entry.previewImage) {
-    entry.previewImage = copyLocalAsset(entry.previewImage, true);
+  for (const field of ['previewImage', 'previewImageDark', 'previewIcon', 'previewIconDark']) {
+    if (entry[field]) {
+      entry[field] = copyLocalAsset(entry[field], true);
+    }
   }
   if (Array.isArray(entry.screenshots)) {
     entry.screenshots = entry.screenshots.map((shot) => ({

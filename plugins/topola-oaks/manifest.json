@@ -3,12 +3,19 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.14",
+      "date": "2026-12-21",
+      "changes": [
+        "Upgrade to `@oaksjs/plugin` 0.1.8 to restore person card single-click selection and double-click re-rooting in real browsers"
+      ]
+    },
     {
       "version": "0.1.13",
       "date": "2026-12-21",
@@ -117,8 +124,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.13/plugin.js",
-  "sha256": "ac706682c6d3901573650f710f7df4425c6f6e328a89ba078c52ec0ef36c3b2a",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.14/plugin.js",
+  "sha256": "8378f78937509d9a4770331e6eb2ce945e7356dcac339fabeb0e197d8ac88165",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -126,6 +133,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",

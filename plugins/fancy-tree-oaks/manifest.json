@@ -3,12 +3,19 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.14",
+      "date": "2026-12-21",
+      "changes": [
+        "Upgrade to `@oaksjs/plugin` 0.1.8 to restore node click and double-click interactions in real browsers"
+      ]
+    },
     {
       "version": "0.1.13",
       "date": "2026-12-21",
@@ -113,8 +120,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.13/plugin.js",
-  "sha256": "ce17959fd298c95424f5d93c27197bca8b8a8bc2835790f113c8a9bc98b6c221",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.14/plugin.js",
+  "sha256": "4ad57977e89ad0c1ebfa8186fb0149b161315d49da8466a26fd88fd4bf51f491",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -122,6 +129,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",

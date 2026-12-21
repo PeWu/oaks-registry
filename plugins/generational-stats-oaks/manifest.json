@@ -28,6 +28,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",

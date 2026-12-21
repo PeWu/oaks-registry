@@ -489,10 +489,12 @@ for (const dirName of dirs) {
     }
   }
 
-  // 3. Validate previewImage & screenshots
+  // 3. Validate previewImage / dark / icon variants & screenshots
   const imageChecks = [];
-  if (manifest.previewImage) {
-    imageChecks.push({ url: manifest.previewImage, isPreview: true });
+  for (const field of ['previewImage', 'previewImageDark', 'previewIcon', 'previewIconDark']) {
+    if (manifest[field]) {
+      imageChecks.push({ url: manifest[field], isPreview: true });
+    }
   }
   if (Array.isArray(manifest.screenshots)) {
     for (const shot of manifest.screenshots) {

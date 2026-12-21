@@ -3,12 +3,19 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "releaseDate": "2026-12-21",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.10",
+      "date": "2026-12-21",
+      "changes": [
+        "Remove the place coordinates toggle from quick display settings to keep the toolbar concise"
+      ]
+    },
     {
       "version": "0.1.9",
       "date": "2026-12-21",
@@ -91,8 +98,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.9/plugin.js",
-  "sha256": "f1f23b5f965b99fbab70b9b48be0e75a1397e2663c1273814851730b9bf53ba7",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.10/plugin.js",
+  "sha256": "86b6bc5b1bc033e91dc777ba149a7699cd016ae6e23df6c53a8e5b77d0a0ad01",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -100,6 +107,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",

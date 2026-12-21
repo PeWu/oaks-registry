@@ -3,12 +3,19 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "releaseDate": "2026-12-21",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.9",
+      "date": "2026-12-21",
+      "changes": [
+        "Upgrade to `@oaksjs/plugin` 0.1.8 to restore wedge click and double-click interactions in real browsers"
+      ]
+    },
     {
       "version": "0.1.8",
       "date": "2026-12-21",
@@ -87,8 +94,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.8/plugin.js",
-  "sha256": "afeb53815ce51a34e94be328a30d5bdad642a6feae31223c3e982d8b562c0c69",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.9/plugin.js",
+  "sha256": "8201bdc69224df7e232c67df8ab361b8a58a2a4475bb861c4a001ba6adc6b545",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -96,6 +103,9 @@
     "requiresCompleteDataset": false
   },
   "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
   "screenshots": [
     {
       "url": "./assets/shot-1.png",
