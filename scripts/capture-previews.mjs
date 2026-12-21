@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+/**
+ * Captures and crops light and dark preview thumbnails (2:1 card 640x320 and
+ * 1:1 icon 160x160) for OAKS registry plugins using a local Topola Studio dist
+ * build and Playwright Chromium.
+ *
+ * Usage:
+ *   node scripts/capture-previews.mjs [--only <plugin-id>[,<plugin-id>...]] [--studio-dist <path>]
+ */
+
+import fs from 'node:fs';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REGISTRY_PLUGINS_DIR = path.resolve(__dirname, '..', 'plugins');
+
+const argv = process.argv.slice(2);
+const onlyIdx = argv.indexOf('--only');
+const onlySet =
+  onlyIdx !== -1 && argv[onlyIdx + 1]
+    ? new Set(
+        argv[onlyIdx + 1]
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean),
+      )
+    : null;
+const studioDistIdx = argv.indexOf('--studio-dist');
+const STUDIO_DIST_DIR =
+  studioDistIdx !== -1 && argv[studioDistIdx + 1]
+    ? path.resolve(argv[studioDistIdx + 1])
+    : path.resolve(__dirname, '..', '..', 'topola-studio', 'dist');
+
+const studioPkgPath = path.resolve(STUDIO_DIST_DIR, '..', 'package.json');
+const require = createRequire(studioPkgPath);
+const { chromium } = require('@playwright/test');
+
+const PLUGINS = [
+  {
+    id: 'topola-oaks',
+    source: 'demo',
+    exp: { pos: '50% 48%', ox: '50%', oy: '48%', s: 2.05 },
+    sq: { pos: '50% 48%', ox: '50%', oy: '48%', s: 2.6 },
+  },
+  {
+    id: 'person-info-oaks',
+    source: 'preset:curie',
+    exp: { pos: '0% 12%', ox: '4%', oy: '12%', s: 1.38 },
+    sq: { pos: '0% 10%', ox: '8%', oy: '12%', s: 2.1 },
+  },
+  {
+    id: 'person-list-oaks',
+    source: 'preset:curie',
+    exp: { pos: '0% 15%', ox: '0%', oy: '12%', s: 1.55 },
+    sq: { pos: '0% 18%', ox: '0%', oy: '16%', s: 2.2 },
+  },
+  {
+    id: 'arbre-o-matic-oaks',
+    source: 'demo',
+    exp: { pos: '42% 68%', ox: '41%', oy: '68%', s: 1.85 },
+    sq: { pos: '44% 66%', ox: '44%', oy: '66%', s: 1.9 },
+  },
+  {
+    id: 'fancy-tree-oaks',
+    source: 'preset:curie',
+    exp: { pos: '50% 50%', ox: '50%', oy: '50%', s: 2.35 },
+    sq: { pos: '50% 48%', ox: '50%', oy: '48%', s: 2.0 },
+  },
+  {
+    id: 'donatso-family-chart-oaks',
+    source: 'demo',
+    exp: { pos: '53% 54%', ox: '53%', oy: '54%', s: 1.85 },
+    sq: { pos: '52% 52%', ox: '52%', oy: '52%', s: 2.1 },
+  },
+  {
+    id: 'contextual-family-tree-oaks',
+    source: 'demo',
+    exp: { pos: '44% 54%', ox: '44%', oy: '54%', s: 1.65 },
+    sq: { pos: '49% 78%', ox: '49%', oy: '78%', s: 2.2 },
+  },
+  {
+    id: 'life-line-chart-oaks',
+    source: 'demo',
+    exp: { pos: '54% 44%', ox: '54%', oy: '44%', s: 1.55 },
+    sq: { pos: '60% 48%', ox: '60%', oy: '48%', s: 2.0 },
+  },
+  {
+    id: 'lineage-matrix-oaks',
+    source: 'demo',
+    exp: { pos: '30% 30%', ox: '30%', oy: '30%', s: 1.65 },
+    sq: { pos: '22% 28%', ox: '22%', oy: '28%', s: 2.1 },
+  },
+  {
+    id: 'generational-stats-oaks',
+    source: 'demo',
+    exp: { pos: '35% 65%', ox: '32%', oy: '62%', s: 1.55 },
+    sq: { pos: '42% 50%', ox: '42%', oy: '50%', s: 2.1 },
+  },
+  {
+    id: 'surnames-list-oaks',
+    source: 'demo',
+    exp: { pos: '50% 60%', ox: '50%', oy: '60%', s: 1.45 },
+    sq: { pos: '50% 58%', ox: '50%', oy: '58%', s: 1.45 },
+  },
+];
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.json': 'application/json; charset=utf-8',
+  '.ged': 'text/plain; charset=utf-8',
+  '.ico': 'image/x-icon',
+};
+
+function startStaticServer(rootDir) {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const urlPath = (req.url || '/').split('?')[0];
+      let filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
+      if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(rootDir, 'index.html');
+      }
+      const ext = path.extname(filePath);
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      fs.createReadStream(filePath).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      resolve({ server, origin: `http://127.0.0.1:${port}` });
+    });
+  });
+}
+
+async function renderCrop(cropPage, pngBuffer, width, height, crop, bg) {
+  const dataUrl = `data:image/png;base64,${pngBuffer.toString('base64')}`;
+  await cropPage.setViewportSize({ width, height });
+  await cropPage.setContent(`<!DOCTYPE html><html><body style="margin:0;overflow:hidden;background:${bg};width:${width}px;height:${height}px;">
+    <img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;object-position:${crop.pos};transform-origin:${crop.ox} ${crop.oy};transform:scale(${crop.s});display:block;" />
+  </body></html>`);
+  await cropPage.evaluate(() =>
+    Promise.all(Array.from(document.images).map((i) => i.decode().catch(() => {}))),
+  );
+  return cropPage.screenshot({ type: 'png' });
+}
+
+async function captureTheme(browser, origin, p, theme) {
+  const ctx = await browser.newContext({
+    viewport: { width: 1200, height: 600 },
+    colorScheme: theme,
+    deviceScaleFactor: 1,
+  });
+  await ctx.addInitScript((t) => {
+    window.localStorage.setItem('topola-studio:theme:v1', t);
+  }, theme);
+  const page = await ctx.newPage();
+  try {
+    const url = `${origin}/?embed=1&layout=single&panes=${encodeURIComponent(p.id)}&plugin=${encodeURIComponent(p.id)}&source=${p.source}`;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const iframe = page.locator(`iframe[data-oaks-plugin="${p.id}"]`);
+    await iframe.waitFor({ state: 'visible', timeout: 20_000 });
+    await page.addStyleTag({
+      content: `[data-testid="embed-overlay"], [data-testid="workspace-loading-overlay"] { display: none !important; }`,
+    });
+    await page.waitForTimeout(2200);
+    return await iframe.screenshot({ type: 'png' });
+  } finally {
+    await ctx.close();
+  }
+}
+
+const targets = onlySet ? PLUGINS.filter((p) => onlySet.has(p.id)) : PLUGINS;
+if (targets.length === 0) {
+  console.error('No matching plugins found.');
+  process.exit(1);
+}
+
+const { server, origin } = await startStaticServer(STUDIO_DIST_DIR);
+const browser = await chromium.launch();
+
+try {
+  const cropCtx = await browser.newContext({ deviceScaleFactor: 1 });
+  const cropPage = await cropCtx.newPage();
+
+  for (const p of targets) {
+    const assetsDir = path.join(REGISTRY_PLUGINS_DIR, p.id, 'assets');
+    const lightFull = await captureTheme(browser, origin, p, 'light');
+    const darkFull = await captureTheme(browser, origin, p, 'dark');
+
+    const lightCard = await renderCrop(cropPage, lightFull, 640, 320, p.exp, '#ffffff');
+    const lightIcon = await renderCrop(cropPage, lightFull, 160, 160, p.sq, '#ffffff');
+    const darkCard = await renderCrop(cropPage, darkFull, 640, 320, p.exp, '#0f172a');
+    const darkIcon = await renderCrop(cropPage, darkFull, 160, 160, p.sq, '#0f172a');
+
+    fs.writeFileSync(path.join(assetsDir, 'preview.png'), lightCard);
+    fs.writeFileSync(path.join(assetsDir, 'preview-icon.png'), lightIcon);
+    fs.writeFileSync(path.join(assetsDir, 'preview-dark.png'), darkCard);
+    fs.writeFileSync(path.join(assetsDir, 'preview-icon-dark.png'), darkIcon);
+
+    const manifestPath = path.join(REGISTRY_PLUGINS_DIR, p.id, 'manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    const updated = {};
+    for (const [k, v] of Object.entries(manifest)) {
+      updated[k] = v;
+      if (k === 'previewImage') {
+        updated.previewImageDark = './assets/preview-dark.png';
+        updated.previewIcon = './assets/preview-icon.png';
+        updated.previewIconDark = './assets/preview-icon-dark.png';
+      }
+    }
+    fs.writeFileSync(manifestPath, JSON.stringify(updated, null, 2) + '\n');
+    console.log(
+      `[OK] ${p.id}: light=${lightCard.length}B, icon=${lightIcon.length}B, dark=${darkCard.length}B, darkIcon=${darkIcon.length}B`,
+    );
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
