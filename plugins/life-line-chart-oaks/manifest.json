@@ -30,6 +30,17 @@
     "queries": ["getAncestors", "getDescendants"],
     "requiresCompleteDataset": false
   },
+  "previewImage": "./assets/preview.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Vertical Ancestor Life Line Chart (Light Theme)"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Horizontal Descendant Life Line Chart with Surname Coloring (Dark Theme)"
+    }
+  ],
   "curated": true,
   "locales": {
     "pl": {
