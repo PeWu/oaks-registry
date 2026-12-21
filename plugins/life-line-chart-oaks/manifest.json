@@ -1,0 +1,40 @@
+{
+  "id": "life-line-chart-oaks",
+  "title": "Life Line Chart",
+  "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
+  "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-21",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Initial OAKS v1 release of the Life Line Chart plugin inspired by Gramps `LifeLineChartView` and `life_line_chart`.",
+        "Time-scaled Ancestor and Descendant chart modes with chronological year gridlines, marriage connections, and parent–child links.",
+        "Multi-pass date estimation for missing birth, death, and marriage dates with visual distinction for estimated spans.",
+        "Configurable generation depth, 5 color schemes (unique, surname, generation, family, sex), vertical/horizontal orientation, axis flipping, and compact lane packing.",
+        "Full OAKS v1 support: light and dark themes, English and Polish localization, pan/zoom viewport, selection pill with re-rooting, partial-dataset notice, and SVG, PNG, PDF, and print exports."
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.0/plugin.js",
+  "sha256": "e9209a02a24ff1df2c08968fca9bd56c5367d9522c911ee54e8ee1d491ba9f00",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants"],
+    "requiresCompleteDataset": false
+  },
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Wykres linii życia",
+      "description": "Chronologiczny wykres przodków i potomków inspirowany dodatkiem Gramps LifeLineChartView: osie czasu dla każdego życia, połączenia małżeńskie i rodzicielskie, szacowanie brakujących dat oraz eksport do SVG, PNG, PDF i druku."
+    }
+  }
+}
