@@ -36,6 +36,8 @@ oaks-registry/
 
 ## Submitting a Plugin
 
+> **New to building OAKS plugins?** Follow the step-by-step [OAKS Plugin Tutorial](https://github.com/PeWu/oaks/blob/main/docs/plugin-tutorial.md) for a complete walkthrough covering creation, local debugging, GitHub Pages + SLSA release automation, and submitting here.
+
 1. Host an immutable, CORS-enabled (`Access-Control-Allow-Origin: *`) HTTPS `plugin.js` bundle with a GitHub Artifact Attestation (SLSA Build Provenance) linked to your public `repositoryUrl`.
 2. Fork this repo and add `plugins/<your-plugin-id>/` containing:
    - `manifest.json` (OAKS v1 manifest pointing to your immutable `https://` `bundleUrl` and exact `sha256`, without inline `readme`)
