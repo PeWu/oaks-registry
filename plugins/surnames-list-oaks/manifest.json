@@ -3,24 +3,32 @@
   "title": "Surnames List",
   "description": "Paternal and maternal ancestor surnames matrix ported from wikitree/wikitree-dynamic-tree: displays surnames by generation, scales and highlights each unique surname on its first appearance, cross-highlights repeated surnames on hover, and exports SVG/PNG/print reports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-18",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-22",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/surnames-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Fix surname grouping and distinct counts, preserve query scope and cancellation, guard exports against stale root IDs, add keyboard controls, locale updates, and Polish readme."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-18",
       "changes": [
         "Initial standalone OAKS v1 release ported from WikiTree's Surnames List view",
-        "Supports 2–8 ancestor generations, paternal/maternal column split, first-occurrence bold emphasis, toggleable `[?]` unknown placeholders, cross-generation hover highlighting, unique surnames summary ribbon, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+        "Supports 2–8 ancestor generations, paternal/maternal column split, first-occurrence bold emphasis, toggleable [?] unknown placeholders, cross-generation hover highlighting, unique surnames summary ribbon, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.0/plugin.js",
-  "sha256": "98c9cd771446f9a31698644c47db7c888bac2e23feac3bf7ee4af537edfbfc29",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.1/plugin.js",
+  "sha256": "291966323bb2d832e3247649aee6a25720025f70e12379879a8ee8fddd18b3d1",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {

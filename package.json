@@ -10,6 +10,7 @@
     "url": "https://github.com/PeWu/oaks-registry.git"
   },
   "scripts": {
+    "test": "node --test scripts/*.test.mjs",
     "build": "node scripts/build-registry.mjs",
     "validate": "node scripts/validate-registry.mjs",
     "validate:ci": "node scripts/validate-registry.mjs --verify-attestations",
@@ -19,11 +20,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.8"
+    "@oaksjs/plugin": "^0.1.9"
   },
   "devDependencies": {
-    "@oaksjs/datasource": "^0.2.6",
-    "@oaksjs/shell": "^0.2.6",
+    "@oaksjs/datasource": "^0.2.7",
+    "@oaksjs/shell": "^0.2.7",
     "esbuild": "^0.25.4",
     "playwright": "1.58.2",
     "prettier": "^3.5.3"

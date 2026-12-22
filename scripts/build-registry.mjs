@@ -16,7 +16,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { discoverPluginDirs, loadPluginSource, resolveAndValidateLocalAsset } from './lib.mjs';
+import {
+  catalogEntry,
+  discoverPluginDirs,
+  loadPluginSource,
+  resolveAndValidateLocalAsset,
+} from './lib.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const registryRoot = path.resolve(__dirname, '..');
@@ -55,7 +60,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const compiledEntries = [];
 for (const { pluginDir, manifest, curated } of loadedPlugins) {
-  const entry = { ...manifest };
+  const entry = catalogEntry({ manifest, curated });
 
   // Copy & rewrite local previewImage / screenshot assets into dist/assets/<id>/
   const copyLocalAsset = (url, isPreview) => {
@@ -100,10 +105,6 @@ for (const { pluginDir, manifest, curated } of loadedPlugins) {
     const destBundle = path.join(outDir, relBundle);
     fs.mkdirSync(path.dirname(destBundle), { recursive: true });
     fs.copyFileSync(srcBundle, destBundle);
-  }
-
-  if (curated) {
-    entry.curated = true;
   }
 
   compiledEntries.push(entry);

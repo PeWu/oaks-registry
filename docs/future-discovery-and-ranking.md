@@ -32,7 +32,7 @@ If we later add a popularity signal without running a backend server or adding c
 
 ### Option B: GitHub Repository Stars
 
-- **How:** Fetch `GET https://api.github.com/repos/{owner}/{repo}` inside a scheduled daily `deploy-pages.yml` workflow (never in the browser, which hits 60 req/hr IP limits and leaks user IPs).
+- **How:** Fetch `GET https://api.github.com/repos/{owner}/{repo}` inside a scheduled daily `validate.yml` workflow (never in the browser, which hits 60 req/hr IP limits and leaks user IPs).
 - **Implementation notes to remember:**
   - Always pass `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` in `env:` (1,000 req/hr free; switch to batched GraphQL if scaling past ~200 repos).
   - Deduplicate API calls by `owner/repo`.

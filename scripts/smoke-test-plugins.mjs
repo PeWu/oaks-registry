@@ -18,6 +18,7 @@
  *   --out <file>         Write structured JSON report to file
  */
 import http from 'node:http';
+import { exerciseView } from './render-checks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -217,27 +218,10 @@ try {
 
       // Check rendered content inside the sandboxed plugin iframe
       const iframeLocator = page.locator(`iframe[data-oaks-plugin="${manifest.id}"]`);
-      const frameHandle = await iframeLocator.elementHandle();
+      const frameHandle = await iframeLocator.elementHandle({ timeout: 10000 });
       const frame = await frameHandle?.contentFrame();
-      if (!frame) {
-        record.errors.push('Plugin iframe did not mount');
-      } else {
-        const renderMetrics = await frame.evaluate(() => {
-          const app = document.getElementById('app') || document.body;
-          const textLen = (app?.innerText || '').trim().length;
-          const svgCount = app ? app.querySelectorAll('svg').length : 0;
-          const canvasCount = app ? app.querySelectorAll('canvas').length : 0;
-          const rect = app ? app.getBoundingClientRect() : { width: 0, height: 0 };
-          return { textLen, svgCount, canvasCount, width: rect.width, height: rect.height };
-        });
-        if (
-          renderMetrics.textLen === 0 &&
-          renderMetrics.svgCount === 0 &&
-          renderMetrics.canvasCount === 0
-        ) {
-          record.errors.push('Plugin rendered empty #app (no text, SVG, or canvas)');
-        }
-      }
+      if (!frame) throw new Error('Plugin iframe did not mount');
+      await exerciseView(page, frame, manifest.id);
 
       const lifecycle = await page.evaluate(() => window.__exerciseLifecycleAndExports());
       record.exports = lifecycle.exportChecks;
@@ -263,6 +247,11 @@ try {
       record.ok = record.errors.length === 0;
     } catch (err) {
       record.errors.push(err instanceof Error ? err.message : String(err));
+      // A post-ready fatal error tears down the frame before the locator can see it.
+      const fatal = await page
+        .evaluate(() => window.__activeSmoke?.fatalErrors ?? [])
+        .catch(() => []);
+      record.errors.push(...fatal, ...pageErrors, ...cspErrors);
       record.ok = false;
     } finally {
       await ctx.close();

@@ -3,6 +3,7 @@ name: Validate OAKS Registry
 on:
   push:
     branches: [main]
+  workflow_dispatch:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
@@ -11,7 +12,7 @@ permissions:
 
 concurrency:
   group: validate-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:
@@ -27,6 +28,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
+      - run: pnpm test
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: Classify PR scope & risk tier
@@ -66,18 +68,12 @@ jobs:
               --out review-context/validation.json
           fi
       - name: Run headless Playwright sandbox smoke test
-        run: |
-          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && [ -f review-context/scope.json ]; then
-            TOUCHED=$(node -e 'const s=JSON.parse(require("fs").readFileSync("review-context/scope.json","utf8")); console.log((s.touchedPlugins||[]).join(","));')
-            if [ -n "$TOUCHED" ]; then
-              node scripts/smoke-test-plugins.mjs --only "$TOUCHED" --out review-context/smoke.json
-            else
-              echo '{"ok":true,"testedCount":0,"failures":0,"plugins":[]}' > review-context/smoke.json
-            fi
-          else
-            node scripts/smoke-test-plugins.mjs --out review-context/smoke.json
-          fi
+        run: node scripts/smoke-test-plugins.mjs --out review-context/smoke.json
       - run: pnpm build
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
       - name: Upload review context for trusted AI review workflow
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
@@ -85,3 +81,17 @@ jobs:
           name: review-context
           path: review-context/
           retention-days: 7
+
+  deploy:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

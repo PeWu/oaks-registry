@@ -28,7 +28,8 @@ import {
   MAX_BUNDLE_BYTES,
   MAX_PREVIEW_BYTES,
   MAX_SCREENSHOT_BYTES,
-  detectImageMime,
+  validateImageBytes,
+  duplicatePreviewErrors,
   discoverPluginDirs,
   extractGitHubRepo,
   loadPluginSource,
@@ -231,43 +232,48 @@ function verifyGitHubAttestation(pluginId, bundleBytes, repo) {
   }
 }
 
-async function validateRemoteImage(url, { isPreview }) {
+async function readRemoteImage(url, { isPreview, expectedAspect }) {
   if (!/^https:\/\//i.test(url)) {
-    return `Remote mode requires https:// or local ./assets/... image URL (got "${url}")`;
+    return {
+      ok: false,
+      error: `Remote mode requires https:// or local ./assets/... image URL (got "${url}")`,
+    };
   }
   let resp;
   try {
     resp = await fetchWithRetry(url);
   } catch (err) {
-    return `Error fetching image ${url}: ${err instanceof Error ? err.message : String(err)}`;
+    return {
+      ok: false,
+      error: `Error fetching image ${url}: ${err instanceof Error ? err.message : String(err)}`,
+    };
   }
   if (!resp.ok) {
     await resp.body?.cancel().catch(() => {});
-    return `HTTP ${resp.status} fetching image ${url}`;
+    return { ok: false, error: `HTTP ${resp.status} fetching image ${url}` };
   }
   const contentType = (resp.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
   if (!ALLOWED_IMAGE_MIMES.has(contentType)) {
     await resp.body?.cancel().catch(() => {});
-    return `Unsupported image content-type "${contentType}" at ${url} (allowed: ${[...ALLOWED_IMAGE_MIMES].join(', ')})`;
+    return {
+      ok: false,
+      error: `Unsupported image content-type "${contentType}" at ${url} (allowed: ${[...ALLOWED_IMAGE_MIMES].join(', ')})`,
+    };
   }
   const limit = isPreview ? MAX_PREVIEW_BYTES : MAX_SCREENSHOT_BYTES;
   let readResult;
   try {
     readResult = await readResponseBytesBounded(resp, limit);
   } catch (err) {
-    return `Error reading image ${url}: ${err instanceof Error ? err.message : String(err)}`;
+    return {
+      ok: false,
+      error: `Error reading image ${url}: ${err instanceof Error ? err.message : String(err)}`,
+    };
   }
   if (!readResult.ok) {
-    return `Remote image ${url} exceeds ${Math.round(limit / 1024)} KB limit`;
+    return { ok: false, error: `Remote image ${url} exceeds ${Math.round(limit / 1024)} KB limit` };
   }
-  const detectedMime = detectImageMime(readResult.bytes);
-  if (!detectedMime) {
-    return `Remote image ${url} does not have valid PNG, JPEG, or WebP magic bytes`;
-  }
-  if (detectedMime !== contentType) {
-    return `Remote image ${url} content-type "${contentType}" does not match detected format "${detectedMime}"`;
-  }
-  return null;
+  return validateImageBytes(readResult.bytes, url, contentType, expectedAspect);
 }
 
 const args = parseArgs(process.argv);
@@ -462,7 +468,7 @@ for (const dirName of dirs) {
       prevRepo &&
       typeof prevManifest.sha256 === 'string' &&
       prevManifest.bundleUrl &&
-      prevManifest.bundleUrl !== manifest.bundleUrl &&
+      prevManifest.sha256 !== manifest.sha256 &&
       /^https:\/\//i.test(prevManifest.bundleUrl)
     ) {
       try {
@@ -528,41 +534,18 @@ for (const dirName of dirs) {
       }
       continue;
     }
-    if (/^https?:\/\//i.test(img.url)) {
-      if (!isLocal) {
-        const err = await validateRemoteImage(img.url, { isPreview: img.isPreview });
-        if (err) assetErrors.push(err);
-      }
-      continue;
-    }
-    const check = resolveAndValidateLocalAsset(pluginDir, img.url, {
-      isPreview: img.isPreview,
-      expectedAspect: img.expectedAspect,
-    });
+    const remote = /^https?:\/\//i.test(img.url);
+    if (remote && isLocal) continue;
+    const check = remote
+      ? await readRemoteImage(img.url, img)
+      : resolveAndValidateLocalAsset(pluginDir, img.url, img);
     if (!check.ok) {
       assetErrors.push(check.error);
     } else if (img.isPreview && check.sha256) {
       previewHashes.set(img.field, check.sha256);
     }
   }
-  if (
-    previewHashes.has('previewImage') &&
-    previewHashes.has('previewImageDark') &&
-    previewHashes.get('previewImage') === previewHashes.get('previewImageDark')
-  ) {
-    assetErrors.push(
-      'previewImageDark must be a distinct dark-theme capture, not identical to previewImage',
-    );
-  }
-  if (
-    previewHashes.has('previewIcon') &&
-    previewHashes.has('previewIconDark') &&
-    previewHashes.get('previewIcon') === previewHashes.get('previewIconDark')
-  ) {
-    assetErrors.push(
-      'previewIconDark must be a distinct dark-theme capture, not identical to previewIcon',
-    );
-  }
+  assetErrors.push(...duplicatePreviewErrors(previewHashes));
   if (assetErrors.length > 0) {
     for (const err of assetErrors) console.error(`[FAIL] ${manifest.id}: ${err}`);
     pluginReports.push({ id: manifest.id, ok: false, errors: assetErrors });
@@ -578,6 +561,7 @@ for (const dirName of dirs) {
     repositoryUrl: manifest.repositoryUrl ?? null,
     attestedCommit,
     prevAttestedCommit,
+    prevSha256: prevManifest?.sha256 ?? null,
     errors: [],
   });
   console.log(`[OK] ${manifest.id} (${bytes.byteLength} bytes, sha256 verified${attestationNote})`);

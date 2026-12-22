@@ -17,6 +17,10 @@ win.__runPluginSmoke = async (manifestUrl: string) => {
   const manifest = await loader.fetchManifest(manifestUrl);
   const verified = await loader.loadVerifiedBundle(manifest, manifestUrl);
 
+  const actions: { selected: string | null; requestedRoot: string | null } = {
+    selected: null,
+    requestedRoot: null,
+  };
   const session = new PaneSession({
     paneId: 'smoke-pane',
     container: pane,
@@ -29,7 +33,11 @@ win.__runPluginSmoke = async (manifestUrl: string) => {
     pluginState: null,
     bootTimeoutMs: 10_000,
     callbacks: {
+      onSelectPerson: (id) => {
+        actions.selected = id;
+      },
       onRequestRootPerson: (id) => {
+        actions.requestedRoot = id;
         session.setRootPerson(id);
         session.setSelectedPerson(id);
       },
@@ -45,10 +53,8 @@ win.__runPluginSmoke = async (manifestUrl: string) => {
   const iframe = session.iframeElement;
   const sandboxAttr = iframe ? iframe.getAttribute('sandbox') : null;
 
-  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-  await wait(250);
-
   win.__activeSmoke = {
+    actions,
     session,
     ready,
     bootMs,
@@ -75,21 +81,6 @@ win.__exerciseLifecycleAndExports = async () => {
     fatalErrors: string[];
   };
   const { session, ready, fatalErrors } = active;
-  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
-  session.setTheme('dark');
-  await wait(120);
-  session.setTheme('light');
-  session.setLocale('pl');
-  await wait(120);
-  session.setLocale('en');
-  session.setRootPerson('I2');
-  await wait(200);
-  session.setRootPerson(null);
-  await wait(150);
-  session.setRootPerson('I1');
-  await wait(250);
-
   const exportChecks = [];
   for (const format of ready.supportedExports) {
     const res = await session.export(format);
@@ -98,7 +89,13 @@ win.__exerciseLifecycleAndExports = async () => {
     if (format === 'svg') {
       const txt = typeof res.data === 'string' ? res.data : new TextDecoder().decode(res.data);
       size = txt.length;
-      valid = txt.includes('<svg');
+      const svg = new DOMParser().parseFromString(txt, 'image/svg+xml');
+      valid =
+        svg.documentElement.localName === 'svg' &&
+        !svg.querySelector('parsererror') &&
+        !!svg.querySelector(
+          'path,rect,text,circle,line,image,polygon,polyline,ellipse,use,foreignObject',
+        );
     } else if (format === 'print-html') {
       const html = typeof res.data === 'string' ? res.data : new TextDecoder().decode(res.data);
       size = html.length;
@@ -115,19 +112,21 @@ win.__exerciseLifecycleAndExports = async () => {
         printFrame.remove();
       }
     } else if (format === 'png') {
-      if (res.data instanceof ArrayBuffer) {
-        const bytes = new Uint8Array(res.data);
-        size = bytes.byteLength;
-        valid =
-          size > 8 &&
-          bytes[0] === 0x89 &&
-          bytes[1] === 0x50 &&
-          bytes[2] === 0x4e &&
-          bytes[3] === 0x47;
-      } else if (typeof res.data === 'string') {
-        size = res.data.length;
-        valid = size > 16;
-      }
+      const blob =
+        typeof res.data === 'string'
+          ? new Blob(
+              [
+                Uint8Array.from(atob(res.data.replace(/^data:image\/png;base64,/, '')), (c) =>
+                  c.charCodeAt(0),
+                ),
+              ],
+              { type: 'image/png' },
+            )
+          : new Blob([res.data], { type: 'image/png' });
+      size = blob.size;
+      const bitmap = await createImageBitmap(blob);
+      valid = bitmap.width > 0 && bitmap.height > 0;
+      bitmap.close();
     } else if (format === 'pdf') {
       if (res.data instanceof ArrayBuffer) {
         const bytes = new Uint8Array(res.data);

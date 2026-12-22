@@ -11,8 +11,7 @@
  * - Recomputes PR file scope and Tier 1 eligibility directly via the GitHub Pull Request Files
  *   API against trusted `main` manifests (failing closed if any non-`plugins/<id>/*` file,
  *   `scripts/`, `.github/`, or `package.json` was modified).
- * - Requires verified SLSA provenance (`attestedCommit !== null`) for Tier 1 auto-merge.
- * - Pins `sha: expectedHeadSha` in the merge request body to prevent merge TOCTOU races.
+ * - Requires verified SLSA provenance (`attestedCommit !== null`) for Tier 1 triage.
  * - The AI reviewer has NO shell/write tools and can ONLY escalate a Tier 1 PR to human review;
  *   it can NEVER override a Tier 2 escalation or failed deterministic check.
  * - Gracefully degrades when `GEMINI_API_KEY` is unset: posts the deterministic review summary
@@ -20,19 +19,18 @@
  *
  * Environment variables:
  *   REVIEW_CONTEXT_DIR       Path to downloaded artifact dir containing validation.json, smoke.json
- *   GH_TOKEN                 GitHub token with `pull-requests: write` (and `contents: write` if ENABLE_AUTO_MERGE=true)
+ *   GH_TOKEN                 GitHub token with `pull-requests: write`
  *   GITHUB_REPOSITORY        `owner/repo` of `oaks-registry`
  *   WORKFLOW_RUN_HEAD_SHA    Trusted `github.event.workflow_run.head_sha`
  *   WORKFLOW_RUN_CONCLUSION  Trusted `github.event.workflow_run.conclusion`
  *   WORKFLOW_RUN_PR_NUMBER   Optional `github.event.workflow_run.pull_requests[0].number` (verified against API)
  *   GEMINI_API_KEY           Optional Gemini API key for LLM diff review
  *   GEMINI_MODEL             Optional model name (default: gemini-2.5-flash)
- *   ENABLE_AUTO_MERGE        Set to 'true' to auto-merge Tier 1 + low-risk PRs
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractGitHubRepo } from './github-utils.mjs';
+import { extractGitHubRepo, sourceEvidence } from './github-utils.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const registryRoot = path.resolve(__dirname, '..');
@@ -223,7 +221,7 @@ async function recomputeTrustedScope(repo, pr, expectedHeadSha, token) {
     escalationReasons.push(`Failed to verify PR file list: ${filesResult.error}`);
     return {
       tier: 2,
-      autoMergeEligibleByScope: false,
+      routineByScope: false,
       escalationReasons,
       touchedPlugins: [],
       nonPluginFiles: [],
@@ -322,6 +320,8 @@ async function recomputeTrustedScope(repo, pr, expectedHeadSha, token) {
       networkAccessChanged,
       hasNetworkAccess,
       curatedChanged,
+      prevSha256: prev?.sha256,
+      sha256: next?.sha256,
       repositoryUrl: next?.repositoryUrl ?? prev?.repositoryUrl ?? null,
     });
   }
@@ -329,7 +329,7 @@ async function recomputeTrustedScope(repo, pr, expectedHeadSha, token) {
   const tier = escalationReasons.length === 0 ? 1 : 2;
   return {
     tier,
-    autoMergeEligibleByScope: tier === 1,
+    routineByScope: tier === 1,
     escalationReasons,
     touchedPlugins,
     nonPluginFiles,
@@ -355,11 +355,8 @@ async function fetchSourceCompareDiff(sourceRepo, oldSha, newSha, token) {
     `https://api.github.com/repos/${sourceRepo}/compare/${encodeURIComponent(oldSha)}...${encodeURIComponent(newSha)}`,
     { token, accept: 'application/vnd.github.v3.diff' },
   );
-  if (!resp.ok) return null;
-  const text = await resp.text();
-  return text.length > MAX_DIFF_CHARS
-    ? `${text.slice(0, MAX_DIFF_CHARS)}\n\n... [truncated at ${MAX_DIFF_CHARS} chars]`
-    : text;
+  if (resp.status !== 200 || resp.headers.has('content-range')) return null;
+  return resp.text();
 }
 
 async function runGeminiReview({ scope, validation, smoke, prDiff, sourceDiff }) {
@@ -394,6 +391,7 @@ async function runGeminiReview({ scope, validation, smoke, prDiff, sourceDiff })
     JSON.stringify(
       {
         tier: scope?.tier,
+        sourceComparison: scope.sourceComparison,
         escalationReasons: scope?.escalationReasons,
         validationOk: validation?.ok,
         smokeOk: smoke?.ok,
@@ -535,9 +533,9 @@ async function upsertStickyComment(repo, prNumber, token, body) {
   }
 }
 
-async function setTriageLabels(repo, prNumber, token, { lowRiskAutoEligible }) {
-  const addLabel = lowRiskAutoEligible ? 'ai-reviewed-low-risk' : 'needs-human-review';
-  const removeLabel = lowRiskAutoEligible ? 'needs-human-review' : 'ai-reviewed-low-risk';
+async function setTriageLabels(repo, prNumber, token, { lowRisk }) {
+  const addLabel = lowRisk ? 'ai-reviewed-low-risk' : 'needs-human-review';
+  const removeLabel = lowRisk ? 'needs-human-review' : 'ai-reviewed-low-risk';
 
   const addResp = await ghFetch(`https://api.github.com/repos/${repo}/issues/${prNumber}/labels`, {
     token,
@@ -597,7 +595,7 @@ if (!workflowRunSucceeded) {
     `Upstream validation workflow conclusion is "${workflowRunConclusion || 'unknown'}" (expected "success")`,
   );
   scope.tier = 2;
-  scope.autoMergeEligibleByScope = false;
+  scope.routineByScope = false;
 }
 
 const prDiff = await fetchPrDiff(repo, prNumber, token);
@@ -620,19 +618,26 @@ if (scope.touchedPlugins.length === 1) {
       `Plugin "${id}" is missing a verified SLSA attestedCommit (required for Tier 1)`,
     );
     scope.tier = 2;
-    scope.autoMergeEligibleByScope = false;
+    scope.routineByScope = false;
   }
 
   singlePluginGatesPassed = Boolean(valPlugin?.ok) && hasAttestedCommit && Boolean(smokePlugin?.ok);
 
   const sourceRepo = extractGitHubRepo(scopePlugin?.repositoryUrl);
-  if (sourceRepo && valPlugin?.prevAttestedCommit && hasAttestedCommit) {
-    sourceDiff = await fetchSourceCompareDiff(
-      sourceRepo,
-      valPlugin.prevAttestedCommit,
-      valPlugin.attestedCommit,
-      token,
+  const evidence = await sourceEvidence(
+    scopePlugin,
+    valPlugin,
+    (oldSha, newSha) => fetchSourceCompareDiff(sourceRepo, oldSha, newSha, token),
+    MAX_DIFF_CHARS,
+  );
+  scope.sourceComparison = evidence.status;
+  sourceDiff = evidence.diff ?? evidence.status;
+  if (!evidence.complete) {
+    scope.escalationReasons.push(
+      `Source comparison ${evidence.status}; maintainer review required`,
     );
+    scope.tier = 2;
+    scope.routineByScope = false;
   }
 }
 
@@ -640,10 +645,8 @@ const ai = await runGeminiReview({ scope, validation, smoke, prDiff, sourceDiff 
 
 const deterministicPassed =
   workflowRunSucceeded && Boolean(validation?.ok) && Boolean(smoke?.ok) && singlePluginGatesPassed;
-const tier1Eligible = Boolean(scope.autoMergeEligibleByScope) && deterministicPassed;
-const lowRiskAutoEligible = tier1Eligible && ai.ran && ai.risk === 'low';
-const shouldAutoMerge = lowRiskAutoEligible && process.env.ENABLE_AUTO_MERGE === 'true';
-
+const tier1Eligible = Boolean(scope.routineByScope) && deterministicPassed;
+const lowRisk = tier1Eligible && ai.ran && ai.risk === 'low';
 const lines = [
   STICKY_MARKER,
   '## OAKS Registry Automated PR Review',
@@ -655,7 +658,8 @@ const lines = [
   `| **Manifest, SHA-256, Assets & Provenance** | ${validation?.ok ? 'PASS' : 'FAIL'} |`,
   `| **Playwright Sandbox Smoke Test** | ${smoke?.ok ? `PASS (${smoke.testedCount} plugin(s))` : 'FAIL'} |`,
   `| **AI Diff Review** | ${ai.ran ? `${ai.risk.toUpperCase()} (${ai.model})` : `SKIPPED (${ai.risk.toUpperCase()})`} |`,
-  `| **Merge Policy** | ${shouldAutoMerge ? 'Auto-merge eligible' : 'Requires human approval'} |`,
+  `| **Source comparison** | ${scope.sourceComparison ?? 'not applicable'} |`,
+  '| **Merge Policy** | Requires human approval |',
   '',
 ];
 
@@ -691,30 +695,10 @@ if (smoke?.plugins?.length > 0) {
 const commentBody = lines.join('\n');
 if (token) {
   await upsertStickyComment(repo, prNumber, token, commentBody);
-  await setTriageLabels(repo, prNumber, token, { lowRiskAutoEligible });
+  await setTriageLabels(repo, prNumber, token, { lowRisk });
   console.log(
-    `[ai-review-pr] Posted review on PR #${prNumber} (head=${expectedHeadSha.slice(0, 7)}, tier=${scope.tier}, aiRisk=${ai.risk}, autoMerge=${shouldAutoMerge})`,
+    `[ai-review-pr] Posted review on PR #${prNumber} (head=${expectedHeadSha.slice(0, 7)}, tier=${scope.tier}, aiRisk=${ai.risk}, lowRisk=${lowRisk})`,
   );
-  if (shouldAutoMerge) {
-    // Pin sha to expectedHeadSha to prevent merge TOCTOU if the PR head moved after validation
-    const mergeResp = await ghFetch(
-      `https://api.github.com/repos/${repo}/pulls/${prNumber}/merge`,
-      {
-        token,
-        method: 'PUT',
-        body: { merge_method: 'squash', sha: expectedHeadSha },
-      },
-    );
-    if (mergeResp.ok) {
-      console.log(
-        `[ai-review-pr] Auto-merged PR #${prNumber} at ${expectedHeadSha.slice(0, 7)} (squash).`,
-      );
-    } else {
-      console.warn(
-        `[ai-review-pr] Auto-merge skipped/deferred (HTTP ${mergeResp.status}); human or GitHub auto-merge can complete.`,
-      );
-    }
-  }
 } else {
   console.log(commentBody);
 }

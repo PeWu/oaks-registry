@@ -4,3 +4,6 @@ minimumReleaseAgeExclude:
   - '@oaksjs/plugin@0.1.8'
   - '@oaksjs/shell@0.2.6'
   - '@oaksjs/datasource@0.2.6'
+  - '@oaksjs/plugin@0.1.9'
+  - '@oaksjs/shell@0.2.7'
+  - '@oaksjs/datasource@0.2.7'

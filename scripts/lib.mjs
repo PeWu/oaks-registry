@@ -66,6 +66,11 @@ export function discoverPluginDirs(registryRoot) {
     .sort((a, b) => a.localeCompare(b));
 }
 
+// Keep source defaults explicit in both the published and capture feeds.
+export function catalogEntry({ manifest, curated }) {
+  return { ...manifest, curated: curated === true };
+}
+
 /**
  * Loads `plugins/<dirName>/manifest.json` + optional `README.md`, verifies folder/id match,
  * and validates the combined manifest against `@oaksjs/plugin/manifest`.
@@ -267,6 +272,13 @@ export function resolveAndValidateLocalAsset(
   }
 
   const fileBuf = fs.readFileSync(resolved);
+  const check = validateImageBytes(fileBuf, relUrl, EXT_TO_IMAGE_MIME[ext], expectedAspect);
+  if (!check.ok) return check;
+  return { ...check, absPath: resolved, relInsideAssets: relToAssets.split(path.sep).join('/') };
+}
+
+// Local and bounded remote reads must enforce the same geometry and return comparable hashes.
+export function validateImageBytes(fileBuf, relUrl, expectedMime, expectedAspect) {
   const detectedMime = detectImageMime(fileBuf.subarray(0, 12));
   if (!detectedMime) {
     return {
@@ -274,11 +286,10 @@ export function resolveAndValidateLocalAsset(
       error: `Asset "${relUrl}" does not have valid PNG, JPEG, or WebP magic bytes`,
     };
   }
-  const expectedMime = EXT_TO_IMAGE_MIME[ext];
   if (expectedMime && detectedMime !== expectedMime) {
     return {
       ok: false,
-      error: `Asset "${relUrl}" extension "${ext}" does not match detected image format "${detectedMime}"`,
+      error: `Asset "${relUrl}" expected format "${expectedMime}" does not match detected image format "${detectedMime}"`,
     };
   }
 
@@ -317,9 +328,7 @@ export function resolveAndValidateLocalAsset(
 
   return {
     ok: true,
-    absPath: resolved,
-    relInsideAssets: relToAssets.split(path.sep).join('/'),
-    size: stat.size,
+    size: fileBuf.length,
     detectedMime,
     width: dims?.width ?? null,
     height: dims?.height ?? null,
@@ -328,3 +337,11 @@ export function resolveAndValidateLocalAsset(
 }
 
 export { extractGitHubRepo } from './github-utils.mjs';
+
+export function duplicatePreviewErrors(hashes) {
+  return ['previewImage', 'previewIcon']
+    .filter((field) => hashes.has(field) && hashes.get(field) === hashes.get(`${field}Dark`))
+    .map(
+      (field) => `${field}Dark must be a distinct dark-theme capture, not identical to ${field}`,
+    );
+}

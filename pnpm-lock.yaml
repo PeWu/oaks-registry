@@ -186,15 +186,15 @@ importers:
   .:
     dependencies:
       '@oaksjs/plugin':
-        specifier: ^0.1.8
-        version: 0.1.8
+        specifier: ^0.1.9
+        version: 0.1.9
     devDependencies:
       '@oaksjs/datasource':
-        specifier: ^0.2.6
-        version: 0.2.6
+        specifier: ^0.2.7
+        version: 0.2.7
       '@oaksjs/shell':
-        specifier: ^0.2.6
-        version: 0.2.6
+        specifier: ^0.2.7
+        version: 0.2.7
       esbuild:
         specifier: ^0.25.4
         version: 0.25.12
@@ -363,14 +363,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@oaksjs/datasource@0.2.6':
-    resolution: {integrity: sha512-Jd9z7Ku6CC4K1nBY29OKZ/Wp5SpaYhsS9FCP1s1FmJZ7EpvGTA/Kbq42Gf6CYtpB/ebiVXd1Z+InSoPBTbhRAQ==}
+  '@oaksjs/datasource@0.2.7':
+    resolution: {integrity: sha512-hUs0pbxELIi1UZxWGJabpQV/2HZejYebixPLvR5KKhzyYMF8Y/kjdddFcWbmAYxjGe+o/CdIxK3j96PmOqbZfA==}
 
-  '@oaksjs/plugin@0.1.8':
-    resolution: {integrity: sha512-J2o/zaM+oIq7A+Lup/mOjI8UmpSqM6ZBqTscrMayOcZnm4FITCqjz6fiDPL/e1BUkmdGxGDXhhpZd5xdLDc+hA==}
+  '@oaksjs/plugin@0.1.9':
+    resolution: {integrity: sha512-7VZnMqQPvsC/Q/4K9+HWpVMDYojpURXj0Rv/mtMfg8NN6m7Kpv7WQwHqAQTTTwmB47zyWLgw/ZlNH5tD5s4Ovg==}
 
-  '@oaksjs/shell@0.2.6':
-    resolution: {integrity: sha512-77LBSxQxwPVPFTEXfR6EjwDFtc0GNOGdtkMOjvkVHPjxaFZ5+x4iqZ2xN8wRFT9SytUUn10/XLvXwHH2rkldlg==}
+  '@oaksjs/shell@0.2.7':
+    resolution: {integrity: sha512-cagzq1kEA+vGg2SsDFaS0yvPCfVoLU6rpWSySHJ9+vh61o1aZbRO8DJxwioZKTBHyN147NymVQxrJtXSrxUThg==}
 
   esbuild@0.25.12:
     resolution: {integrity: sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg==}
@@ -480,17 +480,17 @@ snapshots:
   '@esbuild/win32-x64@0.25.12':
     optional: true
 
-  '@oaksjs/datasource@0.2.6':
+  '@oaksjs/datasource@0.2.7':
     dependencies:
-      '@oaksjs/plugin': 0.1.8
-      '@oaksjs/shell': 0.2.6
+      '@oaksjs/plugin': 0.1.9
+      '@oaksjs/shell': 0.2.7
       fflate: 0.8.4
 
-  '@oaksjs/plugin@0.1.8': {}
+  '@oaksjs/plugin@0.1.9': {}
 
-  '@oaksjs/shell@0.2.6':
+  '@oaksjs/shell@0.2.7':
     dependencies:
-      '@oaksjs/plugin': 0.1.8
+      '@oaksjs/plugin': 0.1.9
 
   esbuild@0.25.12:
     optionalDependencies:

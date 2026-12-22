@@ -8,7 +8,7 @@
  * - Whether each touched plugin is brand-new, or changed `repositoryUrl`, `networkAccess`, or `curated`
  * - Risk tier:
  *     Tier 1 = Single existing plugin, offline (`networkAccess: []`), unchanged repositoryUrl/networkAccess/curated,
- *              no non-plugin files touched (eligible for auto-merge if validation + provenance + smoke test + AI pass)
+ *              no non-plugin files touched
  *     Tier 2 = Always requires human review (with explicit `escalationReasons`)
  *
  * Flags:
@@ -177,7 +177,7 @@ const tier = escalationReasons.length === 0 ? 1 : 2;
 const report = {
   baseRef: args.baseRef,
   tier,
-  autoMergeEligibleByScope: tier === 1,
+  routineByScope: tier === 1,
   escalationReasons,
   touchedPlugins,
   nonPluginFiles,
@@ -191,7 +191,7 @@ if (args.out) {
 }
 
 console.log(
-  `[check-pr-scope] Tier ${tier} (${tier === 1 ? 'routine update — eligible for auto-merge' : 'human review required'})`,
+  `[check-pr-scope] Tier ${tier} (${tier === 1 ? 'routine update' : 'human review required'})`,
 );
 if (touchedPlugins.length > 0) {
   console.log(`[check-pr-scope] Touched plugins: ${touchedPlugins.join(', ')}`);

@@ -10,7 +10,10 @@
 
 import fs from 'node:fs';
 import http from 'node:http';
-import { createRequire } from 'node:module';
+import { chromium } from 'playwright';
+import { discoverPluginDirs, loadPluginSource } from './lib.mjs';
+import { candidateFeed, verifyCapture } from './candidate.mjs';
+import { waitForView } from './render-checks.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,10 +36,6 @@ const STUDIO_DIST_DIR =
   studioDistIdx !== -1 && argv[studioDistIdx + 1]
     ? path.resolve(argv[studioDistIdx + 1])
     : path.resolve(__dirname, '..', '..', 'topola-studio', 'dist');
-
-const studioPkgPath = path.resolve(STUDIO_DIST_DIR, '..', 'package.json');
-const require = createRequire(studioPkgPath);
-const { chromium } = require('@playwright/test');
 
 const PLUGINS = [
   {
@@ -118,10 +117,15 @@ const MIME = {
   '.ico': 'image/x-icon',
 };
 
-function startStaticServer(rootDir) {
+function startStaticServer(rootDir, feeds) {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const urlPath = (req.url || '/').split('?')[0];
+      if (feeds.has(urlPath)) {
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        res.end(JSON.stringify(feeds.get(urlPath)));
+        return;
+      }
       let filePath = path.join(rootDir, urlPath === '/' ? 'index.html' : urlPath);
       if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
         filePath = path.join(rootDir, 'index.html');
@@ -149,7 +153,7 @@ async function renderCrop(cropPage, pngBuffer, width, height, crop, bg) {
   return cropPage.screenshot({ type: 'png' });
 }
 
-async function captureTheme(browser, origin, p, theme) {
+async function captureTheme(browser, origin, p, theme, manifest) {
   const ctx = await browser.newContext({
     viewport: { width: 1200, height: 600 },
     colorScheme: theme,
@@ -160,14 +164,31 @@ async function captureTheme(browser, origin, p, theme) {
   }, theme);
   const page = await ctx.newPage();
   try {
-    const url = `${origin}/?embed=1&layout=single&panes=${encodeURIComponent(p.id)}&plugin=${encodeURIComponent(p.id)}&source=${p.source}`;
-    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const feedUrl = `${origin}/candidate/${p.id}/registry.json`;
+    const url = `${origin}/?registry=${encodeURIComponent(feedUrl)}&embed=1&layout=single&panes=${encodeURIComponent(p.id)}&plugin=${encodeURIComponent(p.id)}&source=${p.source}`;
+    const [feed, bundle] = await Promise.all([
+      page.waitForResponse((r) => r.url().split('?')[0] === feedUrl && r.ok(), { timeout: 20000 }),
+      page.waitForResponse((r) => r.url() === manifest.bundleUrl && r.ok(), {
+        timeout: argv.includes('--headed') ? 120000 : 20000,
+      }),
+      page.goto(url, { waitUntil: 'domcontentloaded' }),
+    ]);
     const iframe = page.locator(`iframe[data-oaks-plugin="${p.id}"]`);
     await iframe.waitFor({ state: 'visible', timeout: 20_000 });
     await page.addStyleTag({
       content: `[data-testid="embed-overlay"], [data-testid="workspace-loading-overlay"] { display: none !important; }`,
     });
-    await page.waitForTimeout(2200);
+    const frame = await (await iframe.elementHandle()).contentFrame();
+    if (!frame) throw new Error('Missing candidate frame');
+    verifyCapture(
+      manifest,
+      (await feed.json()).plugins[0],
+      await iframe.getAttribute('data-oaks-plugin'),
+      bundle.url(),
+      await bundle.body(),
+    );
+    await waitForView(frame);
+    await frame.evaluate(() => document.fonts.ready.then(() => undefined));
     return await iframe.screenshot({ type: 'png' });
   } finally {
     await ctx.close();
@@ -194,8 +215,17 @@ if (targets.length === 0) {
   process.exit(1);
 }
 
-const { server, origin } = await startStaticServer(STUDIO_DIST_DIR);
-const browser = await chromium.launch();
+const feeds = new Map();
+const registryRoot = path.dirname(REGISTRY_PLUGINS_DIR);
+const ids = discoverPluginDirs(registryRoot);
+for (const { id } of targets) {
+  if (!ids.includes(id)) throw new Error(`Unknown candidate ${id}`);
+  const loaded = loadPluginSource(registryRoot, id);
+  if (!loaded.ok) throw new Error(loaded.errors.join('; '));
+  feeds.set(`/candidate/${id}/registry.json`, candidateFeed(loaded));
+}
+const { server, origin } = await startStaticServer(STUDIO_DIST_DIR, feeds);
+const browser = await chromium.launch({ headless: !argv.includes('--headed') });
 
 try {
   const cropCtx = await browser.newContext({ deviceScaleFactor: 1 });
@@ -203,31 +233,21 @@ try {
 
   for (const p of targets) {
     const assetsDir = path.join(REGISTRY_PLUGINS_DIR, p.id, 'assets');
-    const lightFull = await captureTheme(browser, origin, p, 'light');
-    const darkFull = await captureTheme(browser, origin, p, 'dark');
+    const candidate = feeds.get(`/candidate/${p.id}/registry.json`).plugins[0];
+    const lightFull = await captureTheme(browser, origin, p, 'light', candidate);
+    const darkFull = await captureTheme(browser, origin, p, 'dark', candidate);
 
     const lightCard = await renderCrop(cropPage, lightFull, 640, 320, p.exp, '#ffffff');
     const lightIcon = await renderCrop(cropPage, lightFull, 160, 160, p.sq, '#ffffff');
     const darkCard = await renderCrop(cropPage, darkFull, 640, 320, p.exp, '#0f172a');
     const darkIcon = await renderCrop(cropPage, darkFull, 160, 160, p.sq, '#0f172a');
 
+    fs.mkdirSync(assetsDir, { recursive: true });
     fs.writeFileSync(path.join(assetsDir, 'preview.png'), lightCard);
     fs.writeFileSync(path.join(assetsDir, 'preview-icon.png'), lightIcon);
     fs.writeFileSync(path.join(assetsDir, 'preview-dark.png'), darkCard);
     fs.writeFileSync(path.join(assetsDir, 'preview-icon-dark.png'), darkIcon);
 
-    const manifestPath = path.join(REGISTRY_PLUGINS_DIR, p.id, 'manifest.json');
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    const updated = {};
-    for (const [k, v] of Object.entries(manifest)) {
-      updated[k] = v;
-      if (k === 'previewImage') {
-        updated.previewImageDark = './assets/preview-dark.png';
-        updated.previewIcon = './assets/preview-icon.png';
-        updated.previewIconDark = './assets/preview-icon-dark.png';
-      }
-    }
-    fs.writeFileSync(manifestPath, JSON.stringify(updated, null, 2) + '\n');
     console.log(
       `[OK] ${p.id}: light=${lightCard.length}B, icon=${lightIcon.length}B, dark=${darkCard.length}B, darkIcon=${darkIcon.length}B`,
     );

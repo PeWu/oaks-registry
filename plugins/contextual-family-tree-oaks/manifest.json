@@ -3,12 +3,20 @@
   "title": "Contextual Family Tree (CFT)",
   "description": "Lifespan-scaled contextual ancestor visualization ported from jlmborges/ContextualFamilyTrees (Borges 2019): compares spouse lifespans, marriages, divorces, remarriage ticks, birth-order child survival & mortality glyphs, missing dates, and pedigree collapse arrows.",
   "author": "Przemek Wiech (ported from José Luís Cabral de Moura Borges / CFT)",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-21",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-22",
   "license": "GPL-3.0-or-later",
   "homepageUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Prevent isolated roots from showing unrelated couples, preserve children when switching partners, load partner ancestry for lazy sources, improve error recovery, settings reset, accessibility, zoom bounds, and resize fitting."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-21",
@@ -28,8 +36,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.1/plugin.js",
-  "sha256": "a58e15812ec7fc776ef178ebfd84062fb1beff7fe1fecf142e4cf1bff31ae50e",
+  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.2/plugin.js",
+  "sha256": "c4c0c223e795e07e4e2869b1b6181623b40eb2c783e38237b89af4d6ca5a3f11",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

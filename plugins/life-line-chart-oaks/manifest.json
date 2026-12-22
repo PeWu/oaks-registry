@@ -3,12 +3,20 @@
   "title": "Life Line Chart",
   "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-21",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-22",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Preserve date qualifiers and placeholders, prevent spouse display from dropping descendant branches, guard exports and cancelled loads, decouple init readiness, strip interactive buttons in static SVG, and standardize Space/Enter keys."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-21",
@@ -27,8 +35,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.1/plugin.js",
-  "sha256": "f0f7019392c9fabc631d9df7a0656f5d074e523e09d2ac4069a4521b57d45bb7",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.2/plugin.js",
+  "sha256": "8391e77f545e13f98452facce7d8a9130f00e3526393491fff78c261295e5514",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
