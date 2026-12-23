@@ -3,12 +3,20 @@
   "title": "X-Chromosome Tree",
   "description": "X-DNA inheritance ancestor chart ported from wikitree/wikitree-dynamic-tree: displays only biological X-chromosome ancestors (Fibonacci pedigree), supports Theoretical Probability and Random Recombination Simulation modes with color-coded chromosome bars, crossover markers, hover segment tracing, zoom/pan, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-21",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-22",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/x-chromosome-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Consume pedigree metadata, avoid assuming unspecified sex is male, preserve intermediate ancestors in X tracing, propagate cancellation, and add keyboard controls and locale updates."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-21",
@@ -19,8 +27,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.0/plugin.js",
-  "sha256": "8d6a17016a8bc6840d6658b4f8ee6bb0c9c9e20f981136b8164b8d7302864f5f",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.1/plugin.js",
+  "sha256": "a44e2543f47c86a165fa0e87ba07c63681a5a0cb6db7ad2a2705ca498083bcdf",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
