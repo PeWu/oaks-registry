@@ -1,0 +1,52 @@
+{
+  "id": "ancestor-lives-timeline-oaks",
+  "title": "Ancestor Lives Timeline",
+  "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-23",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
+  "repositoryUrl": "https://github.com/PeWu/family-tree-analysis-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-23",
+      "changes": [
+        "Initial OAKS v1 release of Ancestor Lives Timeline ported from Alastair Campbell's `family-tree-analysis`",
+        "Selectable historical context markers (World, British & Irish, Polish & Central European, US, None), generation/chronological row ordering, and configurable generation depth (4–8)",
+        "In-place bar selection with reliable double-click re-rooting, portrait inspector footer, keyboard navigation, EN/PL localization, light/dark themes, and SVG, PNG, and printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.0/plugin.js",
+  "sha256": "a34fd3550e51832b1dfe5293d0f55fbcd8e49f61cc0106c985336485924914ba",
+  "networkAccess": [],
+  "supportedFormats": ["hub"],
+  "capabilities": {
+    "queries": ["getAncestors", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Ancestor Lifespans Sorted by Generation with World Historical Markers"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Dark Theme with Chronological Ordering & Polish Historical Markers"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Oś czasu życia przodków",
+      "description": "Wykres Gantta porównujący długości życia bezpośrednich przodków w linii ojca i matki na tle wybranych wydarzeń historycznych, z portretami oraz eksportem do SVG, PNG i druku."
+    }
+  }
+}
