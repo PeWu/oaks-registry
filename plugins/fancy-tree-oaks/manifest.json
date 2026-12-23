@@ -3,12 +3,21 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.15",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.16",
+  "releaseDate": "2026-12-23",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.16",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.",
+        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to topola 4.4.0 and @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.15",
       "date": "2026-12-22",
@@ -128,8 +137,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.15/plugin.js",
-  "sha256": "454c230b22e84dd37aa6ad660b9efa177ce4a7f6b0d92696dddebfa6dee15cf5",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.16/plugin.js",
+  "sha256": "10a341cff5cb26e489d055e3fcdf25a883207a4076bf23d62b9ab9f7d834167f",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

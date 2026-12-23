@@ -3,12 +3,21 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.10",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.11",
+  "releaseDate": "2026-12-23",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.11",
+      "date": "2026-12-23",
+      "changes": [
+        "Fix the oversized focus blob on clicked and keyboard-focused fan wedges by replacing the CSS outline with a crisp curved non-scaling focus ring.",
+        "Switch the selected wedge ring to a neutral border with a soft translucent halo using the shared OAKS selection theme tokens.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.10",
       "date": "2026-12-22",
@@ -103,8 +112,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.10/plugin.js",
-  "sha256": "36e5e23a6b3e92d443fa54c98b730c0a9446eecfcb052fcf21a2323c6f92cdcd",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.11/plugin.js",
+  "sha256": "e86c7c40934d12b0a1bfe970e0b281ced5103aaec3fba9e9896ce599d9752729",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

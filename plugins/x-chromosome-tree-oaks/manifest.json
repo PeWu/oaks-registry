@@ -1,14 +1,23 @@
 {
   "id": "x-chromosome-tree-oaks",
   "title": "X-Chromosome Tree",
-  "description": "X-DNA inheritance ancestor chart ported from wikitree/wikitree-dynamic-tree: displays only biological X-chromosome ancestors (Fibonacci pedigree), supports Theoretical Probability and Random Recombination Simulation modes with color-coded chromosome bars, crossover markers, hover segment tracing, zoom/pan, and SVG/PNG/print exports.",
+  "description": "Illustrative X-chromosome inheritance paths, simulated recombination and segment tracing. Unspecified parent links are assumed biological. Not a DNA result.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-23",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/x-chromosome-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person node border to the shared neutral OAKS selection theme tokens with a soft halo.",
+        "Remove the default browser focus outline on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-22",
@@ -27,8 +36,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.1/plugin.js",
-  "sha256": "a44e2543f47c86a165fa0e87ba07c63681a5a0cb6db7ad2a2705ca498083bcdf",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.2/plugin.js",
+  "sha256": "eb5809f1df49266a90747bbf28b357bc15a391ab6acd9d88327a3cbe7b7855f0",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
@@ -53,7 +62,7 @@
   "locales": {
     "pl": {
       "title": "Drzewo chromosomu X",
-      "description": "Wykres dziedziczenia chromosomu X przeniesiony z wikitree/wikitree-dynamic-tree: wyświetla wyłącznie biologicznych przodków przekazujących chromosom X (rodowód Fibonacciego), obsługuje tryb prawdopodobieństwa i losowej symulacji rekombinacji z kolorowymi paskami chromosomów, znacznikami rekombinacji, podświetlaniem segmentów oraz eksportem do SVG, PNG i druku."
+      "description": "Poglądowy model dziedziczenia chromosomu X, symulacja rekombinacji i śledzenie segmentów. Nieopisane więzi uznano za biologiczne. To nie jest wynik badania DNA."
     }
   }
 }

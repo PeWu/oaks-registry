@@ -3,12 +3,20 @@
   "title": "Generational Statistics",
   "description": "Generational demographics table ported from wikitree/wikitree-dynamic-tree: analyzes ancestors or descendants by generation with profile completeness, pedigree collapse, birth-year ranges, marriage ages, generation lengths, lifespans, children and siblings averages, sortable drill-down lists, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-23",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/generational-stats-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-23",
+      "changes": [
+        "Remove the default browser focus outline on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-22",
@@ -27,8 +35,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v0.1.1/plugin.js",
-  "sha256": "cd0d9406ed4469f7c1c188b8de74288a7a2ae296bd853a16a9c8f2a23d985105",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v0.1.2/plugin.js",
+  "sha256": "8eaa7ebb34bc0f3d27fd5216532c2128ff1046383d29ab7d9c9936356a5b760b",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
