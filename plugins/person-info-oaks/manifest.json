@@ -3,12 +3,19 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.11",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.12",
+  "releaseDate": "2026-12-23",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.12",
+      "date": "2026-12-23",
+      "changes": [
+        "Add localized EN/PL labels for GEDCOM `EXID` attributes (`External ID` / `Identyfikator zewnętrzny`)."
+      ]
+    },
     {
       "version": "0.1.11",
       "date": "2026-12-22",
@@ -107,8 +114,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.11/plugin.js",
-  "sha256": "809db2839d7a7a7f92fa8be3e015eeda4157d6a222fed87689f6d947eafb6a84",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.12/plugin.js",
+  "sha256": "22d4b992f630e7513561373ee928a7c5bc38fe2ac35dfb23ec5591abdc5ec296",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
