@@ -2,8 +2,12 @@ Interaktywne **Drzewo dziedziczenia chromosomu X** przeniesione z **[wikitree/wi
 
 ### Najważniejsze funkcje
 
-- **Biologiczny rodowód X-DNA:** Automatycznie filtruje wyłącznie przodków przekazujących chromosom X w zależności od płci osoby głównej (1 chromosom X u mężczyzn od matki; 2 chromosomy X u kobiet od obojga rodziców, bez przekazywania z ojca na syna).
+- **Model XX/XY:** Dla wpisu Female przyjęto XX, dla Male — XY. Dla innych wpisów wykres jest niedostępny. Pomijamy znane więzi niebiologiczne, a nieopisane uznajemy za biologiczne. To nie jest wynik badania DNA.
 - **Tryb drzewa prawdopodobieństwa:** Pokazuje teoretyczne udziały przy rekombinacji 50/50 u matki w każdym pokoleniu.
 - **Tryb symulacji losowej:** Generuje losowe punkty rekombinacji (oznaczone na czerwono) z przyciskiem **Losuj ponownie**.
 - **Interaktywna nawigacja:** Najedź na przodka, aby podświetlić jego segmenty u potomków, kliknij, aby wyświetlić szczegóły i zaznaczyć osobę, lub kliknij dwukrotnie, aby ustawić ją jako osobę główną.
 - **Eksport:** Gotowe do publikacji wykresy **SVG**, **PNG** oraz widok do druku (HTML).
+
+Między osobami przechodź strzałkami. Fokus podświetla segmenty przechodzące przez daną pozycję w kierunku osoby głównej.
+
+Kliknięcie lub spacja zaznacza osobę. Dwukrotne kliknięcie lub Enter ustawia osobę główną. Ostrzeżenia o niepełnych danych trafiają również do eksportu.
