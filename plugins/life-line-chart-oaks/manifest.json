@@ -3,12 +3,21 @@
   "title": "Life Line Chart",
   "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-23",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.",
+        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-22",
@@ -35,8 +44,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.2/plugin.js",
-  "sha256": "8391e77f545e13f98452facce7d8a9130f00e3526393491fff78c261295e5514",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.3/plugin.js",
+  "sha256": "c159a5a8e3b33719dff44ea261e8bc35da9d415c2d65bd2fb90ed225e4ea3f9e",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

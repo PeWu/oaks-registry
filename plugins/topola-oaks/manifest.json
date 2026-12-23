@@ -3,12 +3,21 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.15",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.16",
+  "releaseDate": "2026-12-23",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.16",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person card border from blue to a neutral high-contrast border with a soft halo using the shared OAKS selection theme tokens.",
+        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to topola 4.4.0 and @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.15",
       "date": "2026-12-22",
@@ -132,8 +141,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.15/plugin.js",
-  "sha256": "30f737b7ce268529ff34b3d8c2e28a335558d789f2d7c12ce2d059db152e3dd4",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.16/plugin.js",
+  "sha256": "cdfcbb296981da598326aefecb7da8167a02fc016758d49f520f02926e5bdd8c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

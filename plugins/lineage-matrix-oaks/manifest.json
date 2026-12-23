@@ -3,12 +3,21 @@
   "title": "Lineage Matrix",
   "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click to select and double-click to refocus, zoom/pan, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.1",
-  "releaseDate": "2026-12-22",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-23",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/lineage-matrix-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person cell highlight to the shared neutral OAKS selection theme tokens.",
+        "Remove the default browser focus outline on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-22",
@@ -27,8 +36,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v0.1.1/plugin.js",
-  "sha256": "35deb064b15d67ee3106fd234653c24e6674950c30e989c12243153554a09627",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v0.1.2/plugin.js",
+  "sha256": "0e2aab7b57776753a3e96b2753564134f7fecd4d8148b5ec438e0f490c7bc6d0",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
