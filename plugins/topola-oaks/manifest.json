@@ -3,12 +3,19 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "releaseDate": "2026-12-23",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.18",
+      "date": "2026-12-23",
+      "changes": [
+        "Keep the current zoom level and pan position when toggling card style, person IDs, sex badges, or occupations by rebuilding the chart in place without re-fetching data, and load portraits when switching from compact to detailed cards."
+      ]
+    },
     {
       "version": "0.1.17",
       "date": "2026-12-23",
@@ -148,8 +155,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.17/plugin.js",
-  "sha256": "ccf2e97a4c653762795b55903b38678349c1c96e247b639213498413939d7325",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.18/plugin.js",
+  "sha256": "b204fcea6b6d9e040741d4fee57f8f0c068fc69bc6b0d84fbc8ec977b83a3fd1",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
