@@ -2,7 +2,7 @@ Decorative botanical-style descendant family tree powered by **Topola**. Designe
 
 ### Highlights
 
-- **Botanical descendant layout:** Organic branching descendant tree with color-coded circles by generation, sex, or monochrome.
-- **Interactive navigation:** Smooth zoom, pan, keyboard navigation, and click-to-select / double-click or Enter to re-root the chart on any descendant.
+- **Two decorative styles:** Switch between the **Classic** illustrated tree and the engraved **Botanical** medallion tree, with color coding by generation, sex, or monochrome.
+- **Interactive navigation:** Click a person or press Space to select them. Double-click, press Enter, or use the selection bar to make them the root.
 - **Export & print:** Supports **SVG**, **PNG**, **PDF**, and direct printing.
 - **Offline & private:** Runs 100% offline inside a private browser sandbox.
