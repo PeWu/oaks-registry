@@ -7,5 +7,5 @@ Kontekstowe drzewa genealogiczne (CFT) przeniesione z **[jlmborges/ContextualFam
   - Ciągłe i przerywane linie związku z pierścieniami ślubu i rozwodu oraz boczne znaczniki poprzednich i kolejnych małżeństw.
   - Kropkowane krawędzie dla oszacowanych brakujących dat oraz przerywane puste ramki przy braku dat.
   - **Symbole dzieci** w kolejności urodzenia kodujące płeć, śmiertelność niemowląt (< 5 lat), śmierć małoletnich (5–17 lat), brak dalszych informacji, partnera bez potomków, potomków oraz bezpośrednich przodków.
-- **Załamanie rodowodu:** Powtarzające się pary przodków rysowane są raz, z zakrzywionymi strzałkami Béziera łączącymi wszystkie gałęzie.
+- **Załamanie rodowodu:** Powtarzające się pary przodków są rysowane tylko raz, a zakrzywione strzałki łączą je z każdą gałęzią potomków.
 - **Interaktywna nawigacja i eksport:** Wbudowana graficzna Legenda, przełącznik par dla wielu małżeństw, powiększanie kółkiem i przesuwanie przeciąganiem, kliknięcie zaznaczające osobę, dwukrotne kliknięcie zmieniające osobę główną oraz eksport do **SVG**, **PNG** i druku (HTML).

@@ -7,5 +7,5 @@ Contextual Family Trees (CFT) ported from **[jlmborges/ContextualFamilyTrees](ht
   - Solid and dashed union lines with interlocking rings for marriage and divorce, plus outer-edge ticks for previous and subsequent marriages.
   - Dotted endpoints for estimated missing dates and dashed empty boxes when dates are absent.
   - Birth-order **child glyphs** under each couple encoding sex, infant mortality (< 5 yr), minor mortality (5–17 yr), unknown fate, partner without descendants, descendants, and direct ancestors.
-- **Pedigree collapse:** Repeated ancestor couples are drawn once with curved Bézier arrows linking every descending branch.
+- **Pedigree collapse:** Repeated ancestor couples are drawn once, with curved arrows connecting them to each descending branch.
 - **Interactive exploration & exports:** Built-in full graphical Legend modal, couple switcher for multiple marriages, wheel zoom & drag pan, click to select, double-click to re-root, and **SVG**, **PNG**, and printable HTML exports.
