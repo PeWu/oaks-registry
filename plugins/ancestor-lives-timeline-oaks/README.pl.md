@@ -1,4 +1,4 @@
-Wykres długości życia bezpośrednich przodków obok siebie, przeniesiony z **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell) dla hostów OAKS v1 działających offline.
+Wykres długości życia bezpośrednich przodków obok siebie, przeniesiony z **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell).
 
 ### Najważniejsze funkcje
 

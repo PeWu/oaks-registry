@@ -1,4 +1,4 @@
-Interaktywne **Drzewo dziedziczenia chromosomu X** przeniesione z **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/xTree`, MIT) dla środowisk OAKS v1 działających offline.
+Interaktywne **Drzewo dziedziczenia chromosomu X** przeniesione z **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/xTree`, MIT).
 
 ### Najważniejsze funkcje
 

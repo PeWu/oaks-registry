@@ -1,4 +1,4 @@
-Interactive **X-Chromosome Inheritance Tree** ported from **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/xTree`, MIT) to run offline inside any OAKS v1 host.
+Interactive **X-Chromosome Inheritance Tree** ported from **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/xTree`, MIT).
 
 ### Highlights
 

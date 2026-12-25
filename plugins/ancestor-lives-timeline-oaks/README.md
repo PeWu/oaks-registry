@@ -1,4 +1,4 @@
-Side-by-side ancestor lifespan timeline ported from **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell) for offline OAKS v1 hosts.
+Side-by-side ancestor lifespan timeline ported from **[hurricaneworks/family-tree-analysis](https://github.com/hurricaneworks/family-tree-analysis)** (MIT, Copyright © 2026 Alastair Campbell).
 
 ### Highlights
 
