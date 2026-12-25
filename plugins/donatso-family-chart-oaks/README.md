@@ -2,7 +2,7 @@ Interactive D3.js family tree visualization powered by **[donatso/family-chart](
 
 ### Highlights
 
-- **Animated focus & keyboard navigation:** Single-click (or `Space`) any person card to select without rearranging the tree, double-click (or `Enter` / the selection pill) to smoothly re-root around them, with quick Zoom, Fit, and Center controls.
+- **Smooth transitions & keyboard navigation:** Single-click (or `Space`) any person card to select without rearranging the tree, double-click (or `Enter` / the selection pill) to smoothly re-root around them, with quick Zoom, Fit, and Center controls.
 - **Multiple card styles & orientations:** Choose between crisp vector SVG cards, card + circle avatar, circle avatar, or compact rectangle HTML cards in vertical or horizontal orientation.
 - **Rich genealogical context:** Configurable ancestor and descendant generation depths, optional sibling views, duplicate-branch toggles, mini-tree indicators, marriage year labels, and portrait avatars.
 - **Themes & exports:** Supports light/dark themes, bounded remote neighborhood loading, and standalone **SVG**, **PNG**, and printable HTML exports.
