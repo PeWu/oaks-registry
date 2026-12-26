@@ -166,11 +166,15 @@
   "screenshots": [
     {
       "url": "./assets/shot-1.png",
-      "caption": "Botanical Descendant Tree"
+      "caption": "Classic Descendant Tree"
     },
     {
       "url": "./assets/shot-2.png",
       "caption": "Color by Sex"
+    },
+    {
+      "url": "./assets/shot-3.png",
+      "caption": "Botanical Tree"
     }
   ],
   "curated": true,
