@@ -1,4 +1,4 @@
-Raport demograficzny i długości życia według pokoleń przeniesiony z [wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree) (`views/stats`, MIT).
+Raport demograficzny i długości życia według pokoleń przeniesiony z [wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree) (`views/stats`, licencja MIT).
 
 ### Najważniejsze funkcje
 

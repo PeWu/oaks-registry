@@ -1,4 +1,4 @@
-Generational demographics and longevity report ported from **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/stats`, MIT).
+Generational demographics and longevity report ported from **[wikitree/wikitree-dynamic-tree](https://github.com/wikitree/wikitree-dynamic-tree)** (`views/stats`, MIT license).
 
 ### Highlights
 
