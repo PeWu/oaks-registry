@@ -1,4 +1,4 @@
-Contextual Family Trees (CFT) ported from **[jlmborges/ContextualFamilyTrees](https://github.com/jlmborges/ContextualFamilyTrees)** (Borges, 2019, _Information Visualization_; upstream `GPL-2.0-or-later`, published here as `GPL-3.0-or-later`, Copyright © 2019–2026 José Luís Cabral de Moura Borges).
+Contextual Family Trees (CFT) ported from **[jlmborges/ContextualFamilyTrees](https://github.com/jlmborges/ContextualFamilyTrees)** (Borges, 2019, _Information Visualization_; upstream `GPL-2.0-or-later` license, published here under `GPL-3.0-or-later`, Copyright © 2019–2026 José Luís Cabral de Moura Borges).
 
 ### Highlights
 
@@ -8,4 +8,4 @@ Contextual Family Trees (CFT) ported from **[jlmborges/ContextualFamilyTrees](ht
   - Dotted endpoints for estimated missing dates and dashed empty boxes when dates are absent.
   - Birth-order **child glyphs** under each couple encoding sex, infant mortality (< 5 yr), minor mortality (5–17 yr), unknown fate, partner without descendants, descendants, and direct ancestors.
 - **Pedigree collapse:** Repeated ancestor couples are drawn once, with curved arrows connecting them to each descending branch.
-- **Interactive exploration & exports:** Built-in full graphical Legend modal, couple switcher for multiple marriages, wheel zoom & drag pan, click to select, double-click to re-root, and **SVG**, **PNG**, and printable HTML exports.
+- **Legend & exports:** Built-in full graphical Legend modal, couple switcher for multiple marriages, and **SVG**, **PNG**, and printable HTML exports.

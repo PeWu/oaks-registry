@@ -4,4 +4,3 @@ Dekoracyjne drzewo potomków w stylu botanicznym oparte na **Topoli**. Zaprojekt
 
 - **Dwa style dekoracyjne:** Przełączaj między **Klasycznym** ilustrowanym drzewem a grawerowanym drzewem **Botanicznym** z medalionami i kolorystyką według pokoleń, płci lub monochromatyczną.
 - **Eksport i druk:** Obsługa formatów **SVG**, **PNG**, **PDF** oraz bezpośredniego drukowania.
-- **Offline i prywatnie:** Działa w 100% offline w odizolowanym środowisku przeglądarki.

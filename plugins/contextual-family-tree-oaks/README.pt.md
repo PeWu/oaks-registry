@@ -8,4 +8,4 @@
   - Extremos pontilhados para datas estimadas e caixas vazias tracejadas quando faltam datas.
   - **Glifos de filhos** por ordem de nascimento indicando sexo, mortalidade infantil (< 5 anos), morte na menoridade (5–17 anos), destino desconhecido, cônjuge sem descendentes, descendentes e antepassados diretos.
 - **Colapso de linhagem:** Casais repetidos são desenhados uma única vez, com setas curvas ligando-os a cada ramo descendente.
-- **Exploração interativa e exportação:** Legenda gráfica integrada, seletor de casal para múltiplos casamentos, zoom com roda e arrastamento, clique para selecionar, duplo clique para centrar e exportação em **SVG**, **PNG** e HTML imprimível.
+- **Legenda e exportação:** Legenda gráfica integrada, seletor de casal para múltiplos casamentos e exportação em **SVG**, **PNG** e HTML imprimível.
