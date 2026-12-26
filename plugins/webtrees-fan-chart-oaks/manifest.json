@@ -1,0 +1,56 @@
+{
+  "id": "webtrees-fan-chart-oaks",
+  "title": "Webtrees Fan Chart",
+  "description": "Interactive ancestor and descendant fan chart ported from magicsunday/webtrees-fan-chart: 180°–360° sweep, 2–10 generations, optional partner and children sector, marriage date rings, family branch colors, circular portraits, places, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (ported from Rico Sonntag / magicsunday/webtrees-fan-chart)",
+  "version": "0.1.0",
+  "releaseDate": "2026-12-26",
+  "license": "GPL-3.0-or-later",
+  "homepageUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
+  "repositoryUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-26",
+      "changes": [
+        "Initial standalone OAKS v1 release ported from Rico Sonntag's `magicsunday/webtrees-fan-chart`",
+        "Supports 180°–360° fan layout, 2–10 ancestor generations, optional lower partner & children descendant sector, concentric marriage date rings, HSL family branch colors, circular portraits, optional places, and empty segments hidden by default",
+        "Animated cross-fade re-centering on double-click, right-click detailed tooltips, wheel zoom & drag pan, EN/PL/DE localization, light/dark themes, and standalone SVG, PNG, and printable HTML exports"
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/webtrees-fan-chart-oaks/v0.1.0/plugin.js",
+  "sha256": "200cd2d77cb0f8b6e4231ad37aabf3a8e86dc1bf4521efea2f1d60baaee6c1c8",
+  "networkAccess": [],
+  "supportedFormats": ["hub"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Ancestor Fan & Lower Partner/Children Sector with Marriage Date Rings"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Dark Theme with 270° Fan Sweep & Places Shown in Arcs"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "pl": {
+      "title": "Wachlarz Webtrees",
+      "description": "Interaktywny wykres wachlarzowy przodków i potomków przeniesiony z magicsunday/webtrees-fan-chart: kąt 180°–360°, 2–10 pokoleń, sektor partnerów i dzieci, pierścienie dat ślubów, kolory linii rodzinnych, portrety, miejsca oraz eksport do SVG, PNG i druku."
+    },
+    "de": {
+      "title": "Webtrees Fächerdiagramm",
+      "description": "Interaktives Ahnen- und Nachkommen-Fächerdiagramm portiert von magicsunday/webtrees-fan-chart: 180°–360° Öffnungswinkel, 2–10 Generationen, Partner- und Kinder-Sektor, Heiratsdaten-Ringe, Familienfarben, Porträts, Orte sowie SVG-, PNG- und Druck-Export."
+    }
+  }
+}
