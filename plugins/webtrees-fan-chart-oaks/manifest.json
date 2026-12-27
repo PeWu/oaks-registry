@@ -3,31 +3,22 @@
   "title": "Webtrees Fan Chart",
   "description": "Interactive ancestor and descendant fan chart ported from magicsunday/webtrees-fan-chart: 180°–360° sweep, 2–10 generations, optional partner and children sector, marriage date rings, family branch colors, circular portraits, places, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (ported from Rico Sonntag / magicsunday/webtrees-fan-chart)",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "releaseDate": "2026-12-27",
   "license": "GPL-3.0-or-later",
   "homepageUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
   "changelog": [
     {
-      "version": "0.1.1",
+      "version": "1.0.0",
       "date": "2026-12-27",
       "changes": [
-        "Added translations for 12 more languages (Bulgarian, Czech, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), bringing support to 15 languages with automatic regional locale matching."
-      ]
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-26",
-      "changes": [
-        "Initial standalone OAKS v1 release ported from Rico Sonntag's `magicsunday/webtrees-fan-chart`",
-        "Supports 180°–360° fan layout, 2–10 ancestor generations, optional lower partner & children descendant sector, concentric marriage date rings, HSL family branch colors, circular portraits, optional places, and empty segments hidden by default",
-        "Animated cross-fade re-centering on double-click, right-click detailed tooltips, wheel zoom & drag pan, EN/PL/DE localization, light/dark themes, and standalone SVG, PNG, and printable HTML exports"
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/webtrees-fan-chart-oaks/v0.1.1/plugin.js",
+  "bundleUrl": "https://pewu.github.io/webtrees-fan-chart-oaks/v1.0.0/plugin.js",
   "sha256": "b638e409a3c79f454861ab540455228416386338eb1e6a772dac19d5612a3f4c",
   "networkAccess": [],
   "supportedFormats": ["hub"],

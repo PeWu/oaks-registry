@@ -3,56 +3,22 @@
   "title": "Life Line Chart",
   "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
-  "version": "0.1.4",
+  "version": "1.0.0",
   "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "changelog": [
     {
-      "version": "0.1.4",
+      "version": "1.0.0",
       "date": "2026-12-27",
       "changes": [
-        "Add interface translations and plugin descriptions for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), alongside English and Polish.",
-        "Normalize regional locale tags using the primary language subtag, including the printable HTML language attribute, and clean up plugin README wording and formatting."
-      ]
-    },
-    {
-      "version": "0.1.3",
-      "date": "2026-12-23",
-      "changes": [
-        "Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.",
-        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
-        "Upgrade to @oaksjs/plugin 0.1.10."
-      ]
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-12-22",
-      "changes": [
-        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
-        "Preserve date qualifiers and placeholders, prevent spouse display from dropping descendant branches, guard exports and cancelled loads, decouple init readiness, strip interactive buttons in static SVG, and standardize Space/Enter keys."
-      ]
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-12-21",
-      "changes": ["Make horizontal orientation the default layout for the Life Line Chart."]
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-21",
-      "changes": [
-        "Initial OAKS v1 release of the Life Line Chart plugin inspired by Gramps `LifeLineChartView` and `life_line_chart`.",
-        "Time-scaled Ancestor and Descendant chart modes with chronological year gridlines, marriage connections, and parent–child links.",
-        "Multi-pass date estimation for missing birth, death, and marriage dates with visual distinction for estimated spans.",
-        "Configurable generation depth, 5 color schemes (unique, surname, generation, family, sex), vertical/horizontal orientation, axis flipping, and compact lane packing.",
-        "Full OAKS v1 support: light and dark themes, English and Polish localization, pan/zoom viewport, selection pill with re-rooting, partial-dataset notice, and SVG, PNG, PDF, and print exports."
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.4/plugin.js",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v1.0.0/plugin.js",
   "sha256": "f7d3cbff5f315a8bf2f325d82a6cfbc188d71f62667d6fd9238d0157c15f1c74",
   "networkAccess": [],
   "supportedFormats": ["simple"],

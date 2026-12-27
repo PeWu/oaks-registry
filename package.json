@@ -1,6 +1,6 @@
 {
   "name": "oaks-registry",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.23.0",
@@ -20,11 +20,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.9"
+    "@oaksjs/plugin": "^1.0.0"
   },
   "devDependencies": {
-    "@oaksjs/datasource": "^0.2.7",
-    "@oaksjs/shell": "^0.2.7",
+    "@oaksjs/datasource": "^1.0.0",
+    "@oaksjs/shell": "^1.0.0",
     "esbuild": "^0.25.4",
     "playwright": "1.58.2",
     "prettier": "^3.5.3"

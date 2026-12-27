@@ -3,62 +3,23 @@
   "title": "X-Chromosome Tree",
   "description": "Illustrative X-chromosome inheritance paths, simulated recombination and segment tracing. Unspecified parent links are assumed biological. Not a DNA result.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.5",
+  "version": "1.0.0",
   "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/x-chromosome-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
     {
-      "version": "0.1.5",
+      "version": "1.0.0",
       "date": "2026-12-27",
       "changes": [
-        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
-      ]
-    },
-    {
-      "version": "0.1.4",
-      "date": "2026-12-26",
-      "changes": [
-        "Fix arrow-key navigation to move in visual tree order (root at bottom, ancestors above, nearest node by column)."
-      ]
-    },
-    {
-      "version": "0.1.3",
-      "date": "2026-12-23",
-      "changes": [
-        "Remove the duplicate \"Show chart for this person\" button above the chart, keeping the one in the bottom-left detail card."
-      ]
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-12-23",
-      "changes": [
-        "Switch the selected person node border to the shared neutral OAKS selection theme tokens with a soft halo.",
-        "Remove the default browser focus outline on mouse clicks while keeping keyboard focus outlines visible.",
-        "Upgrade to @oaksjs/plugin 0.1.10."
-      ]
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-12-22",
-      "changes": [
-        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
-        "Consume pedigree metadata, avoid assuming unspecified sex is male, preserve intermediate ancestors in X tracing, propagate cancellation, and add keyboard controls and locale updates."
-      ]
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-21",
-      "changes": [
-        "Initial standalone OAKS v1 release ported from WikiTree's X-Chromosome Tree view (views/xTree)",
-        "Supports Theoretical Probability and Random Recombination Simulation modes (2–7 generations), optional unknown ancestor slots, hover segment tracing, ancestor detail card, vector-sharp zoom and drag-pan, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.5/plugin.js",
-  "sha256": "1140989607777b24eccc2ced27a99eb209cd689eba497dfe1b4bb0ef7ed411f9",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v1.0.0/plugin.js",
+  "sha256": "c02121f2caa9ff813145e005a5b876f532d05d6d7f91af21ee467258c74e18d2",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {

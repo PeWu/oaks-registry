@@ -3,48 +3,23 @@
   "title": "Surnames List",
   "description": "Paternal and maternal ancestor surnames matrix ported from wikitree/wikitree-dynamic-tree: displays surnames by generation, scales and highlights each unique surname on its first appearance, cross-highlights repeated surnames on hover, and exports SVG/PNG/print reports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.3",
+  "version": "1.0.0",
   "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/surnames-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
     {
-      "version": "0.1.3",
+      "version": "1.0.0",
       "date": "2026-12-27",
       "changes": [
-        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
-      ]
-    },
-    {
-      "version": "0.1.2",
-      "date": "2026-12-23",
-      "changes": [
-        "Switch the selected person highlight to the shared neutral OAKS selection theme tokens.",
-        "Remove the default browser focus outline on mouse clicks while keeping keyboard focus outlines visible.",
-        "Upgrade to @oaksjs/plugin 0.1.10."
-      ]
-    },
-    {
-      "version": "0.1.1",
-      "date": "2026-12-22",
-      "changes": [
-        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
-        "Fix surname grouping and distinct counts, preserve query scope and cancellation, guard exports against stale root IDs, add keyboard controls, locale updates, and Polish readme."
-      ]
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-18",
-      "changes": [
-        "Initial standalone OAKS v1 release ported from WikiTree's Surnames List view",
-        "Supports 2–8 ancestor generations, paternal/maternal column split, first-occurrence bold emphasis, toggleable [?] unknown placeholders, cross-generation hover highlighting, unique surnames summary ribbon, light/dark themes, EN/PL localization, and SVG/PNG/printable HTML exports"
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.3/plugin.js",
-  "sha256": "c070618293ad31e34c6b34c9ad4f12f534a553078da14d0d8e4df97148a12733",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v1.0.0/plugin.js",
+  "sha256": "96663cb659635c67a0fb1db14dd5478e66ca47fede682009fd2918ee7c2a6985",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {

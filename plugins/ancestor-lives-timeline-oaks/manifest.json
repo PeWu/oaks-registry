@@ -3,33 +3,23 @@
   "title": "Ancestor Lives Timeline",
   "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
   "repositoryUrl": "https://github.com/PeWu/family-tree-analysis-oaks",
   "changelog": [
     {
-      "version": "0.1.1",
+      "version": "1.0.0",
       "date": "2026-12-27",
       "changes": [
-        "Added translations for 13 additional languages (15 total), covering interface labels, lineage paths, historical markers, and plugin descriptions, with regional locale fallback.",
-        "Refined plugin description wording and formatting for clarity."
-      ]
-    },
-    {
-      "version": "0.1.0",
-      "date": "2026-12-23",
-      "changes": [
-        "Initial OAKS v1 release of Ancestor Lives Timeline ported from Alastair Campbell's `family-tree-analysis`",
-        "Selectable historical context markers (World, British & Irish, Polish & Central European, US, None), generation/chronological row ordering, and configurable generation depth (4–8)",
-        "In-place bar selection with reliable double-click re-rooting, portrait inspector footer, keyboard navigation, EN/PL localization, light/dark themes, and SVG, PNG, and printable HTML exports"
+        "Initial stable 1.0.0 release targeting `@oaksjs/plugin` 1.0.0 (pre-1.0.0 history is preserved in git)."
       ]
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.1/plugin.js",
-  "sha256": "e10ac1ee68fa96eed9832aadd8d0764d8e932cb77fb7229be60c36bebcc69b07",
+  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v1.0.0/plugin.js",
+  "sha256": "b0d7cb354f5ce50e8db2af4f49c558f9fce88f4a2b3eb99f3bfa344ce1f6c507",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -98,7 +88,7 @@
     },
     "ru": {
       "title": "Шкала жизни предков",
-      "description": "Диаграмма Ганта для сравнения продолжительности жизни прямых предков по линиям отца и матери н�� фоне выбираемых исторических вех, с портретами и экспортом в SVG, PNG и для печати."
+      "description": "Диаграмма Ганта для сравнения продолжительности жизни прямых предков по линиям отца и матери на фоне выбираемых исторических вех, с портретами и экспортом в SVG, PNG и для печати."
     },
     "sv": {
       "title": "Tidslinje över förfäder",
