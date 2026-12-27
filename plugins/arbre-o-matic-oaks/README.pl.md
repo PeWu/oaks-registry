@@ -7,3 +7,5 @@ Genealogiczny wykres wachlarzowy (_éventail généalogique_) przeniesiony z [Ar
 - **11 schematów kolorów opartych na danych:** Płeć, Pokolenie, Nazwisko, Miejscowość urodzenia, Region/kraj urodzenia, Długość życia, Wiek w dniu ślubu, Rok urodzenia, Zawód, Liczba dzieci lub Klasyczny monochromatyczny — z automatycznym kontrastem tekstu w trybie jasnym i ciemnym.
 - **Typografia łukowa i promieniowa:** Zakrzywione etykiety na wewnętrznych łukach, promieniowe etykiety na zewnętrznych pierścieniach (do 10 pokoleń) oraz automatyczne dopasowanie rozmiaru czcionki do wycinków.
 - **Eksport:** Samodzielny eksport do **SVG**, **PNG** i drukowalnego HTML.
+
+Liczba dzieci obejmuje różne osoby we wczytanych rodzinach. Jeśli brakuje rekordu którejkolwiek wskazanej rodziny małżeńskiej, wycinek ma neutralny kolor zamiast koloru dla zera.

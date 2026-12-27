@@ -3,12 +3,19 @@
   "title": "Surnames List",
   "description": "Paternal and maternal ancestor surnames matrix ported from wikitree/wikitree-dynamic-tree: displays surnames by generation, scales and highlights each unique surname on its first appearance, cross-highlights repeated surnames on hover, and exports SVG/PNG/print reports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/surnames-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-27",
+      "changes": [
+        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-23",
@@ -36,8 +43,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.2/plugin.js",
-  "sha256": "3a9e5e8f9421e077f09333bc7e52b4c14093514c62aa311cf49a642b3f60d46e",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v0.1.3/plugin.js",
+  "sha256": "c070618293ad31e34c6b34c9ad4f12f534a553078da14d0d8e4df97148a12733",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
@@ -60,9 +67,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Списък на фамилиите",
+      "description": "Матрица на фамилиите на предците по бащина и майчина линия, пренесена от wikitree/wikitree-dynamic-tree: показва фамилиите по поколения, откроява всяка уникална фамилия при първата ѝ поява, подчертава повторенията при посочване и експортира отчети в SVG, PNG и печат."
+    },
+    "cs": {
+      "title": "Seznam příjmení",
+      "description": "Přehled příjmení předků z otcovy a matčiny strany přenesený z wikitree/wikitree-dynamic-tree: zobrazuje příjmení podle generací, zvýrazňuje každé jedinečné příjmení při prvním výskytu, podsvítí opakování po najetí a exportuje sestavy do SVG, PNG a tisku."
+    },
+    "de": {
+      "title": "Nachnamenliste",
+      "description": "Matrix der Vorfahren-Nachnamen väterlicher- und mütterlicherseits, portiert aus wikitree/wikitree-dynamic-tree: zeigt Nachnamen nach Generation, hebt jeden eindeutigen Nachnamen beim ersten Auftreten hervor, markiert Wiederholungen beim Überfahren und exportiert SVG-, PNG- und Druckberichte."
+    },
+    "es": {
+      "title": "Lista de apellidos",
+      "description": "Matriz de apellidos de antepasados paternos y maternos portada desde wikitree/wikitree-dynamic-tree: muestra apellidos por generación, destaca cada apellido único en su primera aparición, resalta repeticiones al pasar el cursor y exporta informes en SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Sukunimiluettelo",
+      "description": "Isän- ja äidinpuoleisten esivanhempien sukunimimatriisi, portattu projektista wikitree/wikitree-dynamic-tree: näyttää sukunimet sukupolvittain, korostaa jokaisen uuden sukunimen sen ensiesiintymisessä, korostaa toistuvat nimet osoitettaessa ja vie SVG-, PNG- ja tulostusraportteja."
+    },
+    "fr": {
+      "title": "Liste des patronymes",
+      "description": "Matrice des patronymes des ancêtres paternels et maternels portée depuis wikitree/wikitree-dynamic-tree : affiche les patronymes par génération, met en valeur chaque patronyme unique lors de sa première apparition, surligne les répétitions au survol et exporte des rapports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Vezetéknevek listája",
+      "description": "Az apai és anyai ági ősök vezetékneveinek mátrixa a wikitree/wikitree-dynamic-tree projektből: generációnként jeleníti meg a vezetékneveket, kiemeli az első előfordulásokat, rámutatáskor jelzi az ismétlődéseket, és SVG, PNG, valamint nyomtatható jelentéseket exportál."
+    },
+    "it": {
+      "title": "Elenco dei cognomi",
+      "description": "Matrice dei cognomi degli antenati paterni e materni portata da wikitree/wikitree-dynamic-tree: mostra i cognomi per generazione, evidenzia ogni cognome unico alla prima apparizione, mette in risalto le ripetizioni al passaggio del mouse ed esporta report in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Achternamenlijst",
+      "description": "Matrix van voorouderachternamen van vaders- en moederszijde, overgezet uit wikitree/wikitree-dynamic-tree: toont achternamen per generatie, benadrukt elke unieke achternaam bij het eerste voorkomen, markeert herhalingen bij aanwijzen en exporteert SVG-, PNG- en afdrukrapporten."
+    },
     "pl": {
       "title": "Lista nazwisk",
       "description": "Zestawienie nazwisk przodków ze strony ojca i matki przeniesione z wikitree/wikitree-dynamic-tree: wyświetla nazwiska według pokoleń, wyróżnia każde unikalne nazwisko przy pierwszym wystąpieniu, podświetla powtórzenia po najechaniu oraz eksportuje do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Lista de sobrenomes",
+      "description": "Matriz de sobrenomes de antepassados paternos e maternos portada de wikitree/wikitree-dynamic-tree: exibe sobrenomes por geração, destaca cada sobrenome único em sua primeira aparição, realça repetições ao passar o cursor e exporta relatórios em SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Список фамилий",
+      "description": "Матрица фамилий предков по отцовской и материнской линиям, перенесённая из wikitree/wikitree-dynamic-tree: отображает фамилии по поколениям, выделяет каждую уникальную фамилию при первом появлении, подсвечивает повторы при наведении и экспортирует отчёты в SVG, PNG и печать."
+    },
+    "sv": {
+      "title": "Efternamnslista",
+      "description": "Matris över anors efternamn på fädernet och mödernet, portad från wikitree/wikitree-dynamic-tree: visar efternamn per generation, framhäver varje unikt efternamn vid första förekomsten, markerar upprepningar vid hovring och exporterar rapporter till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Список прізвищ",
+      "description": "Матриця прізвищ предків за батьківською та материнською лініями, перенесена з wikitree/wikitree-dynamic-tree: відображає прізвища за поколіннями, виділяє кожне унікальне прізвище при першій появі, підсвічує повторення при наведенні та експортує звіти у SVG, PNG і друк."
     }
   }
 }

@@ -3,12 +3,19 @@
   "title": "Generational Statistics",
   "description": "Generational demographics table ported from wikitree/wikitree-dynamic-tree: analyzes ancestors or descendants by generation with profile completeness, pedigree collapse, birth-year ranges, marriage ages, generation lengths, lifespans, children and siblings averages, sortable drill-down lists, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/generational-stats-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-27",
+      "changes": [
+        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-23",
@@ -35,8 +42,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v0.1.2/plugin.js",
-  "sha256": "8eaa7ebb34bc0f3d27fd5216532c2128ff1046383d29ab7d9c9936356a5b760b",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v0.1.3/plugin.js",
+  "sha256": "f8b459c26dfa2deb8026ab443a5b04c1b5425f7923bdf6717450969ed627f1d3",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
@@ -59,9 +66,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Статистика по поколения",
+      "description": "Таблица с демографска статистика по поколения, пренесена от wikitree/wikitree-dynamic-tree: анализира предци или потомци (пълнота на профилите, застъпване на родословието, години на раждане, възраст при брак, дължина на поколение, продължителност на живота, среден брой деца и братя/сестри), със сортируеми списъци и експорт в SVG, PNG и печат."
+    },
+    "cs": {
+      "title": "Generační statistiky",
+      "description": "Tabulka generační demografie přenesená z wikitree/wikitree-dynamic-tree: analyzuje předky nebo potomky podle generací (úplnost profilů, ztráta předků, rozpětí let narození, věk při sňatku, délka generace, délka života, průměrný počet dětí a sourozenců), s tříditelným přehledem osob a exportem do SVG, PNG a tisku."
+    },
+    "de": {
+      "title": "Generationsstatistik",
+      "description": "Generationale Demografietabelle, portiert aus wikitree/wikitree-dynamic-tree: analysiert Vorfahren oder Nachkommen nach Generation (Profilvollständigkeit, Ahnenschwund, Geburtsjahre, Heiratsalter, Generationslänge, Lebensdauer, Kinder- und Geschwisterdurchschnitte), mit sortierbaren Detailansichten sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Estadísticas generacionales",
+      "description": "Tabla de demografía generacional portada desde wikitree/wikitree-dynamic-tree: analiza antepasados o descendientes por generación (completitud de perfiles, colapso de pedigrí, años de nacimiento, edad de matrimonio, duración generacional, longevidad, promedios de hijos y hermanos), con listas ordenables y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Sukupolvitilastot",
+      "description": "Sukupolvien väestötilastotaulukko, portattu projektista wikitree/wikitree-dynamic-tree: analysoi esivanhempia tai jälkeläisiä sukupolvittain (profiilien kattavuus, esivanhempien kato, syntymävuodet, avioliittoikä, sukupolven pituus, elinikä, keskimääräinen lasten ja sisarusten määrä), lajiteltavilla luetteloilla sekä SVG-, PNG- ja tulostusviennillä."
+    },
+    "fr": {
+      "title": "Statistiques générationnelles",
+      "description": "Tableau démographique générationnel porté depuis wikitree/wikitree-dynamic-tree : analyse les ancêtres ou descendants par génération (complétude des profils, implexe, années de naissance, âge au mariage, durée de génération, longévité, moyennes d'enfants et de fratrie), avec listes triables et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Generációs statisztikák",
+      "description": "A wikitree/wikitree-dynamic-tree projektből átvett generációs demográfiai táblázat: ősöket vagy leszármazottakat elemez generációnként (profilok teljessége, ősvesztés, születési évek, házasságkötési kor, generációhossz, élettartam, átlagos gyermek- és testvérszám), rendezhető részletlistákkal és SVG, PNG, valamint nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Statistiche generazionali",
+      "description": "Tabella demografica generazionale portata da wikitree/wikitree-dynamic-tree: analizza antenati o discendenti per generazione (completezza dei profili, implesso, anni di nascita, età al matrimonio, durata della generazione, longevità, medie di figli e fratelli), con elenchi ordinabili ed esportazione in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Generatiestatistieken",
+      "description": "Demografische generatietabel overgezet uit wikitree/wikitree-dynamic-tree: analyseert voorouders of nakomelingen per generatie (profielvolledigheid, kwartierherhaling, geboortejaren, huwelijksleeftijd, generatieduur, levensduur, gemiddelden voor kinderen en broers/zussen), met sorteerbare lijsten en SVG-, PNG- en afdrukexport."
+    },
     "pl": {
       "title": "Statystyki pokoleniowe",
       "description": "Tabela demografii pokoleniowej przeniesiona z wikitree/wikitree-dynamic-tree: analizuje przodków lub potomków według pokoleń (kompletność profili, załamanie rodowodu, zakresy lat urodzenia, wiek ślubu, długość pokolenia, długość życia, średnia liczba dzieci i rodzeństwa), z sortowalnym podglądem osób oraz eksportem do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Estatísticas geracionais",
+      "description": "Tabela demográfica geracional portada de wikitree/wikitree-dynamic-tree: analisa antepassados ou descendentes por geração (completude de perfis, colapso de pedigree, anos de nascimento, idade de casamento, duração da geração, longevidade, médias de filhos e irmãos), com listas ordenáveis e exportação em SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Статистика по поколениям",
+      "description": "Таблица поколенческой демографии, перенесённая из wikitree/wikitree-dynamic-tree: анализирует предков или потомков по поколениям (полнота профилей, редукция предков, годы рождения, возраст брака, длина поколения, продолжительность жизни, среднее число детей и братьев/сестёр), с сортируемыми списками и экспортом в SVG, PNG и печать."
+    },
+    "sv": {
+      "title": "Generationsstatistik",
+      "description": "Demografisk generationstabell portad från wikitree/wikitree-dynamic-tree: analyserar anor eller ättlingar per generation (profilfullständighet, anförlust, födelseår, vigselålder, generationslängd, livslängd, genomsnittligt antal barn och syskon), med sorterbara listor samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Статистика за поколіннями",
+      "description": "Таблиця демографії за поколіннями, перенесена з wikitree/wikitree-dynamic-tree: аналізує предків або нащадків (повнота профілів, редукція предків, роки народження, вік шлюбу, тривалість покоління, тривалість життя, середня кількість дітей та братів/сестер), із сортованими списками та експортом у SVG, PNG і друк."
     }
   }
 }

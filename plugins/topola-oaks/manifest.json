@@ -3,12 +3,19 @@
   "title": "Topola Tree Chart",
   "description": "Interactive family tree visualization powered by Topola: hourglass, ancestor, descendant, and relatives charts with SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.18",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.19",
+  "releaseDate": "2026-12-27",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/topola-oaks",
   "repositoryUrl": "https://github.com/PeWu/topola-oaks",
   "changelog": [
+    {
+      "version": "0.1.19",
+      "date": "2026-12-27",
+      "changes": [
+        "Add translations for Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian across the chart interface, print exports, manifest metadata, and plugin descriptions."
+      ]
+    },
     {
       "version": "0.1.18",
       "date": "2026-12-23",
@@ -155,8 +162,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.18/plugin.js",
-  "sha256": "b204fcea6b6d9e040741d4fee57f8f0c068fc69bc6b0d84fbc8ec977b83a3fd1",
+  "bundleUrl": "https://pewu.github.io/topola-oaks/v0.1.19/plugin.js",
+  "sha256": "28cc94da33252b9c35f2b84ae716b5d03213f133fbb8009f36eea98a3d20cd62",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -183,9 +190,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Родословно дърво Topola",
+      "description": "Интерактивна визуализация на родословно дърво с Topola: диаграми тип пясъчен часовник, предци, потомци и всички роднини с експорт в SVG, PNG, PDF и за печат."
+    },
+    "cs": {
+      "title": "Rodokmen Topola",
+      "description": "Interaktivní vizualizace rodokmenu založená na knihovně Topola: grafy přesýpacích hodin, předků, potomků a všech příbuzných s exportem do SVG, PNG, PDF a pro tisk."
+    },
+    "de": {
+      "title": "Topola-Stammbaumdiagramm",
+      "description": "Interaktive Stammbaum-Visualisierung auf Basis von Topola: Sanduhr-, Vorfahren-, Nachfahren- und Verwandtendiagramme mit SVG-, PNG-, PDF- und Druckexport."
+    },
+    "es": {
+      "title": "Árbol genealógico Topola",
+      "description": "Visualización interactiva de árbol genealógico impulsada por Topola: gráficos de reloj de arena, antepasados, descendientes y parientes con exportación a SVG, PNG, PDF e impresión."
+    },
+    "fi": {
+      "title": "Topola-sukupuukaavio",
+      "description": "Interaktiivinen sukupuun visualisointi Topola-kirjastolla: tiimalasi-, esivanhempi-, jälkeläis- ja sukulaiskaaviot sekä SVG-, PNG-, PDF- ja tulostusvienti."
+    },
+    "fr": {
+      "title": "Arbre généalogique Topola",
+      "description": "Visualisation interactive d’arbre généalogique propulsée par Topola : graphiques en sablier, ancêtres, descendants et parents avec export SVG, PNG, PDF et impression."
+    },
+    "hu": {
+      "title": "Topola családfa-diagram",
+      "description": "Interaktív családfa-megjelenítés a Topola segítségével: homokóra-, ős-, leszármazott- és rokondiagramok SVG-, PNG-, PDF- és nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Albero genealogico Topola",
+      "description": "Visualizzazione interattiva dell’albero genealogico basata su Topola: grafici a clessidra, antenati, discendenti e parenti con esportazione SVG, PNG, PDF e stampa."
+    },
+    "nl": {
+      "title": "Topola-stamboomdiagram",
+      "description": "Interactieve stamboomvisualisatie op basis van Topola: zandloper-, voorouder-, nakomelingen- en verwantendiagrammen met SVG-, PNG-, PDF- en afdrukexport."
+    },
     "pl": {
       "title": "Drzewo rodzinne Topola",
       "description": "Interaktywna wizualizacja drzewa rodzinnego oparta na Topoli: wykres klepsydrowy oraz wykresy przodków, potomków i krewnych z eksportem do SVG, PNG i PDF oraz obsługą drukowania."
+    },
+    "pt": {
+      "title": "Árvore genealógica Topola",
+      "description": "Visualização interativa de árvore genealógica com tecnologia Topola: gráficos de ampulheta, antepassados, descendentes e parentes com exportação para SVG, PNG, PDF e impressão."
+    },
+    "ru": {
+      "title": "Семейное древо Topola",
+      "description": "Интерактивная визуализация семейного древа на базе Topola: диаграммы «песочные часы», предков, потомков и всех родственников с экспортом в SVG, PNG, PDF и для печати."
+    },
+    "sv": {
+      "title": "Topola släktträd",
+      "description": "Interaktiv släktträdsvisualisering driven av Topola: timglas-, an-, ättlings- och släktdiagram med export till SVG, PNG, PDF och utskrift."
+    },
+    "uk": {
+      "title": "Родовідне дерево Topola",
+      "description": "Інтерактивна візуалізація родовідного дерева на основі Topola: діаграми «пісочний годинник», предків, нащадків і всіх родичів з експортом у SVG, PNG, PDF та для друку."
     }
   }
 }

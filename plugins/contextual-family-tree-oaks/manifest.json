@@ -3,12 +3,20 @@
   "title": "Contextual Family Tree (CFT)",
   "description": "Lifespan-scaled contextual ancestor visualization ported from jlmborges/ContextualFamilyTrees (Borges 2019): compares spouse lifespans, marriages, divorces, remarriage ticks, birth-order child survival & mortality glyphs, missing dates, and pedigree collapse arrows.",
   "author": "Przemek Wiech (ported from José Luís Cabral de Moura Borges / CFT)",
-  "version": "0.1.3",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.4",
+  "releaseDate": "2026-12-27",
   "license": "GPL-3.0-or-later",
   "homepageUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/contextual-family-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-27",
+      "changes": [
+        "Add translations and localized plugin descriptions for 12 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Russian, Swedish, and Ukrainian), with primary-subtag locale matching.",
+        "Clarify and polish the plugin description wording."
+      ]
+    },
     {
       "version": "0.1.3",
       "date": "2026-12-23",
@@ -45,8 +53,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.3/plugin.js",
-  "sha256": "8be0d0875ca2c94aa8932ed90ca258976e03e0466f8a0c2ce0aa02bcd434cf96",
+  "bundleUrl": "https://pewu.github.io/contextual-family-tree-oaks/v0.1.4/plugin.js",
+  "sha256": "b229776e6b8e3577bdbd66542b9497c1b847f7e5921f184be05ce22fa376f55d",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -69,6 +77,42 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Контекстно родословно дърво (CFT)",
+      "description": "Контекстна визуализация на предци в мащаб на продължителността на живота, пренесена от jlmborges/ContextualFamilyTrees (Borges 2019): сравнява живота на съпрузите, бракове, разводи, повторни бракове, символи за оцеляване на децата, липсващи дати и стрелки за припокриване на родословието."
+    },
+    "cs": {
+      "title": "Kontextový rodokmen (CFT)",
+      "description": "Kontextová vizualizace předků v měřítku délky života přenesená z jlmborges/ContextualFamilyTrees (Borges 2019): porovnává délku života manželů, sňatky, rozvody, značky dalších sňatků, symboly přežití dětí podle pořadí narození, chybějící data a šipky ztráty předků."
+    },
+    "de": {
+      "title": "Kontextueller Stammbaum (CFT)",
+      "description": "Lebenszeit-skalierte, kontextuelle Vorfahrenvisualisierung, portiert von jlmborges/ContextualFamilyTrees (Borges 2019): vergleicht Lebensspannen von Ehepartnern, Heiraten, Scheidungen, Markierungen für weitere Ehen, Kind-Symbole nach Geburtsfolge, fehlende Daten und Pfeile für Ahnenschwund."
+    },
+    "es": {
+      "title": "Árbol Genealógico Contextual (CFT)",
+      "description": "Visualización contextual de antepasados a escala de duración de vida portada de jlmborges/ContextualFamilyTrees (Borges 2019): compara vidas de los cónyuges, matrimonios, divorcios, marcas de otros matrimonios, glifos de supervivencia de hijos, fechas faltantes y flechas de colapso de linaje."
+    },
+    "fi": {
+      "title": "Kontekstuaalinen sukupuu (CFT)",
+      "description": "Elinajan mukaan skaalattu kontekstuaalinen esivanhempien visualisointi, portattu projektista jlmborges/ContextualFamilyTrees (Borges 2019): vertailee puolisoiden elinikiä, avioliittoja, avioeroja, muita avioliittoja, lasten eloonjäämissymboleja, puuttuvia päiviä ja esivanhempien katoamisen nuolia."
+    },
+    "fr": {
+      "title": "Arbre généalogique contextuel (CFT)",
+      "description": "Visualisation contextuelle des ancêtres à l'échelle de la durée de vie, portée depuis jlmborges/ContextualFamilyTrees (Borges 2019) : compare la longévité des conjoints, mariages, divorces, remariages, symboles de survie des enfants, dates manquantes et flèches d'implexe."
+    },
+    "hu": {
+      "title": "Kontextuális családfa (CFT)",
+      "description": "Élettartam-arányos, kontextuális ősvizualizáció a jlmborges/ContextualFamilyTrees (Borges 2019) alapján: összehasonlítja a házastársak élettartamát, házasságait, válásait, további házasságait, a gyermekek túlélési jelképeit, a hiányzó dátumokat és az ősvesztést jelző nyilakat."
+    },
+    "it": {
+      "title": "Albero genealogico contestuale (CFT)",
+      "description": "Visualizzazione contestuale degli antenati in scala della durata della vita, portata da jlmborges/ContextualFamilyTrees (Borges 2019): confronta le vite dei coniugi, matrimoni, divorzi, altri matrimoni, glifi di sopravvivenza dei figli, date mancanti e frecce di collasso genealogico."
+    },
+    "nl": {
+      "title": "Contextuele stamboom (CFT)",
+      "description": "Op levensduur geschaalde contextuele vooroudervisualisatie, geporteerd van jlmborges/ContextualFamilyTrees (Borges 2019): vergelijkt levensspannen van partners, huwelijken, echtscheidingen, hertrouwen, kindsymbolen op geboortevolgorde, ontbrekende datums en pijlen voor kwartierverlies."
+    },
     "pl": {
       "title": "Kontekstowe drzewo genealogiczne (CFT)",
       "description": "Wizualizacja przodków w skali długości życia przeniesiona z jlmborges/ContextualFamilyTrees (Borges 2019): porównuje długość życia małżonków, śluby, rozwody, kolejne małżeństwa, symbole przeżywalności dzieci, brakujące daty oraz strzałki załamania rodowodu."
@@ -76,6 +120,18 @@
     "pt": {
       "title": "Árvore Genealógica Contextual (CFT)",
       "description": "Visualização contextual de antepassados à escala da esperança de vida portada de jlmborges/ContextualFamilyTrees (Borges 2019): compara durações de vida dos cônjuges, casamentos, divórcios, recasamentos, glifos de sobrevivência dos filhos, datas em falta e setas de colapso de linhagem."
+    },
+    "ru": {
+      "title": "Контекстное семейное древо (CFT)",
+      "description": "Контекстная визуализация предков в масштабе продолжительности жизни, перенесённая из jlmborges/ContextualFamilyTrees (Borges 2019): сравнивает годы жизни супругов, браки, разводы, повторные браки, символы выживания детей по порядку рождения, отсутствующие даты и стрелки пересечения линий."
+    },
+    "sv": {
+      "title": "Kontextuellt släktträd (CFT)",
+      "description": "Livslängdsskalad kontextuell anvisualisering portad från jlmborges/ContextualFamilyTrees (Borges 2019): jämför makars livslängd, äktenskap, skilsmässor, markeringar för andra äktenskap, barnsymboler i födelseordning, saknade datum och pilar för anförlust."
+    },
+    "uk": {
+      "title": "Контекстне родинне дерево (CFT)",
+      "description": "Контекстна візуалізація предків у масштабі тривалості життя, перенесена з jlmborges/ContextualFamilyTrees (Borges 2019): порівнює роки життя подружжя, шлюби, розлучення, повторні шлюби, символи виживання дітей за порядком народження, відсутні дати та стрілки перетину родоводів."
     }
   }
 }

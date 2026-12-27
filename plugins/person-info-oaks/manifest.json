@@ -3,12 +3,20 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "0.1.12",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.13",
+  "releaseDate": "2026-12-27",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "0.1.13",
+      "date": "2026-12-27",
+      "changes": [
+        "Add 13 new translations (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) for the interface, print export, and plugin descriptions.",
+        "Resolve regional locale tags by language with English fallback, and refine plugin description wording."
+      ]
+    },
     {
       "version": "0.1.12",
       "date": "2026-12-23",
@@ -114,8 +122,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.12/plugin.js",
-  "sha256": "22d4b992f630e7513561373ee928a7c5bc38fe2ac35dfb23ec5591abdc5ec296",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v0.1.13/plugin.js",
+  "sha256": "547a2351079a49cff35e4b631b9deddf3e8a740435fbeefb9ebf70910d2079f6",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -138,9 +146,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Данни за лицето",
+      "description": "Подробен биографичен профил с портрети, връзки към най-близкото семейство, хронологични житейски събития, бележки, източници и външни връзки."
+    },
+    "cs": {
+      "title": "Údaje o osobě",
+      "description": "Podrobný biografický profil s portréty, odkazy na nejbližší rodinu, chronologickými životními událostmi, poznámkami, citacemi zdrojů a externími odkazy."
+    },
+    "de": {
+      "title": "Personenprofil",
+      "description": "Ausführliches biografisches Profil mit Porträts, Links zur engeren Familie, chronologischen Lebensereignissen, Notizen, Quellenangaben und externen Links."
+    },
+    "es": {
+      "title": "Ficha de la persona",
+      "description": "Perfil biográfico completo con retratos, enlaces a la familia inmediata, eventos vitales cronológicos, notas, citas de fuentes y enlaces externos."
+    },
+    "fi": {
+      "title": "Henkilötiedot",
+      "description": "Kattava elämäkerrallinen profiili, jossa on muotokuvia, linkit lähiperheeseen, aikajärjestyksessä olevat elämäntapahtumat, muistiinpanot, lähdeviitteet ja ulkoiset linkit."
+    },
+    "fr": {
+      "title": "Fiche de la personne",
+      "description": "Profil biographique complet avec portraits, liens vers la famille proche, événements de vie chronologiques, notes, références aux sources et liens externes."
+    },
+    "hu": {
+      "title": "Személy adatlapja",
+      "description": "Részletes életrajzi adatlap portrékkal, a közvetlen család hivatkozásaival, időrendi életeseményekkel, jegyzetekkel, forráshivatkozásokkal és külső linkekkel."
+    },
+    "it": {
+      "title": "Scheda persona",
+      "description": "Profilo biografico completo con ritratti, collegamenti alla famiglia stretta, eventi di vita in ordine cronologico, note, citazioni delle fonti e link esterni."
+    },
+    "nl": {
+      "title": "Persoonsgegevens",
+      "description": "Volledig biografisch profiel met portretten, links naar directe familie, chronologische levensgebeurtenissen, notities, bronvermeldingen en externe links."
+    },
     "pl": {
       "title": "Dane osoby",
       "description": "Szczegółowy profil biograficzny: portrety, nawigacja po najbliższej rodzinie, chronologiczne wydarzenia, notatki, źródła i linki zewnętrzne."
+    },
+    "pt": {
+      "title": "Ficha da pessoa",
+      "description": "Perfil biográfico completo com retratos, links para a família imediata, eventos de vida cronológicos, notas, citações de fontes e links externos."
+    },
+    "ru": {
+      "title": "Карточка персоны",
+      "description": "Подробный биографический профиль с портретами, ссылками на ближайших родственников, хронологическими событиями жизни, заметками, ссылками на источники и внешними ссылками."
+    },
+    "sv": {
+      "title": "Personuppgifter",
+      "description": "Fullständig biografisk profil med porträtt, länkar till närmaste familj, kronologiska livshändelser, anteckningar, källhänvisningar och externa länkar."
+    },
+    "uk": {
+      "title": "Картка особи",
+      "description": "Детальний біографічний профіль із портретами, посиланнями на найближчих родичів, хронологічними подіями життя, нотатками, посиланнями на джерела та зовнішніми посиланнями."
     }
   }
 }

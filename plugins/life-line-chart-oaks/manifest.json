@@ -3,12 +3,20 @@
   "title": "Life Line Chart",
   "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
-  "version": "0.1.3",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.4",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-27",
+      "changes": [
+        "Add interface translations and plugin descriptions for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), alongside English and Polish.",
+        "Normalize regional locale tags using the primary language subtag, including the printable HTML language attribute, and clean up plugin README wording and formatting."
+      ]
+    },
     {
       "version": "0.1.3",
       "date": "2026-12-23",
@@ -44,8 +52,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.3/plugin.js",
-  "sha256": "c159a5a8e3b33719dff44ea261e8bc35da9d415c2d65bd2fb90ed225e4ea3f9e",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.4/plugin.js",
+  "sha256": "f7d3cbff5f315a8bf2f325d82a6cfbc188d71f62667d6fd9238d0157c15f1c74",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -68,9 +76,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Диаграма на линиите на живота",
+      "description": "Хронологична генеалогична диаграма на предци и потомци, вдъхновена от Gramps LifeLineChartView, която разполага жизнения път на всеки човек по ос на времето с връзки за брак и родители–деца, оценяване на дати и експорт в SVG, PNG, PDF и за печат."
+    },
+    "cs": {
+      "title": "Graf linií života",
+      "description": "Časově škálovaný genealogický graf předků a potomků inspirovaný doplňkem Gramps LifeLineChartView: jednotlivé životy na chronologické ose s manželskými a rodičovskými vazbami, odhadem dat a exportem do SVG, PNG, PDF a k tisku."
+    },
+    "de": {
+      "title": "Lebenslinien-Diagramm",
+      "description": "Zeitskaliertes genealogisches Vorfahren- und Nachfahrendiagramm, inspiriert von Gramps LifeLineChartView: Lebensspannen auf einer chronologischen Achse mit Ehe- und Eltern-Kind-Verbindungen, Datumsschätzung sowie Export als SVG, PNG, PDF und Druckansicht."
+    },
+    "es": {
+      "title": "Gráfico de líneas de vida",
+      "description": "Gráfico genealógico a escala temporal de antepasados y descendientes inspirado en Gramps LifeLineChartView, que sitúa cada vida en un eje cronológico con enlaces de matrimonio y de padres e hijos, estimación de fechas y exportación a SVG, PNG, PDF e impresión."
+    },
+    "fi": {
+      "title": "Elämänviivakaavio",
+      "description": "Aikaskaalattu sukututkimuksen esivanhempi- ja jälkeläiskaavio, joka on saanut innoituksensa Gramps LifeLineChartView -lisäosasta: elinkaaret kronologisella akselilla, avioliitto- ja vanhempi–lapsi-yhteydet, päivämäärien arviointi sekä SVG-, PNG-, PDF- ja tulostusvienti."
+    },
+    "fr": {
+      "title": "Graphique des lignes de vie",
+      "description": "Graphique généalogique à échelle temporelle des ancêtres et descendants inspiré de Gramps LifeLineChartView, plaçant chaque vie sur un axe chronologique avec liens de mariage et parents–enfants, estimation des dates et exports SVG, PNG, PDF et imprimable."
+    },
+    "hu": {
+      "title": "Életvonal-diagram",
+      "description": "Időskálás genealógiai ős- és leszármazott-diagram a Gramps LifeLineChartView ihletésére: egyéni élettartamok időrendi tengelyen, házassági és szülő–gyermek kapcsolatokkal, dátumbecsléssel, valamint SVG-, PNG-, PDF- és nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Grafico delle linee di vita",
+      "description": "Grafico genealogico in scala temporale di antenati e discendenti ispirato a Gramps LifeLineChartView, che dispone le vite su un asse cronologico con legami di matrimonio e genitori–figli, stima delle date ed esportazione in SVG, PNG, PDF e stampa."
+    },
+    "nl": {
+      "title": "Levenslijndiagram",
+      "description": "Op tijd geschaald genealogisch voorouder- en nakomelingendiagram, geïnspireerd door Gramps LifeLineChartView: individuele levenslopen op een chronologische as met huwelijks- en ouder-kindverbindingen, datumschatting en export naar SVG, PNG, PDF en drukwerk."
+    },
     "pl": {
       "title": "Wykres linii życia",
       "description": "Chronologiczny wykres przodków i potomków inspirowany dodatkiem Gramps LifeLineChartView: osie czasu dla każdego życia, połączenia małżeńskie i rodzicielskie, szacowanie brakujących dat oraz eksport do SVG, PNG, PDF i druku."
+    },
+    "pt": {
+      "title": "Gráfico de linhas de vida",
+      "description": "Gráfico genealógico em escala temporal de antepassados e descendentes inspirado no Gramps LifeLineChartView, posicionando cada vida em um eixo cronológico com ligações de casamento e pais–filhos, estimativa de datas e exportação para SVG, PNG, PDF e impressão."
+    },
+    "ru": {
+      "title": "Диаграмма линий жизни",
+      "description": "Хронологическая генеалогическая диаграмма предков и потомков, вдохновлённая Gramps LifeLineChartView: продолжительность жизни на оси времени, связи браков и родителей с детьми, оценка дат и экспорт в SVG, PNG, PDF и для печати."
+    },
+    "sv": {
+      "title": "Livslinjediagram",
+      "description": "Tidsskalat genealogiskt förfäders- och ättlingsdiagram inspirerat av Gramps LifeLineChartView, där varje livslängd placeras på en kronologisk axel med äktenskaps- och förälder–barn-kopplingar, datumuppskattning samt export till SVG, PNG, PDF och utskrift."
+    },
+    "uk": {
+      "title": "Діаграма ліній життя",
+      "description": "Хронологічна генеалогічна діаграма предків і нащадків, натхненна Gramps LifeLineChartView: тривалість життя на осі часу, зв’язки шлюбів і батьків із дітьми, оцінка дат та експорт у SVG, PNG, PDF і для друку."
     }
   }
 }

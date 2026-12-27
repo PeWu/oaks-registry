@@ -3,12 +3,20 @@
   "title": "Donatso Family Chart",
   "description": "Interactive D3.js family tree visualization powered by donatso/family-chart: smooth animated re-centering, SVG and HTML card styles, portrait avatars, marriage labels, sibling views, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (based on donatso/family-chart)",
-  "version": "0.1.10",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.11",
+  "releaseDate": "2026-12-27",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/donatso-family-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.11",
+      "date": "2026-12-27",
+      "changes": [
+        "Add localized UI, settings, manifest metadata, export language tagging, and plugin descriptions for 13 additional languages (15 locales total).",
+        "Refine plugin description wording and formatting for clarity."
+      ]
+    },
     {
       "version": "0.1.10",
       "date": "2026-12-23",
@@ -100,8 +108,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.10/plugin.js",
-  "sha256": "64b11efa33edcd8e6b792d9d0e0494cbd403c3f1e81b89d67ff419ad00b81d4d",
+  "bundleUrl": "https://pewu.github.io/donatso-family-chart-oaks/v0.1.11/plugin.js",
+  "sha256": "f89930c866297191d5b781442cc524abddcba642a3dcaca98c8a0537bf230764",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -124,9 +132,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Семейна диаграма Donatso",
+      "description": "Интерактивна визуализация на родословно дърво с D3.js, базирана на donatso/family-chart: плавно анимирано центриране, SVG и HTML стилове на карти, портрети, етикети за брак, изглед на братя и сестри и експорт в SVG, PNG и за печат."
+    },
+    "cs": {
+      "title": "Rodokmen Donatso",
+      "description": "Interaktivní vizualizace rodokmenu v D3.js založená na donatso/family-chart: plynulé animované vycentrování, styly karet SVG a HTML, portréty, popisky sňatků, zobrazení sourozenců a export do SVG, PNG a pro tisk."
+    },
+    "de": {
+      "title": "Donatso-Stammbaum",
+      "description": "Interaktive D3.js-Stammbaumvisualisierung auf Basis von donatso/family-chart: sanftes animiertes Zentrieren, SVG- und HTML-Kartenstile, Porträts, Heiratsjahre, Geschwisteransicht sowie Export als SVG, PNG und für den Druck."
+    },
+    "es": {
+      "title": "Gráfico familiar Donatso",
+      "description": "Visualización interactiva de árbol genealógico con D3.js basada en donatso/family-chart: recentrado animado suave, estilos de tarjeta SVG y HTML, retratos, etiquetas de matrimonio, vista de hermanos y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Donatso-sukukaavio",
+      "description": "Interaktiivinen D3.js-sukupuuvisualisointi, jonka pohjana on donatso/family-chart: sulava animoitu keskitys, SVG- ja HTML-korttityylit, muotokuvat, avioliittotunnisteet, sisarusnäkymä sekä vienti SVG-, PNG- ja tulostusmuotoon."
+    },
+    "fr": {
+      "title": "Arbre généalogique Donatso",
+      "description": "Visualisation interactive d’arbre généalogique D3.js basée sur donatso/family-chart : recentrage animé fluide, styles de cartes SVG et HTML, portraits, étiquettes de mariage, affichage de la fratrie et export SVG, PNG et imprimable."
+    },
+    "hu": {
+      "title": "Donatso családfa",
+      "description": "Interaktív D3.js családfa-megjelenítés a donatso/family-chart alapján: gördülékeny animált középre igazítás, SVG- és HTML-kártyastílusok, portrék, házassági címkék, testvérnézet, valamint SVG-, PNG- és nyomtatható export."
+    },
+    "it": {
+      "title": "Albero genealogico Donatso",
+      "description": "Visualizzazione interattiva di albero genealogico D3.js basata su donatso/family-chart: ricentramento animato fluido, stili di scheda SVG e HTML, ritratti, etichette di matrimonio, vista dei fratelli ed esportazione in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Donatso-familiediagram",
+      "description": "Interactieve D3.js-stamboomvisualisatie op basis van donatso/family-chart: vloeiend geanimeerd centreren, SVG- en HTML-kaartstijlen, portretten, huwelijkslabels, weergave van broers en zussen en export naar SVG, PNG en afdruk."
+    },
     "pl": {
       "title": "Drzewo rodzinne Donatso",
       "description": "Interaktywna wizualizacja drzewa rodzinnego D3.js oparta na donatso/family-chart: płynne animowane wyśrodkowanie, style kart SVG i HTML, portrety, etykiety małżeństw, widok rodzeństwa oraz eksport do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Gráfico familiar Donatso",
+      "description": "Visualização interativa de árvore genealógica em D3.js baseada em donatso/family-chart: centralização animada suave, estilos de cartão SVG e HTML, retratos, rótulos de casamento, visualização de irmãos e exportação para SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Семейная схема Donatso",
+      "description": "Интерактивная визуализация генеалогического дерева на D3.js на основе donatso/family-chart: плавное анимированное центрирование, стили карточек SVG и HTML, портреты, подписи браков, показ братьев и сестёр, а также экспорт в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Donatso stamträd",
+      "description": "Interaktiv D3.js-stamträdsvisualisering baserad på donatso/family-chart: mjuk animerad centrering, SVG- och HTML-kortstilar, porträtt, vigseletiketter, syskonvy samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Родинна схема Donatso",
+      "description": "Інтерактивна візуалізація родинного дерева на D3.js на основі donatso/family-chart: плавне анімоване центрування, стилі карток SVG і HTML, портрети, підписи шлюбів, показ братів і сестер, а також експорт у SVG, PNG і для друку."
     }
   }
 }

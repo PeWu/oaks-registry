@@ -7,3 +7,5 @@ Raport demograficzny i długości życia według pokoleń przeniesiony z [wikitr
 - **Podsumowanie kluczowych wskaźników:** Najdłużej żyjący krewni (ogółem, mężczyzna, kobieta), średnia długość pokolenia i średnia długość życia.
 - **Interaktywny podgląd pokolenia:** Kliknij dowolny wiersz pokolenia, aby wyświetlić i posortować osoby z danego pokolenia; kliknij osobę, aby ją zaznaczyć lub ustawić jako osobę główną.
 - **Eksport:** Samodzielne raporty **SVG**, **PNG** oraz widoki gotowe do druku.
+
+Liczby krewnych pochodzą z dodatkowego zapytania, nawet po ukryciu rodzeństwa. Niepełne średnie zastępuje kreska. Ogólna średnia długości życia uwzględnia niezaokrąglony czas życia każdej osoby tylko raz. Wiek liczymy według urodzin (1 marca zamiast 29 lutego w latach nieprzestępnych). Przybliżenia oznacza ~, granice < lub >.

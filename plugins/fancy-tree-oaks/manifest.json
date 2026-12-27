@@ -3,12 +3,20 @@
   "title": "Fancy Tree",
   "description": "Decorative botanical-style descendant family tree powered by Topola with smooth navigation and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech",
-  "version": "0.1.18",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.19",
+  "releaseDate": "2026-12-27",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/fancy-tree-oaks",
   "changelog": [
+    {
+      "version": "0.1.19",
+      "date": "2026-12-27",
+      "changes": [
+        "Add translations for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), bringing total support to 15 locales across the interface, settings, exports, and plugin descriptions.",
+        "Improve locale matching by extracting the primary language subtag with English fallback, and tighten plugin description wording."
+      ]
+    },
     {
       "version": "0.1.18",
       "date": "2026-12-23",
@@ -151,8 +159,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.18/plugin.js",
-  "sha256": "7979fd08fd49c5e3774ba45c9de07ca266025aee90a43eda92a39f6bf31d6caf",
+  "bundleUrl": "https://pewu.github.io/fancy-tree-oaks/v0.1.19/plugin.js",
+  "sha256": "dd126e5c335c6b71ed7a5feedfa260d3e13377e65349084ec2914dadc3f7911c",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -179,9 +187,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Декоративно дърво",
+      "description": "Декоративно родословно дърво на потомците в ботанически стил, задвижвано от Topola, с плавна навигация и експортиране в SVG, PNG, PDF и за печат."
+    },
+    "cs": {
+      "title": "Ozdobný strom",
+      "description": "Dekorativní rodokmen potomků v botanickém stylu postavený na Topole s plynulou navigací a exportem do SVG, PNG, PDF a k tisku."
+    },
+    "de": {
+      "title": "Zierbaum",
+      "description": "Dekorativer Nachkommen-Stammbaum im botanischen Stil auf Basis von Topola mit flüssiger Navigation sowie SVG-, PNG-, PDF- und Druckexport."
+    },
+    "es": {
+      "title": "Árbol decorativo",
+      "description": "Árbol genealógico decorativo de descendientes de estilo botánico impulsado por Topola, con navegación fluida y exportación a SVG, PNG, PDF e impresión."
+    },
+    "fi": {
+      "title": "Koristeltu sukupuu",
+      "description": "Koristeellinen kasvitieteellisen tyylin jälkeläissukupuu, jonka taustalla on Topola, sulavalla navigoinnilla sekä SVG-, PNG-, PDF- ja tulostusviennillä."
+    },
+    "fr": {
+      "title": "Arbre ornemental",
+      "description": "Arbre généalogique décoratif de descendants de style botanique propulsé par Topola, avec navigation fluide et export en SVG, PNG, PDF et impression."
+    },
+    "hu": {
+      "title": "Díszes családfa",
+      "description": "Dekoratív, botanikai stílusú leszármazotti családfa a Topola alapjain, gördülékeny navigációval, valamint SVG, PNG, PDF és nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Albero ornamentale",
+      "description": "Albero genealogico decorativo dei discendenti in stile botanico basato su Topola, con navigazione fluida ed esportazione in SVG, PNG, PDF e stampa."
+    },
+    "nl": {
+      "title": "Sierboom",
+      "description": "Decoratieve stamboom van nakomelingen in botanische stijl, aangedreven door Topola, met soepele navigatie en export naar SVG, PNG, PDF en afdruk."
+    },
     "pl": {
       "title": "Ozdobne drzewo",
       "description": "Dekoracyjne drzewo potomków w stylu botanicznym oparte na Topoli z płynną nawigacją, eksportem do SVG, PNG i PDF oraz obsługą drukowania."
+    },
+    "pt": {
+      "title": "Árvore decorativa",
+      "description": "Árvore genealógica decorativa de descendentes em estilo botânico impulsionada pelo Topola, com navegação fluida e exportação para SVG, PNG, PDF e impressão."
+    },
+    "ru": {
+      "title": "Декоративное дерево",
+      "description": "Декоративное генеалогическое дерево потомков в ботаническом стиле на базе Topola с плавной навигацией и экспортом в SVG, PNG, PDF и для печати."
+    },
+    "sv": {
+      "title": "Prydnadsträd",
+      "description": "Dekorativt ättlingasläktträd i botanisk stil drivet av Topola med följsam navigering samt export till SVG, PNG, PDF och utskrift."
+    },
+    "uk": {
+      "title": "Декоративне дерево",
+      "description": "Декоративне родинне дерево нащадків у ботанічному стилі на основі Topola з плавною навігацією та експортом у SVG, PNG, PDF і для друку."
     }
   }
 }

@@ -3,12 +3,19 @@
   "title": "Lineage Matrix",
   "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click to select and double-click to refocus, zoom/pan, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.2",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.3",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/lineage-matrix-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-27",
+      "changes": [
+        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
+      ]
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-23",
@@ -36,8 +43,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v0.1.2/plugin.js",
-  "sha256": "0e2aab7b57776753a3e96b2753564134f7fecd4d8148b5ec438e0f490c7bc6d0",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v0.1.3/plugin.js",
+  "sha256": "90b902a1fa2c3efd24be2e33b8a5f5aa197ba1d5787d02651ad4667ca35843c8",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
@@ -60,9 +67,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Матрица на потомците",
+      "description": "Ортогонална матрица на потомците, пренесена от wikitree/wikitree-dynamic-tree: показва поколения, редувани с колони за съюзи (ромбове за родители, кръгове за съпрузи, звезди за деца), открояване на линията на родство при посочване, избор и фокусиране, мащабиране и експорт в SVG, PNG и печат."
+    },
+    "cs": {
+      "title": "Matice potomků",
+      "description": "Ortogonální matice potomků přenesená z wikitree/wikitree-dynamic-tree: zobrazuje generace prokládané sloupci svazků (kosočtverce rodičů, kruhy manželů, hvězdičky dětí), zvýraznění rodové linie po najetí, výběr a přepnutí výchozí osoby, přiblížení/posun a export do SVG, PNG a tisku."
+    },
+    "de": {
+      "title": "Nachkommenmatrix",
+      "description": "Orthogonale Nachkommenmatrix, portiert aus wikitree/wikitree-dynamic-tree: zeigt Generationen abwechselnd mit Verbindungsspalten (Eltern-Rauten, Ehepartner-Kreise, Kinder-Sterne), Hervorhebung der Abstammungslinie beim Überfahren, Auswählen und Zentrieren, Zoom/Schwenken sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Matriz de linaje",
+      "description": "Matriz ortogonal de descendientes portada desde wikitree/wikitree-dynamic-tree: muestra generaciones intercaladas con columnas de unión (rombos de padres, círculos de cónyuges, estrellas de hijos), resaltado de la línea familiar al pasar el cursor, selección y reenfocado, zoom/desplazamiento y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Sukulinjamatriisi",
+      "description": "Ortogonaalinen jälkeläismatriisi, portattu projektista wikitree/wikitree-dynamic-tree: esittää sukupolvet lomittain liittosarakkeiden kanssa (vanhempien vinoneliöt, puolisoiden ympyrät, lasten tähdet), sukulinjan korostuksen osoitettaessa, valinnan ja keskityksen, zoomauksen ja vierityksen sekä SVG-, PNG- ja tulostusviennin."
+    },
+    "fr": {
+      "title": "Matrice de lignée",
+      "description": "Matrice orthogonale de descendants portée depuis wikitree/wikitree-dynamic-tree : affiche les générations alternées avec des colonnes d'union (losanges des parents, cercles des conjoints, étoiles des enfants), surlignage de la lignée au survol, sélection et recentrage, zoom/déplacement et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Leszármazási mátrix",
+      "description": "A wikitree/wikitree-dynamic-tree projektből átvett ortogonális leszármazotti mátrix: a generációkat kapcsolati oszlopokkal váltakozva jeleníti meg (szülő rombuszok, házastárs körök, gyermek csillagok), a leszármazási ág kiemelésével, kijelöléssel, fókuszváltással, nagyítással és SVG, PNG, valamint nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Matrice di discendenza",
+      "description": "Matrice ortogonale dei discendenti portata da wikitree/wikitree-dynamic-tree: mostra le generazioni alternate a colonne di unione (rombi dei genitori, cerchi dei coniugi, stelle dei figli), evidenziazione del percorso familiare al passaggio del mouse, selezione e centramento, zoom/pan ed esportazione in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Afstammingsmatrix",
+      "description": "Orthogonale nakomelingenmatrix overgezet uit wikitree/wikitree-dynamic-tree: toont generaties afgewisseld met relatiekolommen (ouderruiten, partnercirkels, kindsterren), markering van de familielijn bij aanwijzen, selecteren en herfocussen, zoomen/pannen en SVG-, PNG- en afdrukexport."
+    },
     "pl": {
       "title": "Macierz potomków",
       "description": "Ortogonalna macierz potomków przeniesiona z wikitree/wikitree-dynamic-tree: wyświetla pokolenia przeplatane kolumnami związków (romby rodziców, koła małżonków, gwiazdki dzieci), podświetlanie ścieżki pokrewieństwa po najechaniu, zaznaczanie i zmianę osoby głównej, powiększanie/przesuwanie oraz eksport do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Matriz de linhagem",
+      "description": "Matriz ortogonal de descendentes portada de wikitree/wikitree-dynamic-tree: exibe gerações intercaladas com colunas de união (losangos de pais, círculos de cônjuges, estrelas de filhos), destaque da linha familiar ao passar o cursor, seleção e redefinição de foco, zoom/pan e exportação em SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Матрица потомков",
+      "description": "Ортогональная матрица потомков, перенесённая из wikitree/wikitree-dynamic-tree: отображает поколения вперемешку со столбцами союзов (ромбы родителей, круги супругов, звёзды детей), подсветку линии родства при наведении, выбор и смену исходного лица, масштабирование и экспорт в SVG, PNG и печать."
+    },
+    "sv": {
+      "title": "Släktmatris",
+      "description": "Ortogonal ättlingsmatris portad från wikitree/wikitree-dynamic-tree: visar generationer varvade med relationskolumner (föräldraromb, make/maka-cirkel, barnstjärna), markering av släktlinjen vid hovring, val och omfokusering, zoom/panorering samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Матриця нащадків",
+      "description": "Ортогональна матриця нащадків, перенесена з wikitree/wikitree-dynamic-tree: показує покоління, що чергуються зі стовпцями союзів (ромби батьків, кола подружжя, зірки дітей), підсвічування лінії спорідненості при наведенні, вибір і зміну головної особи, масштабування та експорт у SVG, PNG і друк."
     }
   }
 }

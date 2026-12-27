@@ -3,12 +3,19 @@
   "title": "X-Chromosome Tree",
   "description": "Illustrative X-chromosome inheritance paths, simulated recombination and segment tracing. Unspecified parent links are assumed biological. Not a DNA result.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "0.1.4",
-  "releaseDate": "2026-12-26",
+  "version": "0.1.5",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/x-chromosome-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "0.1.5",
+      "date": "2026-12-27",
+      "changes": [
+        "Add localization for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with primary subtag locale matching and English fallback."
+      ]
+    },
     {
       "version": "0.1.4",
       "date": "2026-12-26",
@@ -50,8 +57,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.4/plugin.js",
-  "sha256": "4b106c0eb8d9f104501dcfb39f953af0be2cb1f20d9b88f91d5ca648e05461d0",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v0.1.5/plugin.js",
+  "sha256": "1140989607777b24eccc2ced27a99eb209cd689eba497dfe1b4bb0ef7ed411f9",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
@@ -74,9 +81,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Дърво на X-хромозомата",
+      "description": "Илюстративни пътища на унаследяване на X-хромозомата, симулирана рекомбинация и проследяване на сегменти. Непосочените родителски връзки се приемат за биологични. Това не е ДНК резултат."
+    },
+    "cs": {
+      "title": "Strom chromozomu X",
+      "description": "Ilustrativní cesty dědičnosti chromozomu X, simulovaná rekombinace a sledování segmentů. Neuvedené rodičovské vazby jsou považovány za biologické. Nejedná se o výsledek DNA."
+    },
+    "de": {
+      "title": "X-Chromosom-Baum",
+      "description": "Veranschaulichung der X-Chromosom-Vererbungspfade, simulierte Rekombination und Segmentverfolgung. Nicht angegebene Elternbeziehungen gelten als biologisch. Kein DNA-Ergebnis."
+    },
+    "es": {
+      "title": "Árbol del cromosoma X",
+      "description": "Rutas ilustrativas de herencia del cromosoma X, recombinación simulada y seguimiento de segmentos. Los vínculos parentales no especificados se asumen biológicos. No es un resultado de ADN."
+    },
+    "fi": {
+      "title": "X-kromosomipuu",
+      "description": "Havainnollistavat X-kromosomin periytymispolut, simuloitu rekombinaatio ja segmenttien seuranta. Määrittelemättömät vanhemmuusyhteydet oletetaan biologisiksi. Tämä ei ole DNA-tulos."
+    },
+    "fr": {
+      "title": "Arbre du chromosome X",
+      "description": "Parcours illustratifs de transmission du chromosome X, recombinaison simulée et suivi des segments. Les liens parentaux non précisés sont supposés biologiques. Ce n'est pas un résultat ADN."
+    },
+    "hu": {
+      "title": "X-kromoszóma fa",
+      "description": "Szemléltető X-kromoszóma öröklődési útvonalak, szimulált rekombináció és szegmenskövetés. A meg nem adott szülői kapcsolatok biológiainak minősülnek. Ez nem DNS-eredmény."
+    },
+    "it": {
+      "title": "Albero del cromosoma X",
+      "description": "Percorsi illustrativi di ereditarietà del cromosoma X, ricombinazione simulata e tracciamento dei segmenti. I legami genitoriali non specificati sono considerati biologici. Non è un risultato del DNA."
+    },
+    "nl": {
+      "title": "X-chromosoomboom",
+      "description": "Illustratieve overervingspaden van het X-chromosoom, gesimuleerde recombinatie en segmenttracering. Niet-gespecificeerde ouderrelaties worden als biologisch beschouwd. Geen DNA-resultaat."
+    },
     "pl": {
       "title": "Drzewo chromosomu X",
       "description": "Poglądowy model dziedziczenia chromosomu X, symulacja rekombinacji i śledzenie segmentów. Nieopisane więzi uznano za biologiczne. To nie jest wynik badania DNA."
+    },
+    "pt": {
+      "title": "Árvore do cromossomo X",
+      "description": "Caminhos ilustrativos de herança do cromossomo X, recombinação simulada e rastreamento de segmentos. Vínculos parentais não especificados são assumidos como biológicos. Não é um resultado de DNA."
+    },
+    "ru": {
+      "title": "Дерево X-хромосомы",
+      "description": "Иллюстративные пути наследования X-хромосомы, симуляция рекомбинации и отслеживание сегментов. Неуказанные родительские связи считаются биологическими. Это не результат ДНК-теста."
+    },
+    "sv": {
+      "title": "X-kromosomträd",
+      "description": "Illustrativa arvsvägar för X-kromosomen, simulerad rekombination och segmentspårning. Ospecificerade föräldrakopplingar antas vara biologiska. Detta är inte ett DNA-resultat."
+    },
+    "uk": {
+      "title": "Дерево X-хромосоми",
+      "description": "Ілюстративні шляхи успадкування X-хромосоми, симуляція рекомбінації та відстеження сегментів. Невказані батьківські звʼязки вважаються біологічними. Це не результат ДНК-тесту."
     }
   }
 }

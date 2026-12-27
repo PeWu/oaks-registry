@@ -3,12 +3,20 @@
   "title": "Ancestor Lives Timeline",
   "description": "Side-by-side ancestor lifespan Gantt chart comparing direct ancestors across paternal and maternal lines against selectable historical era markers, with portraits and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (ported from Alastair Campbell / family-tree-analysis)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/family-tree-analysis-oaks/tree/main/plugins/ancestor-lives-timeline-oaks",
   "repositoryUrl": "https://github.com/PeWu/family-tree-analysis-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-27",
+      "changes": [
+        "Added translations for 13 additional languages (15 total), covering interface labels, lineage paths, historical markers, and plugin descriptions, with regional locale fallback.",
+        "Refined plugin description wording and formatting for clarity."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-23",
@@ -20,8 +28,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.0/plugin.js",
-  "sha256": "a34fd3550e51832b1dfe5293d0f55fbcd8e49f61cc0106c985336485924914ba",
+  "bundleUrl": "https://pewu.github.io/family-tree-analysis-oaks/ancestor-lives-timeline-oaks/v0.1.1/plugin.js",
+  "sha256": "e10ac1ee68fa96eed9832aadd8d0764d8e932cb77fb7229be60c36bebcc69b07",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -44,9 +52,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Времева линия на предците",
+      "description": "Диаграма на Гант, сравняваща продължителността на живота на преките предци по бащина и майчина линия на фона на избираеми исторически маркери, с портрети и експорт в SVG, PNG и за печат."
+    },
+    "cs": {
+      "title": "Časová osa životů předků",
+      "description": "Ganttův diagram porovnávající délky života přímých předků v otcově a matčině linii na pozadí volitelných historických značek, s portréty a exportem do SVG, PNG a tisku."
+    },
+    "de": {
+      "title": "Zeitstrahl der Vorfahren",
+      "description": "Gantt-Diagramm zum Vergleich der Lebensspannen direkter Vorfahren väterlicher- und mütterlicherseits vor wählbaren historischen Markierungen, mit Porträts sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Línea temporal de ancestros",
+      "description": "Diagrama de Gantt que compara la duración de vida de ancestros directos por línea paterna y materna frente a marcadores históricos seleccionables, con retratos y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Esivanhempien aikajana",
+      "description": "Gantt-kaavio, joka vertailee suorien esivanhempien elinaikoja isän ja äidin puolelta valittavia historiallisia merkintöjä vasten, sisältäen muotokuvat sekä SVG-, PNG- ja tulostusviennin."
+    },
+    "fr": {
+      "title": "Chronologie des ancêtres",
+      "description": "Diagramme de Gantt comparant la durée de vie des ancêtres directs des côtés paternel et maternel face à des repères historiques sélectionnables, avec portraits et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Ősök élettartam-idővonala",
+      "description": "Gantt-diagram, amely az egyenes ági ősök élettartamát hasonlítja össze apai és anyai ágon választható történelmi jelölőkkel, portrékkal, valamint SVG-, PNG- és nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Cronologia delle vite degli antenati",
+      "description": "Diagramma di Gantt che confronta la durata di vita degli antenati diretti lungo le linee paterna e materna con marcatori storici selezionabili, ritratti ed esportazione in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Tijdlijn van voorouders",
+      "description": "Gantt-diagram dat de levensduur van directe voorouders aan vaders- en moederskant vergelijkt met instelbare historische markeringen, inclusief portretten en export naar SVG, PNG en afdruk."
+    },
     "pl": {
       "title": "Oś czasu życia przodków",
       "description": "Wykres Gantta porównujący długości życia bezpośrednich przodków w linii ojca i matki na tle wybranych wydarzeń historycznych, z portretami oraz eksportem do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Linha do tempo dos ancestrais",
+      "description": "Gráfico de Gantt que compara o tempo de vida de ancestrais diretos nos lados paterno e materno com marcadores históricos selecionáveis, retratos e exportação para SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Шкала жизни предков",
+      "description": "Диаграмма Ганта для сравнения продолжительности жизни прямых предков по линиям отца и матери н�� фоне выбираемых исторических вех, с портретами и экспортом в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Tidslinje över förfäder",
+      "description": "Gantt-schema som jämför livslängden hos direkta förfäder på faderns och moderns sida mot valbara historiska markörer, med porträtt samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Шкала життя предків",
+      "description": "Діаграма Ганта для порівняння тривалості життя прямих предків по лініях батька й матері на тлі вибіркових історичних позначок, із портретами та експортом у SVG, PNG і для друку."
     }
   }
 }

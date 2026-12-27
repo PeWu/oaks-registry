@@ -3,12 +3,20 @@
   "title": "Person List",
   "description": "Searchable, sortable directory of people in your family tree with unified filtering by name, date, and place, configurable birth/death columns, optional sex color-coding, automatic scrolling to the selected person, and printable HTML export.",
   "author": "Przemek Wiech",
-  "version": "0.2.7",
-  "releaseDate": "2026-12-22",
+  "version": "0.2.8",
+  "releaseDate": "2026-12-27",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-list-oaks",
   "changelog": [
+    {
+      "version": "0.2.8",
+      "date": "2026-12-27",
+      "changes": [
+        "Add translations for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian) alongside English and Polish, with improved locale tag matching.",
+        "Refine plugin description wording to remove internal terminology."
+      ]
+    },
     {
       "version": "0.2.7",
       "date": "2026-12-22",
@@ -95,8 +103,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.7/plugin.js",
-  "sha256": "6a33732174127e7a33a96b4bc2ac55e9c44eee821be1b795569e7274aea023b1",
+  "bundleUrl": "https://pewu.github.io/person-list-oaks/v0.2.8/plugin.js",
+  "sha256": "f594fce58ba7f7260a27a090d297ae91089b81a70c282dba34cb57ee4f010052",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -119,9 +127,61 @@
   ],
   "curated": true,
   "locales": {
+    "bg": {
+      "title": "Списък на лицата",
+      "description": "Списък на лицата в родословното дърво с търсене и сортиране, единно филтриране по име, дата и място, конфигурируеми колони за раждане и смърт, незадължително оцветяване по пол, автоматично превъртане до избраното лице и експорт в HTML за печат."
+    },
+    "cs": {
+      "title": "Seznam osob",
+      "description": "Prohledávatelný a řaditelný seznam osob v rodokmenu s jednotným filtrováním podle jména, data a místa, nastavitelnými sloupci narození a úmrtí, volitelným barevným rozlišením podle pohlaví, automatickým posunem na vybranou osobu a exportem do HTML pro tisk."
+    },
+    "de": {
+      "title": "Personenliste",
+      "description": "Durchsuchbare, sortierbare Liste der Personen in Ihrem Stammbaum mit einheitlichem Filter nach Name, Datum und Ort, konfigurierbaren Geburts- und Sterbespalten, optionaler Farbcodierung nach Geschlecht, automatischem Scrollen zur ausgewählten Person und druckbarem HTML-Export."
+    },
+    "es": {
+      "title": "Lista de personas",
+      "description": "Directorio buscable y ordenable de personas de tu árbol genealógico con filtrado unificado por nombre, fecha y lugar, columnas configurables de nacimiento y defunción, codificación por colores opcional según el sexo, desplazamiento automático a la persona seleccionada y exportación a HTML imprimible."
+    },
+    "fi": {
+      "title": "Henkilöluettelo",
+      "description": "Haettava ja lajiteltava luettelo sukupuun henkilöistä: yhdistetty suodatus nimen, päivämäärän ja paikan mukaan, muokattavat syntymä- ja kuolinsarakkeet, valinnainen värikoodaus sukupuolen mukaan, automaattinen vieritys valittuun henkilöön ja tulostettava HTML-vienti."
+    },
+    "fr": {
+      "title": "Liste des personnes",
+      "description": "Répertoire interrogeable et triable des personnes de votre arbre généalogique avec filtrage unifié par nom, date et lieu, colonnes de naissance et de décès configurables, codage couleur facultatif par sexe, défilement automatique vers la personne sélectionnée et export HTML imprimable."
+    },
+    "hu": {
+      "title": "Személyek listája",
+      "description": "Kereshető és rendezhető névjegyzék a családfa személyeiről egységes szűréssel név, dátum és hely szerint, testreszabható születési és halálozási oszlopokkal, választható nem szerinti színezéssel, a kijelölt személyhez való automatikus görgetéssel és nyomtatható HTML-exporttal."
+    },
+    "it": {
+      "title": "Elenco persone",
+      "description": "Elenco ricercabile e ordinabile delle persone nell'albero genealogico con filtro unificato per nome, data e luogo, colonne di nascita e morte configurabili, codifica a colori facoltativa per sesso, scorrimento automatico alla persona selezionata ed esportazione in HTML stampabile."
+    },
+    "nl": {
+      "title": "Personenlijst",
+      "description": "Doorzoekbare, sorteerbare lijst van personen in uw stamboom met één filter op naam, datum en plaats, instelbare geboorte- en overlijdenskolommen, optionele kleurcodering op geslacht, automatisch scrollen naar de geselecteerde persoon en afdrukbare HTML-export."
+    },
     "pl": {
       "title": "Lista osób",
       "description": "Przeszukiwalna i sortowalna lista osób w drzewie rodzinnym z jednym polem filtrowania (imię, nazwisko, data, miejsce), konfigurowalnymi kolumnami urodzenia i śmierci, opcjonalnym kolorowaniem według płci, automatycznym przewijaniem do wybranej osoby oraz eksportem do druku."
+    },
+    "pt": {
+      "title": "Lista de pessoas",
+      "description": "Diretório pesquisável e ordenável de pessoas da sua árvore genealógica com filtragem unificada por nome, data e local, colunas configuráveis de nascimento e falecimento, codificação de cores opcional por sexo, rolagem automática até a pessoa selecionada e exportação em HTML imprimível."
+    },
+    "ru": {
+      "title": "Список людей",
+      "description": "Список людей в вашем генеалогическом древе с поиском и сортировкой, единым фильтром по имени, дате и месту, настраиваемыми столбцами рождения и смерти, опциональным выделением цветом по полу, автоматической прокруткой к выбранному человеку и экспортом в HTML для печати."
+    },
+    "sv": {
+      "title": "Personlista",
+      "description": "Sökbar och sorterbar förteckning över personer i ditt släktträd med samlad filtrering efter namn, datum och plats, konfigurerbara födelse- och dödskolumner, valfri färgkodning efter kön, automatisk rullning till vald person samt utskriftsvänlig HTML-export."
+    },
+    "uk": {
+      "title": "Список осіб",
+      "description": "Список осіб у вашому родинному дереві з пошуком і сортуванням, єдиним фільтром за іменем, датою та місцем, налаштовуваними стовпцями народження і смерті, опціональним кольоровим позначенням за статтю, автоматичним прокручуванням до вибраної особи та експортом у HTML для друку."
     }
   }
 }

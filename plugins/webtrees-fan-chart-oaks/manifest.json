@@ -3,12 +3,19 @@
   "title": "Webtrees Fan Chart",
   "description": "Interactive ancestor and descendant fan chart ported from magicsunday/webtrees-fan-chart: 180°–360° sweep, 2–10 generations, optional partner and children sector, marriage date rings, family branch colors, circular portraits, places, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (ported from Rico Sonntag / magicsunday/webtrees-fan-chart)",
-  "version": "0.1.0",
-  "releaseDate": "2026-12-26",
+  "version": "0.1.1",
+  "releaseDate": "2026-12-27",
   "license": "GPL-3.0-or-later",
   "homepageUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/webtrees-fan-chart-oaks",
   "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-27",
+      "changes": [
+        "Added translations for 12 more languages (Bulgarian, Czech, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), bringing support to 15 languages with automatic regional locale matching."
+      ]
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-26",
@@ -20,8 +27,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/webtrees-fan-chart-oaks/v0.1.0/plugin.js",
-  "sha256": "200cd2d77cb0f8b6e4231ad37aabf3a8e86dc1bf4521efea2f1d60baaee6c1c8",
+  "bundleUrl": "https://pewu.github.io/webtrees-fan-chart-oaks/v0.1.1/plugin.js",
+  "sha256": "b638e409a3c79f454861ab540455228416386338eb1e6a772dac19d5612a3f4c",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {
@@ -44,13 +51,61 @@
   ],
   "curated": true,
   "locales": {
-    "pl": {
-      "title": "Wachlarz Webtrees",
-      "description": "Interaktywny wykres wachlarzowy przodków i potomków przeniesiony z magicsunday/webtrees-fan-chart: kąt 180°–360°, 2–10 pokoleń, sektor partnerów i dzieci, pierścienie dat ślubów, kolory linii rodzinnych, portrety, miejsca oraz eksport do SVG, PNG i druku."
+    "bg": {
+      "title": "Ветрилообразна диаграма Webtrees",
+      "description": "Интерактивна ветрилообразна диаграма на предци и потомци, пренесена от magicsunday/webtrees-fan-chart: обхват 180°–360°, 2–10 поколения, сектор с партньори и деца, пръстени с дати на брак, цветове на семейните клонове, кръгли портрети, места и експорт в SVG, PNG и за печат."
+    },
+    "cs": {
+      "title": "Vějířový diagram Webtrees",
+      "description": "Interaktivní vějířový diagram předků a potomků přenesený z magicsunday/webtrees-fan-chart: rozsah 180°–360°, 2–10 generací, volitelný sektor partnerů a dětí, prstence dat sňatků, barvy rodinných větví, kulaté portréty, místa a export do SVG, PNG a pro tisk."
     },
     "de": {
       "title": "Webtrees Fächerdiagramm",
       "description": "Interaktives Ahnen- und Nachkommen-Fächerdiagramm portiert von magicsunday/webtrees-fan-chart: 180°–360° Öffnungswinkel, 2–10 Generationen, Partner- und Kinder-Sektor, Heiratsdaten-Ringe, Familienfarben, Porträts, Orte sowie SVG-, PNG- und Druck-Export."
+    },
+    "es": {
+      "title": "Gráfico de abanico Webtrees",
+      "description": "Gráfico de abanico interactivo de antepasados y descendientes adaptado de magicsunday/webtrees-fan-chart: arco de 180°–360°, 2–10 generaciones, sector opcional de parejas e hijos, anillos de fechas de matrimonio, colores por rama familiar, retratos circulares, lugares y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Webtrees-viuhkakaavio",
+      "description": "Vuorovaikutteinen esivanhempien ja jälkeläisten viuhkakaavio, joka on sovitettu projektista magicsunday/webtrees-fan-chart: 180°–360° kulma, 2–10 sukupolvea, valinnainen kumppanien ja lasten sektori, avioliittopäivien kehät, sukuhaarojen värit, pyöreät muotokuvat, paikat sekä SVG-, PNG- ja tulostusvienti."
+    },
+    "fr": {
+      "title": "Éventail Webtrees",
+      "description": "Graphique en éventail interactif des ancêtres et descendants adapté de magicsunday/webtrees-fan-chart : ouverture de 180°–360°, 2–10 générations, secteur optionnel des partenaires et enfants, anneaux de dates de mariage, couleurs des branches familiales, portraits circulaires, lieux et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Webtrees legyeződiagram",
+      "description": "Interaktív ős- és leszármazotti legyeződiagram a magicsunday/webtrees-fan-chart alapján: 180°–360°-os nyílásszög, 2–10 generáció, választható partner- és gyermekszektor, házassági dátumgyűrűk, családi ágak színei, kerek portrék, helyszínek, valamint SVG-, PNG- és nyomtatási export."
+    },
+    "it": {
+      "title": "Grafico a ventaglio Webtrees",
+      "description": "Grafico a ventaglio interattivo di antenati e discendenti adattato da magicsunday/webtrees-fan-chart: ampiezza 180°–360°, 2–10 generazioni, settore opzionale di partner e figli, anelli con date di matrimonio, colori dei rami familiari, ritratti circolari, luoghi ed esportazione in SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Webtrees waaierdiagram",
+      "description": "Interactief voorouder- en nakomelingenwaaierdiagram overgezet van magicsunday/webtrees-fan-chart: 180°–360° hoek, 2–10 generaties, optionele sector voor partners en kinderen, ringen met huwelijksdatums, kleuren voor familietakken, ronde portretten, plaatsen en export naar SVG, PNG en afdruk."
+    },
+    "pl": {
+      "title": "Wachlarz Webtrees",
+      "description": "Interaktywny wykres wachlarzowy przodków i potomków przeniesiony z magicsunday/webtrees-fan-chart: kąt 180°–360°, 2–10 pokoleń, sektor partnerów i dzieci, pierścienie dat ślubów, kolory linii rodzinnych, portrety, miejsca oraz eksport do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Gráfico em leque Webtrees",
+      "description": "Gráfico em leque interativo de antepassados e descendentes adaptado de magicsunday/webtrees-fan-chart: abertura de 180°–360°, 2–10 gerações, setor opcional de parceiros e filhos, anéis com datas de casamento, cores dos ramos familiares, retratos circulares, locais e exportação para SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Веерная диаграмма Webtrees",
+      "description": "Интерактивная веерная диаграмма предков и потомков, перенесённая из magicsunday/webtrees-fan-chart: угол 180°–360°, 2–10 поколений, дополнительный сектор партнёров и детей, кольца с датами браков, цвета семейных ветвей, круглые портреты, места и экспорт в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Webtrees solfjädersdiagram",
+      "description": "Interaktivt solfjädersdiagram för anfäder och ättlingar anpassat från magicsunday/webtrees-fan-chart: 180°–360° vinkel, 2–10 generationer, valfri sektor för partner och barn, ringar med vigseldatum, färger för släktgrenar, runda porträtt, platser samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Віялова діаграма Webtrees",
+      "description": "Інтерактивна віялова діаграма предків і нащадків, перенесена з magicsunday/webtrees-fan-chart: кут 180°–360°, 2–10 поколінь, додатковий сектор партнерів і дітей, кільця з датами шлюбів, кольори родинних гілок, круглі портрети, місця та експорт у SVG, PNG і для друку."
     }
   }
 }

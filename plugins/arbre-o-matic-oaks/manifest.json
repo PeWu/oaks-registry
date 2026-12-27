@@ -3,12 +3,20 @@
   "title": "Arbre-o-matic Fan Chart",
   "description": "Genealogical fan chart based on Florian Cassayre's Arbre-o-matic, with marriage rings, time-weighted generations, 11 color schemes, smooth pan and zoom, and SVG, PNG, and print exports.",
   "author": "Przemek Wiech (based on Arbre-o-matic)",
-  "version": "0.1.11",
-  "releaseDate": "2026-12-23",
+  "version": "0.1.12",
+  "releaseDate": "2026-12-27",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "repositoryUrl": "https://github.com/PeWu/arbre-o-matic-oaks",
   "changelog": [
+    {
+      "version": "0.1.12",
+      "date": "2026-12-27",
+      "changes": [
+        "Add 12 new languages (15 total) across the interface, manifest metadata, printable exports, and plugin descriptions.",
+        "Clean up plugin description wording and formatting."
+      ]
+    },
     {
       "version": "0.1.11",
       "date": "2026-12-23",
@@ -112,8 +120,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.11/plugin.js",
-  "sha256": "e86c7c40934d12b0a1bfe970e0b281ced5103aaec3fba9e9896ce599d9752729",
+  "bundleUrl": "https://pewu.github.io/arbre-o-matic-oaks/v0.1.12/plugin.js",
+  "sha256": "2556b4eada2ea723c6e386f16bd0578dbccfc7ce1652c7f73da561f9bbbaee1f",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {
@@ -136,13 +144,61 @@
   ],
   "curated": true,
   "locales": {
-    "pl": {
-      "title": "Wykres wachlarzowy Arbre-o-matic",
-      "description": "Genealogiczny wykres wachlarzowy oparty na Arbre-o-matic Floriana Cassayre'a: pierścienie małżeństw, chronologiczne skalowanie pokoleń, 11 schematów kolorów, płynne przesuwanie i powiększanie oraz eksport do SVG i PNG i obsługa drukowania."
+    "bg": {
+      "title": "Ветрилообразна диаграма Arbre-o-matic",
+      "description": "Генеалогична ветрилообразна диаграма, базирана на Arbre-o-matic на Флориан Касер, с брачни пръстени, хронологично мащабирани поколения, 11 цветови схеми, плавно местене и мащабиране и експорт в SVG, PNG и за печат."
+    },
+    "cs": {
+      "title": "Vějířový diagram Arbre-o-matic",
+      "description": "Genealogický vějířový diagram založený na Arbre-o-matic Floriana Cassayreho, se svatebními prstenci, chronologicky škálovanými generacemi, 11 barevnými schématy, plynulým posouváním a přibližováním a exportem do SVG, PNG a pro tisk."
+    },
+    "de": {
+      "title": "Arbre-o-matic Fächerdiagramm",
+      "description": "Genealogisches Fächerdiagramm basierend auf Arbre-o-matic von Florian Cassayre, mit Heiratsringen, zeitgewichteten Generationen, 11 Farbschemata, flüssigem Schwenken und Zoomen sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Gráfico de abanico Arbre-o-matic",
+      "description": "Gráfico genealógico de abanico basado en Arbre-o-matic de Florian Cassayre, con anillos de matrimonio, generaciones ponderadas por tiempo, 11 esquemas de colores, desplazamiento y zoom fluidos, y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Arbre-o-matic-viuhkakaavio",
+      "description": "Florian Cassayren Arbre-o-maticiin perustuva sukututkimuksen viuhkakaavio, jossa on avioliittokehät, aikapainotetut sukupolvet, 11 värimaailmaa, sulava panorointi ja zoomaus sekä SVG-, PNG- ja tulostusvienti."
     },
     "fr": {
       "title": "Éventail Arbre-o-matic",
       "description": "Éventail généalogique basé sur Arbre-o-matic de Florian Cassayre : anneaux de mariage, espacement chronologique des générations, 11 palettes de couleurs, navigation fluide et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Arbre-o-matic legyeződiagram",
+      "description": "Florian Cassayre Arbre-o-matic alkalmazásán alapuló családfai legyeződiagram házassági gyűrűkkel, időarányos generációkkal, 11 színsémával, folyamatos görgetéssel és nagyítással, valamint SVG-, PNG- és nyomtatási exporttal."
+    },
+    "it": {
+      "title": "Grafico a ventaglio Arbre-o-matic",
+      "description": "Grafico genealogico a ventaglio basato su Arbre-o-matic di Florian Cassayre, con anelli di matrimonio, generazioni ponderate nel tempo, 11 schemi di colori, scorrimento e zoom fluidi ed esportazione SVG, PNG e per la stampa."
+    },
+    "nl": {
+      "title": "Arbre-o-matic waaierdiagram",
+      "description": "Genealogisch waaierdiagram gebaseerd op Arbre-o-matic van Florian Cassayre, met huwelijksringen, tijdgewogen generaties, 11 kleurenschema's, soepel pannen en zoomen, en export naar SVG, PNG en afdrukweergave."
+    },
+    "pl": {
+      "title": "Wykres wachlarzowy Arbre-o-matic",
+      "description": "Genealogiczny wykres wachlarzowy oparty na Arbre-o-matic Floriana Cassayre'a: pierścienie małżeństw, chronologiczne skalowanie pokoleń, 11 schematów kolorów, płynne przesuwanie i powiększanie oraz eksport do SVG i PNG i obsługa drukowania."
+    },
+    "pt": {
+      "title": "Gráfico de leque Arbre-o-matic",
+      "description": "Gráfico genealógico de leque baseado no Arbre-o-matic de Florian Cassayre, com anéis de casamento, gerações ponderadas pelo tempo, 11 esquemas de cores, deslocação e zoom suaves e exportação para SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Веерная диаграмма Arbre-o-matic",
+      "description": "Генеалогическая веерная диаграмма на основе Arbre-o-matic Флориана Кассера с кольцами браков, хронологическим масштабированием поколений, 11 цветовыми схемами, плавным перемещением и масштабированием, а также экспортом в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Arbre-o-matic solfjäderdiagram",
+      "description": "Genealogiskt solfjäderdiagram baserat på Florian Cassayres Arbre-o-matic, med vigselringar, tidsviktade generationer, 11 färgscheman, mjuk panorering och zoomning samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Віялова діаграма Arbre-o-matic",
+      "description": "Генеалогічна віялова діаграма на основі Arbre-o-matic Флоріана Кассера з кільцями шлюбів, хронологічним масштабуванням поколінь, 11 колірними схемами, плавним переміщенням і масштабуванням, а також експортом у SVG, PNG і для друку."
     }
   }
 }
