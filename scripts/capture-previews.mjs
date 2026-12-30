@@ -111,6 +111,25 @@ const PLUGINS = [
     exp: { pos: '50% 50%', ox: '50%', oy: '50%', s: 1.55 },
     sq: { pos: '50% 50%', ox: '50%', oy: '50%', s: 1.55 },
   },
+  {
+    id: 'relationship-finder-oaks',
+    source: 'preset:tudor',
+    root: 'I1',
+    prepare: async (frame) => {
+      const input = frame.locator('.rf-picker-group-b input');
+      await input.click();
+      await input.fill('Margaret Tudor');
+      await frame.locator('.rf-picker-group-b .rf-dropdown-item').first().click();
+      await frame
+        .locator('g.rf-node[data-person-id="I10"]')
+        .waitFor({ state: 'visible', timeout: 5000 });
+      await frame.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
+    },
+    exp: { pos: '50% 68%', ox: '50%', oy: '72%', s: 1.52 },
+    sq: { pos: '50% 66%', ox: '50%', oy: '66%', s: 1.52 },
+  },
 ];
 
 const MIME = {
@@ -196,6 +215,7 @@ async function captureTheme(browser, origin, p, theme, manifest) {
       await bundle.body(),
     );
     await waitForView(frame);
+    if (p.prepare) await p.prepare(frame);
     await frame.evaluate(() => document.fonts.ready.then(() => undefined));
     return await iframe.screenshot({ type: 'png' });
   } finally {

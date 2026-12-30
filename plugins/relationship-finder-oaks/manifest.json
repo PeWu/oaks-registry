@@ -1,0 +1,111 @@
+{
+  "id": "relationship-finder-oaks",
+  "title": "Relationship Finder",
+  "description": "Find and visualize blood and marital relationships between any two people in your family tree, with automatic tracking of the selected person, generation-aligned diagrams, step-by-step trails, multiple-path support, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech",
+  "version": "1.0.1",
+  "releaseDate": "2026-12-30",
+  "license": "Apache-2.0",
+  "homepageUrl": "https://github.com/PeWu/relationship-finder-oaks",
+  "repositoryUrl": "https://github.com/PeWu/relationship-finder-oaks",
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-30",
+      "changes": [
+        "Preserve initial dark theme on mount instead of letting the SVG viewport reset it to light."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "changes": [
+        "Initial stable release of Relationship Finder with blood, marital, and degrees-of-separation pathfinding, automatic live selection tracking, and two-person search with one-click swapping.",
+        "Add generation-aligned relationship diagrams, automatic narrow-pane vertical step trails, configurable sibling display (via shared parents or direct link), pedigree collapse expansion, and adoption/non-biological link indicators.",
+        "Support all 15 OAKS locales, light and dark themes, and SVG, PNG, and printable HTML exports."
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/relationship-finder-oaks/v1.0.1/plugin.js",
+  "sha256": "a92c29b17de805b940d812387b893abd8b2897cb29aa028f84cd824efcb8e2ac",
+  "networkAccess": [],
+  "supportedFormats": ["hub", "simple"],
+  "capabilities": {
+    "queries": ["getAll", "getPeople", "getAncestors", "getDescendants"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "Generation-aligned relationship diagram with shared ancestors, DNA estimate, and path controls"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Dark theme showing a multi-generation relationship chain across four generations"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "bg": {
+      "title": "Търсене на родство",
+      "description": "Намерете и визуализирайте кръвни и брачни връзки между двама души в родословното дърво с автоматично проследяване на избраното лице, диаграми по поколения, стъпка по стъпка пътища и експорт в SVG, PNG и печат."
+    },
+    "cs": {
+      "title": "Vyhledávač příbuzenství",
+      "description": "Najděte a zobrazte pokrevní i manželské vztahy mezi libovolnými dvěma osobami v rodokmenu s automatickým sledováním vybrané osoby, generačně zarovnaným grafem, krokovou cestou a exportem do SVG, PNG a tisku."
+    },
+    "de": {
+      "title": "Verwandtschaftsfinder",
+      "description": "Finden und visualisieren Sie Bluts- und Heiratsverwandtschaften zwischen zwei Personen im Stammbaum mit automatischer Verfolgung der ausgewählten Person, Generationengrafik, Schritt-für-Schritt-Pfad sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Buscador de parentesco",
+      "description": "Encuentra y visualiza relaciones de consanguinidad y afinidad entre dos personas del árbol genealógico, con seguimiento automático de la persona seleccionada, gráfico alineado por generaciones, recorrido paso a paso y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Sukulaisuushaku",
+      "description": "Etsi ja visualisoi veri- ja aviosukulaisuudet minkä tahansa kahden henkilön välillä sukupuussa: valitun henkilön automaattinen seuranta, sukupolvittain kohdistettu kaavio, askelittainen polku sekä SVG-, PNG- ja tulostusvienti."
+    },
+    "fr": {
+      "title": "Calculateur de parenté",
+      "description": "Trouvez et visualisez les liens de parenté par le sang ou par alliance entre deux personnes de votre arbre, avec suivi automatique de la personne sélectionnée, graphique aligné par générations, parcours étape par étape et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Rokonságkereső",
+      "description": "Keresse meg és jelenítse meg a vér szerinti és házassági rokonságot a családfa bármely két személye között: a kijelölt személy automatikus követése, generációkhoz igazított grafikon, lépésről lépésre haladó útvonal, valamint SVG-, PNG- és nyomtatási export."
+    },
+    "it": {
+      "title": "Calcolatore di parentela",
+      "description": "Trova e visualizza i legami di sangue e di affinità tra due persone nell'albero genealogico, con tracciamento automatico della persona selezionata, grafico allineato per generazioni, percorso passo dopo passo ed esportazione SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Verwantschapszoeker",
+      "description": "Vind en visualiseer bloed- en aanverwantschappen tussen twee personen in uw stamboom, met automatisch volgen van de geselecteerde persoon, op generaties uitgelijnde grafiek, stapsgewijze route en export naar SVG, PNG en afdruk."
+    },
+    "pl": {
+      "title": "Wyszukiwarka pokrewieństwa",
+      "description": "Znajdź i zwizualizuj pokrewieństwo oraz powinowactwo między dowolnymi dwiema osobami w drzewie rodzinnym — z automatycznym śledzeniem wybranej osoby, wykresem wyrównanym pokoleniowo, ścieżką krok po kroku oraz eksportem SVG, PNG i do druku."
+    },
+    "pt": {
+      "title": "Localizador de parentesco",
+      "description": "Encontre e visualize relações de consanguinidade e afinidade entre duas pessoas na árvore genealógica, com acompanhamento automático da pessoa selecionada, gráfico alinhado por gerações, percurso passo a passo e exportação em SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Поиск родства",
+      "description": "Находите и визуализируйте кровное родство и свойство между любыми двумя людьми в древе: автоматическое отслеживание выбранного человека, диаграмма по поколениям, пошаговый путь и экспорт в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Släktskapssökare",
+      "description": "Hitta och visualisera blods- och ingifta släktskap mellan två personer i släktträdet, med automatisk följning av vald person, generationsjusterad graf, steg-för-steg-kedja samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Пошук спорідненості",
+      "description": "Знаходьте та візуалізуйте кровне споріднення і свояцтво між будь-якими двома людьми в родоводі: автоматичне відстеження вибраної особи, діаграма за поколіннями, покроковий шлях та експорт у SVG, PNG і для друку."
+    }
+  }
+}

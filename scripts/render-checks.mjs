@@ -78,6 +78,11 @@ async function checkSelection(page, frame, id) {
       expected = 'I5';
       target = frame.getByRole('button', { name: /^Maja/ });
       break;
+    case 'relationship-finder-oaks':
+      await page.evaluate(() => window.__activeSmoke.session.setSelectedPerson('I6'));
+      target = frame.locator('g.rf-node[data-person-id="I2"]');
+      await target.waitFor({ state: 'visible', timeout: 5000 });
+      break;
     case 'arbre-o-matic-oaks':
     case 'contextual-family-tree-oaks':
     case 'donatso-family-chart-oaks':
