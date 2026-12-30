@@ -74,6 +74,10 @@ async function checkSelection(page, frame, id) {
       expected = 'I4';
       target = frame.getByRole('button', { name: /^Maria/ });
       break;
+    case 'descendant-fan-chart-oaks':
+      expected = 'I5';
+      target = frame.getByRole('button', { name: /^Maja/ });
+      break;
     case 'arbre-o-matic-oaks':
     case 'contextual-family-tree-oaks':
     case 'donatso-family-chart-oaks':

@@ -104,6 +104,13 @@ const PLUGINS = [
     exp: { pos: '50% 60%', ox: '50%', oy: '60%', s: 1.45 },
     sq: { pos: '50% 58%', ox: '50%', oy: '58%', s: 1.45 },
   },
+  {
+    id: 'descendant-fan-chart-oaks',
+    source: 'preset:curie',
+    root: 'I3',
+    exp: { pos: '50% 50%', ox: '50%', oy: '50%', s: 1.55 },
+    sq: { pos: '50% 50%', ox: '50%', oy: '50%', s: 1.55 },
+  },
 ];
 
 const MIME = {
@@ -165,7 +172,8 @@ async function captureTheme(browser, origin, p, theme, manifest) {
   const page = await ctx.newPage();
   try {
     const feedUrl = `${origin}/candidate/${p.id}/registry.json`;
-    const url = `${origin}/?registry=${encodeURIComponent(feedUrl)}&embed=1&layout=single&panes=${encodeURIComponent(p.id)}&plugin=${encodeURIComponent(p.id)}&source=${p.source}`;
+    const rootParam = p.root ? `&root=${encodeURIComponent(p.root)}` : '';
+    const url = `${origin}/?registry=${encodeURIComponent(feedUrl)}&embed=1&layout=single&panes=${encodeURIComponent(p.id)}&plugin=${encodeURIComponent(p.id)}&source=${p.source}${rootParam}`;
     const [feed, bundle] = await Promise.all([
       page.waitForResponse((r) => r.url().split('?')[0] === feedUrl && r.ok(), { timeout: 20000 }),
       page.waitForResponse((r) => r.url() === manifest.bundleUrl && r.ok(), {

@@ -1,0 +1,104 @@
+{
+  "id": "descendant-fan-chart-oaks",
+  "title": "Descendant Fan Chart",
+  "description": "Multi-generation descendant fan chart inspired by Gramps, with 90°–360° fan forms, subtree-weighted arcs, generation and branch color schemes, duplicate-descendant highlighting, hover tooltips for narrow wedges, and SVG, PNG, and print exports.",
+  "author": "Przemek Wiech (inspired by Gramps Descendant Fan Chart)",
+  "version": "1.0.0",
+  "releaseDate": "2026-12-30",
+  "license": "MIT",
+  "homepageUrl": "https://github.com/PeWu/descendant-fan-chart-oaks",
+  "repositoryUrl": "https://github.com/PeWu/descendant-fan-chart-oaks",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "changes": [
+        "Initial stable release of the Gramps-inspired descendant fan chart, supporting 2 to 20 generations with subtree-weighted arcs, 90° to 360° fan angles, rotation, child continuation indicators, and center-circle unique descendant counts.",
+        "Add full 15-locale localization across UI labels, settings, and plugin descriptions.",
+        "Provide seven light- and dark-theme color schemes with pedigree-collapse duplicate highlighting, hover tooltips for narrow wedges, and SVG, PNG, and printable HTML exports."
+      ]
+    }
+  ],
+  "protocolVersion": "1",
+  "bundleUrl": "https://pewu.github.io/descendant-fan-chart-oaks/v1.0.0/plugin.js",
+  "sha256": "dc98887ef75600b1fd56f64f3567374d89e53d02a1144a12af51967912009242",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  },
+  "previewImage": "./assets/preview.png",
+  "previewImageDark": "./assets/preview-dark.png",
+  "previewIcon": "./assets/preview-icon.png",
+  "previewIconDark": "./assets/preview-icon-dark.png",
+  "screenshots": [
+    {
+      "url": "./assets/shot-1.png",
+      "caption": "360° Descendant Fan Chart with Generation Gradient & Child Indicator Rings"
+    },
+    {
+      "url": "./assets/shot-2.png",
+      "caption": "Dark Theme with Family Branch Coloring & Hover Tooltip"
+    }
+  ],
+  "curated": true,
+  "locales": {
+    "bg": {
+      "title": "Ветрилообразна диаграма на потомците",
+      "description": "Многопоколенческа ветрилообразна диаграма на потомците, вдъхновена от Gramps: ъгли 90°–360°, пропорционални дъги на клоновете, цветови схеми по поколения и линии, открояване на повтарящи се потомци, подсказки за тесни сектори и експорт в SVG, PNG и за печат."
+    },
+    "cs": {
+      "title": "Vějířový diagram potomků",
+      "description": "Vícegenerační vějířový diagram potomků inspirovaný programem Gramps: úhly 90°–360°, proporcionální oblouky větví, barevná schémata podle generací a rodinných větví, zvýraznění opakujících se potomků, popisky pro úzké výseče a export do SVG, PNG a pro tisk."
+    },
+    "de": {
+      "title": "Nachkommen-Fächerdiagramm",
+      "description": "Mehrgenerationen-Nachkommen-Fächerdiagramm inspiriert von Gramps: 90°–360° Öffnungswinkel, zweiggewichtete Bögen, Farbschemata nach Generationen und Familienzweigen, Hervorhebung doppelter Nachkommen, Tooltips für schmale Segmente sowie SVG-, PNG- und Druckexport."
+    },
+    "es": {
+      "title": "Gráfico de abanico de descendientes",
+      "description": "Gráfico de abanico multigeneracional de descendientes inspirado en Gramps: ángulos de 90°–360°, arcos proporcionales por rama, esquemas de color por generación y linaje, resaltado de descendientes duplicados, información emergente en sectores estrechos y exportación a SVG, PNG e impresión."
+    },
+    "fi": {
+      "title": "Jälkeläisten viuhkakaavio",
+      "description": "Gramps-ohjelman innoittama usean sukupolven jälkeläisten viuhkakaavio: 90°–360° kulmat, haarojen mukaan painotetut kaaret, sukupolvi- ja sukuhaaravärimaailmat, toistuvien jälkeläisten korostus, vihjeet kapeille sektoreille sekä SVG-, PNG- ja tulostusvienti."
+    },
+    "fr": {
+      "title": "Éventail des descendants",
+      "description": "Éventail multigénérationnel des descendants inspiré de Gramps : ouverture de 90° à 360°, arcs proportionnels aux branches, palettes par génération et lignée, mise en valeur des descendants en double, infobulles sur les secteurs étroits et exports SVG, PNG et impression."
+    },
+    "hu": {
+      "title": "Leszármazotti legyeződiagram",
+      "description": "A Gramps által ihletett többgenerációs leszármazotti legyeződiagram: 90°–360°-os szögek, áganként arányos ívek, generációs és családi ág szerinti színsémák, ismétlődő leszármazottak kiemelése, buboréksúgó a keskeny szeletekhez, valamint SVG-, PNG- és nyomtatási export."
+    },
+    "it": {
+      "title": "Grafico a ventaglio dei discendenti",
+      "description": "Grafico a ventaglio multigenerazionale dei discendenti ispirato a Gramps: ampiezza 90°–360°, archi proporzionali ai rami, schemi di colori per generazione e ramo familiare, evidenziazione dei discendenti duplicati, riquadri informativi per i settori stretti ed esportazione SVG, PNG e stampa."
+    },
+    "nl": {
+      "title": "Nakomelingenwaaierdiagram",
+      "description": "Meergeneratie-nakomelingenwaaierdiagram geïnspireerd door Gramps: hoeken van 90°–360°, proportionele takbogen, kleurenschema's per generatie en familietak, markering van dubbele nakomelingen, tooltips voor smalle segmenten en export naar SVG, PNG en afdruk."
+    },
+    "pl": {
+      "title": "Wykres wachlarzowy potomków",
+      "description": "Wielopokoleniowy wykres wachlarzowy potomków inspirowany programem Gramps: kąty 90°–360°, proporcjonalne łuki gałęzi, schematy kolorów według pokoleń i linii, wyróżnianie powtarzających się potomków, podpowiedzi dla wąskich wycinków oraz eksport do SVG, PNG i druku."
+    },
+    "pt": {
+      "title": "Gráfico em leque de descendentes",
+      "description": "Gráfico em leque multigeracional de descendentes inspirado no Gramps: ângulos de 90°–360°, arcos proporcionais aos ramos, esquemas de cores por geração e ramo familiar, destaque de descendentes duplicados, dicas em setores estreitos e exportação para SVG, PNG e impressão."
+    },
+    "ru": {
+      "title": "Веерная диаграмма потомков",
+      "description": "Многопоколенная веерная диаграмма потомков, вдохновлённая Gramps: углы 90°–360°, пропорциональные дуги ветвей, цветовые схемы по поколениям и линиям, выделение повторяющихся потомков, подсказки для узких секторов и экспорт в SVG, PNG и для печати."
+    },
+    "sv": {
+      "title": "Solfjädersdiagram för ättlingar",
+      "description": "Flergenerations-solfjädersdiagram för ättlingar inspirerat av Gramps: 90°–360° vinkel, grenproportionella bågar, färgscheman efter generation och släktgren, markering av upprepade ättlingar, verktygstips för smala segment samt export till SVG, PNG och utskrift."
+    },
+    "uk": {
+      "title": "Віялова діаграма нащадків",
+      "description": "Багатопоколінна віялова діаграма нащадків, натхненна Gramps: кути 90°–360°, пропорційні дуги гілок, колірні схеми за поколіннями та родинними лініями, виділення повторюваних нащадків, підказки для вузьких секторів та експорт у SVG, PNG і для друку."
+    }
+  }
+}
