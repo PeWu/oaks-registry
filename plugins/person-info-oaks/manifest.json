@@ -3,12 +3,20 @@
   "title": "Person Info Page",
   "description": "Full-pane biographical profile with portraits, immediate family links, chronological life events, notes, source citations, and external links.",
   "author": "Przemek Wiech",
-  "version": "1.0.0",
-  "releaseDate": "2026-12-27",
+  "version": "1.0.1",
+  "releaseDate": "2026-12-30",
   "license": "Apache-2.0",
   "homepageUrl": "https://github.com/PeWu/person-info-oaks",
   "repositoryUrl": "https://github.com/PeWu/person-info-oaks",
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-30",
+      "changes": [
+        "Styled the loading and retry states in the centered empty-state container with accessible status semantics.",
+        "Fixed the partial-dataset notice banner text color token so it matches the active light or dark theme."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-27",
@@ -18,8 +26,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/person-info-oaks/v1.0.0/plugin.js",
-  "sha256": "547a2351079a49cff35e4b631b9deddf3e8a740435fbeefb9ebf70910d2079f6",
+  "bundleUrl": "https://pewu.github.io/person-info-oaks/v1.0.1/plugin.js",
+  "sha256": "2d6f598675b917659416ab4c5118c5fffb2058bddc73740a494324dec1838f42",
   "networkAccess": [],
   "supportedFormats": ["hub"],
   "capabilities": {

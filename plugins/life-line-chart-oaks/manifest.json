@@ -3,12 +3,20 @@
   "title": "Life Line Chart",
   "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
   "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
-  "version": "1.0.0",
-  "releaseDate": "2026-12-27",
+  "version": "1.0.1",
+  "releaseDate": "2026-12-30",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-30",
+      "changes": [
+        "Fixed double-clicking a person firing re-rooting twice.",
+        "Prevented the selection pill from overlapping the zoom toolbar on narrow panes and touchscreens."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-27",
@@ -18,8 +26,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v1.0.0/plugin.js",
-  "sha256": "f7d3cbff5f315a8bf2f325d82a6cfbc188d71f62667d6fd9238d0157c15f1c74",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v1.0.1/plugin.js",
+  "sha256": "39c508c82945680b80aa833c799906640e8686d30992370acabd1ff4c9d7f9a7",
   "networkAccess": [],
   "supportedFormats": ["simple"],
   "capabilities": {

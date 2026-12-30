@@ -3,12 +3,19 @@
   "title": "Surnames List",
   "description": "Paternal and maternal ancestor surnames matrix ported from wikitree/wikitree-dynamic-tree: displays surnames by generation, scales and highlights each unique surname on its first appearance, cross-highlights repeated surnames on hover, and exports SVG/PNG/print reports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "1.0.0",
-  "releaseDate": "2026-12-27",
+  "version": "1.0.1",
+  "releaseDate": "2026-12-30",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/surnames-list-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-30",
+      "changes": [
+        "Standardized Polish root-person labels and interaction hints to match other OAKS plugins."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-27",
@@ -18,8 +25,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v1.0.0/plugin.js",
-  "sha256": "96663cb659635c67a0fb1db14dd5478e66ca47fede682009fd2918ee7c2a6985",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/surnames-list-oaks/v1.0.1/plugin.js",
+  "sha256": "be2ec6c5a4af8a07f55404fb85daed4a65df0ef30ffcb7c4ece430007ad48c3a",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
