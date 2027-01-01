@@ -3,12 +3,19 @@
   "title": "Lineage Matrix",
   "description": "Orthogonal descendant matrix ported from wikitree/wikitree-dynamic-tree: displays generations interleaved with union columns (parent diamonds, spouse circles, child stars), hover lineage-path highlighting, click to select and double-click to refocus, zoom/pan, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "1.0.1",
-  "releaseDate": "2026-12-30",
+  "version": "1.0.2",
+  "releaseDate": "2027-01-01",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/lineage-matrix-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2027-01-01",
+      "changes": [
+        "Avoided false incomplete-data notices when requested descendant generations load completely and only deeper generations lie beyond the requested depth."
+      ]
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-30",
@@ -25,8 +32,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v1.0.1/plugin.js",
-  "sha256": "5a2472193be3eb7cb44e096a3f4a7f1f0d7c715170183a97cfa27eb96f5ea479",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/lineage-matrix-oaks/v1.0.2/plugin.js",
+  "sha256": "43f30883abd2f915559c33382ea07cf9f8e3848c0d8e20b8be1b3e7ac225263d",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {

@@ -3,12 +3,19 @@
   "title": "Generational Statistics",
   "description": "Generational demographics table ported from wikitree/wikitree-dynamic-tree: analyzes ancestors or descendants by generation with profile completeness, pedigree collapse, birth-year ranges, marriage ages, generation lengths, lifespans, children and siblings averages, sortable drill-down lists, and SVG/PNG/print exports.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "1.0.1",
-  "releaseDate": "2026-12-30",
+  "version": "1.0.2",
+  "releaseDate": "2027-01-01",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/generational-stats-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2027-01-01",
+      "changes": [
+        "Fixed empty Children and Siblings columns (and false incomplete-data notices) on WikiTree profiles whose ancestors or descendants extend beyond the requested generation depth."
+      ]
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-30",
@@ -26,8 +33,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v1.0.1/plugin.js",
-  "sha256": "b689f6aa4a014e95f273a215d2d21c407b625a1ea1100c8ce69c4b1a2b4051d5",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/generational-stats-oaks/v1.0.2/plugin.js",
+  "sha256": "87bd83e00cf957f0ffbbe11e29dab158ad7bfc0b27b13acbb3b636426329f240",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {

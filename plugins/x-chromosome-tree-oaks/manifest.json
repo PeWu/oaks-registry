@@ -3,12 +3,19 @@
   "title": "X-Chromosome Tree",
   "description": "Illustrative X-chromosome inheritance paths, simulated recombination and segment tracing. Unspecified parent links are assumed biological. Not a DNA result.",
   "author": "Przemek Wiech (ported from wikitree/wikitree-dynamic-tree)",
-  "version": "1.0.1",
-  "releaseDate": "2026-12-30",
+  "version": "1.0.2",
+  "releaseDate": "2027-01-01",
   "license": "MIT",
   "homepageUrl": "https://github.com/PeWu/wikitree-oaks/tree/main/plugins/x-chromosome-tree-oaks",
   "repositoryUrl": "https://github.com/PeWu/wikitree-oaks",
   "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2027-01-01",
+      "changes": [
+        "Avoided false incomplete-data notices when requested ancestor generations load completely and only deeper generations lie beyond the requested depth."
+      ]
+    },
     {
       "version": "1.0.1",
       "date": "2026-12-30",
@@ -26,8 +33,8 @@
     }
   ],
   "protocolVersion": "1",
-  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v1.0.1/plugin.js",
-  "sha256": "bff56d32d3b7acac778ba35420deb1751d1ea1d68382868b36d94386d4af6c1f",
+  "bundleUrl": "https://pewu.github.io/wikitree-oaks/x-chromosome-tree-oaks/v1.0.2/plugin.js",
+  "sha256": "6422abdf8be31ad240ea48d25589fcea5990a10b67798560e8a3a224effaa894",
   "networkAccess": [],
   "supportedFormats": ["wikitree"],
   "capabilities": {
